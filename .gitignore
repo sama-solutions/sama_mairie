@@ -337,6 +337,22 @@ deployment/
 docker-compose.override.yml
 
 # ========================================
+# GITHUB WORKFLOWS ET CI/CD
+# ========================================
+
+# Workflows GitHub Actions
+.github/
+.github/workflows/
+*.yml
+*.yaml
+
+# Fichiers CI/CD
+.travis.yml
+.circleci/
+.gitlab-ci.yml
+Jenkinsfile
+
+# ========================================
 # FICHIERS SPÉCIFIQUES AU PROJET
 # ========================================
 
