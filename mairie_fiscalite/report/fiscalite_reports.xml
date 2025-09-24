@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Rapport Quittance de Paiement -->
+        <record id="action_report_quittance_paiement" model="ir.actions.report">
+            <field name="name">Quittance de Paiement</field>
+            <field name="model">fiscalite.paiement</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_fiscalite.report_quittance_paiement</field>
+            <field name="report_file">mairie_fiscalite.report_quittance_paiement</field>
+            <field name="binding_model_id" ref="model_fiscalite_paiement"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+        
+        <!-- Rapport Avis d'Imposition -->
+        <record id="action_report_avis_imposition" model="ir.actions.report">
+            <field name="name">Avis d'Imposition</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_fiscalite.report_avis_imposition</field>
+            <field name="report_file">mairie_fiscalite.report_avis_imposition</field>
+            <field name="binding_model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+        
+        <!-- Rapport Role d'Imposition -->
+        <record id="action_report_role_imposition" model="ir.actions.report">
+            <field name="name">Role d'Imposition</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_fiscalite.report_role_imposition</field>
+            <field name="report_file">mairie_fiscalite.report_role_imposition</field>
+            <field name="binding_model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+        
+        <!-- Rapport Etat de Recouvrement -->
+        <record id="action_report_etat_recouvrement" model="ir.actions.report">
+            <field name="name">Etat de Recouvrement</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_fiscalite.report_etat_recouvrement</field>
+            <field name="report_file">mairie_fiscalite.report_etat_recouvrement</field>
+            <field name="binding_model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+        
+        <!-- Rapport Certificat Fiscal -->
+        <record id="action_report_certificat_fiscal" model="ir.actions.report">
+            <field name="name">Certificat Fiscal</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_fiscalite.report_certificat_fiscal</field>
+            <field name="report_file">mairie_fiscalite.report_certificat_fiscal</field>
+            <field name="binding_model_id" ref="model_fiscalite_contribuable"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+        
+        <!-- Format papier personnalise pour les documents officiels -->
+        <record id="paperformat_fiscalite_officiel" model="report.paperformat">
+            <field name="name">Format Officiel Fiscalite</field>
+            <field name="format">A4</field>
+            <field name="orientation">Portrait</field>
+            <field name="margin_top">40</field>
+            <field name="margin_bottom">30</field>
+            <field name="margin_left">20</field>
+            <field name="margin_right">20</field>
+            <field name="header_line">False</field>
+            <field name="header_spacing">30</field>
+            <field name="dpi">90</field>
+        </record>
+        
+        <!-- Inclure les templates -->
+        <data noupdate="0">
+            <!-- Template Quittance -->
+            <record id="report_quittance_paiement_template" model="ir.ui.view">
+                <field name="name">report.quittance.paiement.template</field>
+                <field name="model">fiscalite.paiement</field>
+                <field name="inherit_id" ref="mairie_fiscalite.report_quittance_paiement"/>
+                <field name="arch" type="xml">
+                    <xpath expr="." position="inside">
+                        <!-- Le contenu sera dans le fichier template separe -->
+                    </xpath>
+                </field>
+            </record>
+            
+            <!-- Template Avis -->
+            <record id="report_avis_imposition_template" model="ir.ui.view">
+                <field name="name">report.avis.imposition.template</field>
+                <field name="model">fiscalite.avis.imposition</field>
+                <field name="inherit_id" ref="mairie_fiscalite.report_avis_imposition"/>
+                <field name="arch" type="xml">
+                    <xpath expr="." position="inside">
+                        <!-- Le contenu sera dans le fichier template separe -->
+                    </xpath>
+                </field>
+            </record>
+        </data>
+        
+    </data>
+</odoo>

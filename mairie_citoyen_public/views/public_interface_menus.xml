@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ========================================= -->
+        <!-- MENUS INTERFACE PUBLIQUE ÉVOLUTIVE       -->
+        <!-- ========================================= -->
+
+        <!-- Action principale pour l'interface publique -->
+        <record id="action_mairie_citoyen_public" model="ir.actions.act_url">
+            <field name="name">Interface Publique Mairie</field>
+            <field name="url">/mairie/public</field>
+            <field name="target">self</field>
+        </record>
+
+        <!-- Menu principal -->
+        <menuitem id="menu_mairie_citoyen_public_root"
+                  name="Interface Publique"
+                  sequence="10"/>
+
+        <menuitem id="menu_mairie_citoyen_public_main"
+                  name="Accès Interface Publique"
+                  parent="menu_mairie_citoyen_public_root"
+                  action="action_mairie_citoyen_public"
+                  sequence="10"/>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS POUR MICROMODULES FONCTIONNELS   -->
+        <!-- ========================================= -->
+
+        <!-- Services aux Citoyens (FONCTIONNEL) -->
+        <record id="action_services_citoyens_public" model="ir.actions.act_url">
+            <field name="name">Services aux Citoyens</field>
+            <field name="url">/my/requests</field>
+            <field name="target">self</field>
+        </record>
+
+        <menuitem id="menu_services_citoyens_public"
+                  name="Services aux Citoyens"
+                  parent="menu_mairie_citoyen_public_root"
+                  action="action_services_citoyens_public"
+                  sequence="20"/>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS POUR MODULES EN DÉVELOPPEMENT    -->
+        <!-- ========================================= -->
+
+        <!-- Action générique pour modules en développement -->
+        <record id="action_module_en_developpement" model="ir.actions.act_url">
+            <field name="name">Module en Développement</field>
+            <field name="url">/mairie/public/module-en-developpement</field>
+            <field name="target">self</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- SOUS-MENUS POUR MICROMODULES À VENIR     -->
+        <!-- (Seront activés au fur et à mesure)      -->
+        <!-- ========================================= -->
+
+        <!-- État Civil (À activer quand prêt) -->
+        <!--
+        <record id="action_etat_civil_public" model="ir.actions.act_url">
+            <field name="name">État Civil</field>
+            <field name="url">/mairie/public/etat-civil</field>
+            <field name="target">self</field>
+        </record>
+
+        <menuitem id="menu_etat_civil_public"
+                  name="État Civil"
+                  parent="menu_mairie_citoyen_public_root"
+                  action="action_etat_civil_public"
+                  sequence="30"/>
+        -->
+
+        <!-- Police (À activer quand prêt) -->
+        <!--
+        <record id="action_police_public" model="ir.actions.act_url">
+            <field name="name">Police &amp; Sécurité</field>
+            <field name="url">/mairie/public/police-securite</field>
+            <field name="target">self</field>
+        </record>
+
+        <menuitem id="menu_police_public"
+                  name="Police &amp; Sécurité"
+                  parent="menu_mairie_citoyen_public_root"
+                  action="action_police_public"
+                  sequence="40"/>
+        -->
+
+        <!-- Fiscalité (À activer quand prêt) -->
+        <!--
+        <record id="action_fiscalite_public" model="ir.actions.act_url">
+            <field name="name">Fiscalité</field>
+            <field name="url">/mairie/public/fiscalite</field>
+            <field name="target">self</field>
+        </record>
+
+        <menuitem id="menu_fiscalite_public"
+                  name="Fiscalité"
+                  parent="menu_mairie_citoyen_public_root"
+                  action="action_fiscalite_public"
+                  sequence="50"/>
+        -->
+
+    </data>
+</odoo>

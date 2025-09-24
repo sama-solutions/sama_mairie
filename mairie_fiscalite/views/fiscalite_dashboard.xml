@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Modele Dashboard Fiscal -->
+        <record id="fiscalite_dashboard_model" model="ir.ui.view">
+            <field name="name">Dashboard Fiscal</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <dashboard>
+                    <!-- KPI Principaux -->
+                    <view type="graph" ref="fiscalite_recouvrement_evolution_graph"/>
+                    <view type="pivot" ref="fiscalite_taxes_pivot"/>
+                    
+                    <!-- Indicateurs Cles -->
+                    <group>
+                        <aggregate name="total_emis" field="montant_total" widget="monetary" 
+                                   string="Total Emis" help="Montant total des avis emis"/>
+                        <aggregate name="total_recouvre" field="montant_paye" widget="monetary" 
+                                   string="Total Recouvre" help="Montant total recouvre"/>
+                        <aggregate name="nb_contribuables" field="contribuable_id" widget="integer" 
+                                   string="Contribuables" help="Nombre de contribuables actifs"/>
+                        <aggregate name="nb_avis_emis" field="id" widget="integer" 
+                                   string="Avis Emis" help="Nombre d'avis d'imposition emis"/>
+                        <aggregate name="nb_impayes" field="id" widget="integer" 
+                                   string="Impayes" help="Nombre d'avis impayes" 
+                                   domain="[('state', '=', 'impaye')]"/>
+                        <aggregate name="montant_impayes" field="solde_du" widget="monetary" 
+                                   string="Montant Impayes" help="Montant total des impayes"
+                                   domain="[('solde_du', '>', 0)]"/>
+                    </group>
+                    
+                    <!-- Filtres Rapides -->
+                    <group>
+                        <filter name="filter_cette_annee" string="Cette Annee" 
+                                domain="[('annee_fiscale', '=', context_today().year)]"/>
+                        <filter name="filter_ce_mois" string="Ce Mois" 
+                                domain="[('date_emission', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                        <filter name="filter_en_retard" string="En Retard" 
+                                domain="[('est_en_retard', '=', True)]"/>
+                        <filter name="filter_urbanisme" string="Urbanisme" 
+                                domain="[('dossier_urbanisme_id', '!=', False)]"/>
+                    </group>
+                </dashboard>
+            </field>
+        </record>
+        
+        <!-- Graphique d'evolution du recouvrement (OBLIGATOIRE) -->
+        <record id="fiscalite_recouvrement_evolution_graph" model="ir.ui.view">
+            <field name="name">Evolution du Recouvrement</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <graph string="Evolution du Recouvrement" type="line" stacked="False">
+                    <field name="date_emission" type="row" interval="month"/>
+                    <field name="montant_total" type="measure" string="Montant Emis"/>
+                    <field name="montant_paye" type="measure" string="Montant Recouvre"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique de repartition par type de taxe (OBLIGATOIRE) -->
+        <record id="fiscalite_repartition_taxes_graph" model="ir.ui.view">
+            <field name="name">Repartition par Type de Taxe</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <graph string="Repartition par Type de Taxe" type="pie">
+                    <field name="type_taxe_id" type="row"/>
+                    <field name="montant_total" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique des delais de paiement (OBLIGATOIRE) -->
+        <record id="fiscalite_delais_paiement_graph" model="ir.ui.view">
+            <field name="name">Delais de Paiement</field>
+            <field name="model">fiscalite.paiement</field>
+            <field name="arch" type="xml">
+                <graph string="Delais de Paiement" type="bar">
+                    <field name="date_paiement" type="row" interval="week"/>
+                    <field name="montant" type="measure"/>
+                    <field name="mode_paiement" type="col"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot pour analyses detaillees (OBLIGATOIRE) -->
+        <record id="fiscalite_taxes_pivot" model="ir.ui.view">
+            <field name="name">Analyse des Taxes</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Taxes" display_quantity="true">
+                    <field name="type_taxe_id" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="montant_total" type="measure"/>
+                    <field name="montant_paye" type="measure"/>
+                    <field name="solde_du" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot Paiements -->
+        <record id="fiscalite_paiements_pivot" model="ir.ui.view">
+            <field name="name">Analyse des Paiements</field>
+            <field name="model">fiscalite.paiement</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Paiements">
+                    <field name="mode_paiement" type="row"/>
+                    <field name="caissier_id" type="col"/>
+                    <field name="montant" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Graphique de performance par caissier -->
+        <record id="fiscalite_performance_caissier_graph" model="ir.ui.view">
+            <field name="name">Performance par Caissier</field>
+            <field name="model">fiscalite.paiement</field>
+            <field name="arch" type="xml">
+                <graph string="Performance par Caissier" type="bar">
+                    <field name="caissier_id" type="row"/>
+                    <field name="montant" type="measure"/>
+                    <field name="date_paiement" type="col" interval="month"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique de taux de recouvrement -->
+        <record id="fiscalite_taux_recouvrement_graph" model="ir.ui.view">
+            <field name="name">Taux de Recouvrement</field>
+            <field name="model">fiscalite.type.taxe</field>
+            <field name="arch" type="xml">
+                <graph string="Taux de Recouvrement par Type" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="taux_recouvrement" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Action Dashboard Principal -->
+        <record id="action_fiscalite_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de Bord Fiscal</field>
+            <field name="res_model">fiscalite.avis.imposition</field>
+            <field name="view_mode">dashboard,graph,pivot</field>
+            <field name="view_id" ref="fiscalite_dashboard_model"/>
+            <field name="context">{
+                'search_default_filter_cette_annee': 1,
+                'group_by': ['state'],
+                'dashboard_mode': True
+            }</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Bienvenue sur le tableau de bord fiscal !
+                </p>
+                <p>
+                    Ce tableau de bord vous donne une vue d'ensemble de l'activite fiscale municipale :
+                    recouvrement, impayes, performance par type de taxe, etc.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Rapport de Recouvrement -->
+        <record id="action_fiscalite_rapport_recouvrement" model="ir.actions.act_window">
+            <field name="name">Rapport de Recouvrement</field>
+            <field name="res_model">fiscalite.avis.imposition</field>
+            <field name="view_mode">pivot,graph,tree</field>
+            <field name="view_id" ref="fiscalite_taxes_pivot"/>
+            <field name="context">{
+                'search_default_filter_cette_annee': 1,
+                'group_by': ['type_taxe_id', 'state']
+            }</field>
+        </record>
+        
+        <!-- Action Rapport d'Encaissements -->
+        <record id="action_fiscalite_rapport_encaissements" model="ir.actions.act_window">
+            <field name="name">Rapport d'Encaissements</field>
+            <field name="res_model">fiscalite.paiement</field>
+            <field name="view_mode">pivot,graph,tree</field>
+            <field name="view_id" ref="fiscalite_paiements_pivot"/>
+            <field name="context">{
+                'search_default_ce_mois': 1,
+                'group_by': ['mode_paiement', 'caissier_id']
+            }</field>
+        </record>
+        
+        <!-- Vue Dashboard Contribuables -->
+        <record id="fiscalite_contribuables_dashboard" model="ir.ui.view">
+            <field name="name">Dashboard Contribuables</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <dashboard>
+                    <view type="graph" ref="fiscalite_contribuables_evolution_graph"/>
+                    <view type="pivot" ref="fiscalite_contribuables_pivot"/>
+                    
+                    <group>
+                        <aggregate name="total_contribuables" field="id" widget="integer" 
+                                   string="Total Contribuables"/>
+                        <aggregate name="contribuables_actifs" field="id" widget="integer" 
+                                   string="Actifs" domain="[('statut_fiscal', '=', 'actif')]"/>
+                        <aggregate name="contribuables_en_retard" field="id" widget="integer" 
+                                   string="En Retard" domain="[('nb_avis_en_retard', '>', 0)]"/>
+                        <aggregate name="solde_total" field="solde" widget="monetary" 
+                                   string="Solde Total"/>
+                        <aggregate name="moyenne_solde" field="solde" widget="monetary" 
+                                   string="Solde Moyen"/>
+                        <aggregate name="nb_proprietes_total" field="nb_proprietes" widget="integer" 
+                                   string="Total Proprietes"/>
+                    </group>
+                </dashboard>
+            </field>
+        </record>
+        
+        <!-- Graphique evolution contribuables -->
+        <record id="fiscalite_contribuables_evolution_graph" model="ir.ui.view">
+            <field name="name">Evolution des Contribuables</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <graph string="Evolution des Contribuables" type="line">
+                    <field name="date_inscription" type="row" interval="month"/>
+                    <field name="id" type="measure" string="Nombre"/>
+                    <field name="categorie_contribuable" type="col"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Pivot Contribuables -->
+        <record id="fiscalite_contribuables_pivot" model="ir.ui.view">
+            <field name="name">Analyse des Contribuables</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Contribuables">
+                    <field name="categorie_contribuable" type="row"/>
+                    <field name="statut_fiscal" type="col"/>
+                    <field name="total_du" type="measure"/>
+                    <field name="total_paye" type="measure"/>
+                    <field name="solde" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Dashboard Zones Fiscales -->
+        <record id="fiscalite_zones_dashboard" model="ir.ui.view">
+            <field name="name">Dashboard Zones Fiscales</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <dashboard>
+                    <view type="graph" ref="fiscalite_zones_performance_graph"/>
+                    
+                    <group>
+                        <aggregate name="total_zones" field="id" widget="integer" 
+                                   string="Total Zones"/>
+                        <aggregate name="zones_actives" field="id" widget="integer" 
+                                   string="Zones Actives" domain="[('active', '=', True)]"/>
+                        <aggregate name="total_proprietes" field="nb_proprietes" widget="integer" 
+                                   string="Total Proprietes"/>
+                        <aggregate name="total_contribuables" field="nb_contribuables" widget="integer" 
+                                   string="Total Contribuables"/>
+                        <aggregate name="montant_total_taxes" field="montant_total_taxes" widget="monetary" 
+                                   string="Montant Total Taxes"/>
+                        <aggregate name="coefficient_moyen" field="coefficient_foncier" widget="float" 
+                                   string="Coefficient Moyen"/>
+                    </group>
+                </dashboard>
+            </field>
+        </record>
+        
+        <!-- Graphique performance zones -->
+        <record id="fiscalite_zones_performance_graph" model="ir.ui.view">
+            <field name="name">Performance par Zone</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <graph string="Performance par Zone" type="bar">
+                    <field name="name" type="row"/>
+                    <field name="montant_total_taxes" type="measure"/>
+                    <field name="type_zone" type="col"/>
+                </graph>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

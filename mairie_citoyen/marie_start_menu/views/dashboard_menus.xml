@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- ========================================= -->
+        <!-- ACTION CLIENT POUR LE TABLEAU DE BORD    -->
+        <!-- ========================================= -->
+        
+        <!-- Définir l'action client pour le dashboard -->
+        <record id="action_inasani_dashboard" model="ir.actions.client">
+            <field name="name">INASANI Dashboard</field>
+            <field name="tag">inasani_dashboard.dashboard_action</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- MODIFICATION DU MENU PRINCIPAL INASANI   -->
+        <!-- ========================================= -->
+        
+        <!-- Modifier le menu racine INASANI pour pointer vers le dashboard -->
+        <record id="inasani_base.menu_inasani_root" model="ir.ui.menu">
+            <field name="action" ref="action_inasani_dashboard"/>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- MENU ALTERNATIF (OPTIONNEL)              -->
+        <!-- ========================================= -->
+        
+        <!-- Menu alternatif pour accéder au dashboard si besoin -->
+        <menuitem id="menu_inasani_dashboard_alt" 
+                  name="Dashboard INASANI" 
+                  parent="inasani_base.menu_inasani_root" 
+                  action="action_inasani_dashboard" 
+                  sequence="1"
+                  groups="base.group_user"/>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS POUR LES CARTES DE CONFIGURATION -->
+        <!-- ========================================= -->
+        
+        <!-- Actions de configuration pour les cartes composites -->
+        <!-- Ces actions seront utilisées par les icônes d'engrenage -->
+        
+        <!-- Configuration AMM -->
+        <record id="action_amm_config" model="ir.actions.act_window">
+            <field name="name">Configuration AMM</field>
+            <field name="res_model">amm.request</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[]</field>
+            <field name="context">{'search_default_config_view': 1}</field>
+        </record>
+
+        <!-- Configuration Médicaments -->
+        <record id="action_medicaments_config" model="ir.actions.act_window">
+            <field name="name">Configuration Médicaments</field>
+            <field name="res_model">inasani.pharm.dci</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- Configuration Pharmacovigilance -->
+        <record id="action_pv_config" model="ir.actions.act_window">
+            <field name="name">Configuration Pharmacovigilance</field>
+            <field name="res_model">adr.report</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_config_view': 1}</field>
+        </record>
+
+        <!-- Actions pour les autres cartes (à adapter selon vos modèles) -->
+        <record id="action_laboratories_config" model="ir.actions.act_window">
+            <field name="name">Configuration Laboratoires</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('is_laboratory', '=', True)]</field>
+        </record>
+
+        <record id="action_inspections_config" model="ir.actions.act_window">
+            <field name="name">Configuration Inspections</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('is_company', '=', True)]</field>
+            <field name="context">{'default_is_company': True}</field>
+        </record>
+
+        <record id="action_imports_config" model="ir.actions.act_window">
+            <field name="name">Configuration Importations</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('supplier_rank', '>', 0)]</field>
+            <field name="context">{'default_supplier_rank': 1}</field>
+        </record>
+
+        <record id="action_reports_config" model="ir.actions.act_window">
+            <field name="name">Configuration Rapports</field>
+            <field name="res_model">ir.actions.report</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

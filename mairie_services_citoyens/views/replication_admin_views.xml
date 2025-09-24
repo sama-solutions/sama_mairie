@@ -1,0 +1,596 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Task 41: Interface de gestion des réplications
+    Interface complète d'administration pour gérer les réplications inter-municipales
+    - Vues de gestion des audits de réplication
+    - Interface de monitoring en temps réel
+    - Outils d'administration et de configuration
+    - Tableaux de bord et métriques
+    -->
+
+    <!-- ========== VUES AUDIT DE RÉPLICATION ========== -->
+
+    <!-- Vue Tree des Audits de Réplication -->
+    <record id="view_replication_audit_tree" model="ir.ui.view">
+        <field name="name">replication.audit.tree</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <tree string="Audits de Réplication" default_order="timestamp desc" decoration-success="validation_status=='success'" decoration-warning="validation_status=='warning'" decoration-danger="validation_status in ('error','failed')">
+                <field name="timestamp"/>
+                <field name="municipality_code"/>
+                <field name="target_municipality"/>
+                <field name="data_type"/>
+                <field name="records_processed"/>
+                <field name="validation_status" widget="badge" decoration-success="validation_status=='success'" decoration-warning="validation_status=='warning'" decoration-danger="validation_status in ('error','failed')"/>
+                <field name="compatibility_status" widget="badge"/>
+                <field name="coherence_status" widget="badge"/>
+                <field name="duration_ms"/>
+                <field name="throughput_records_per_second"/>
+                <field name="conflicts_resolved"/>
+                <field name="integrity_verified" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Form des Audits de Réplication -->
+    <record id="view_replication_audit_form" model="ir.ui.view">
+        <field name="name">replication.audit.form</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <form string="Audit de Réplication" create="false" edit="false">
+                <header>
+                    <field name="validation_status" widget="statusbar" statusbar_visible="success,warning,error,failed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_details" type="object" class="oe_stat_button" icon="fa-info-circle">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Détails</span>
+                            </div>
+                        </button>
+                        <button name="action_export_audit" type="object" class="oe_stat_button" icon="fa-download">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Exporter</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group name="identification" string="Identification">
+                            <field name="audit_id"/>
+                            <field name="municipality_code"/>
+                            <field name="target_municipality"/>
+                            <field name="api_version"/>
+                            <field name="data_type"/>
+                            <field name="timestamp"/>
+                        </group>
+                        <group name="status" string="Statuts">
+                            <field name="validation_status"/>
+                            <field name="compatibility_status"/>
+                            <field name="coherence_status"/>
+                            <field name="migration_applied" widget="boolean_toggle"/>
+                            <field name="integrity_verified" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Métriques" name="metrics">
+                            <group>
+                                <group name="records" string="Enregistrements">
+                                    <field name="records_count"/>
+                                    <field name="records_processed"/>
+                                    <field name="records_created"/>
+                                    <field name="records_updated"/>
+                                    <field name="records_failed"/>
+                                </group>
+                                <group name="conflicts" string="Conflits">
+                                    <field name="conflicts_detected"/>
+                                    <field name="conflicts_resolved"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group name="performance" string="Performance">
+                                    <field name="duration_ms"/>
+                                    <field name="throughput_records_per_second"/>
+                                    <field name="data_size_mb"/>
+                                </group>
+                                <group name="metadata" string="Métadonnées">
+                                    <field name="user_id"/>
+                                    <field name="source_ip"/>
+                                    <field name="data_checksum"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <page string="Détails Techniques" name="technical_details">
+                            <group>
+                                <field name="validation_details" widget="ace" options="{'mode': 'json'}" attrs="{'invisible': [('validation_details', '=', False)]}"/>
+                                <field name="error_details" widget="ace" options="{'mode': 'text'}" attrs="{'invisible': [('error_details', '=', False)]}"/>
+                                <field name="migration_details" widget="ace" options="{'mode': 'json'}" attrs="{'invisible': [('migration_details', '=', False)]}"/>
+                                <field name="conflict_details" widget="ace" options="{'mode': 'json'}" attrs="{'invisible': [('conflict_details', '=', False)]}"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vue Search des Audits de Réplication -->
+    <record id="view_replication_audit_search" model="ir.ui.view">
+        <field name="name">replication.audit.search</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Audits">
+                <field name="audit_id"/>
+                <field name="municipality_code"/>
+                <field name="target_municipality"/>
+                <field name="data_type"/>
+                <field name="validation_status"/>
+                
+                <filter string="Succès" name="filter_success" domain="[('validation_status', '=', 'success')]"/>
+                <filter string="Avertissements" name="filter_warning" domain="[('validation_status', '=', 'warning')]"/>
+                <filter string="Erreurs" name="filter_error" domain="[('validation_status', 'in', ['error', 'failed'])]"/>
+                
+                <separator/>
+                <filter string="Aujourd'hui" name="filter_today" domain="[('timestamp', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                <filter string="Cette semaine" name="filter_week" domain="[('timestamp', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Ce mois" name="filter_month" domain="[('timestamp', '&gt;=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                
+                <separator/>
+                <filter string="Intégrité vérifiée" name="filter_integrity" domain="[('integrity_verified', '=', True)]"/>
+                <filter string="Migration appliquée" name="filter_migration" domain="[('migration_applied', '=', True)]"/>
+                <filter string="Conflits résolus" name="filter_conflicts" domain="[('conflicts_resolved', '&gt;', 0)]"/>
+
+                <group expand="0" string="Grouper par">
+                    <filter string="Municipalité" name="group_municipality" context="{'group_by': 'municipality_code'}"/>
+                    <filter string="Type de données" name="group_data_type" context="{'group_by': 'data_type'}"/>
+                    <filter string="Statut" name="group_status" context="{'group_by': 'validation_status'}"/>
+                    <filter string="Date" name="group_date" context="{'group_by': 'timestamp:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Vue Kanban des Audits de Réplication -->
+    <record id="view_replication_audit_kanban" model="ir.ui.view">
+        <field name="name">replication.audit.kanban</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="validation_status" class="o_kanban_small_column">
+                <field name="audit_id"/>
+                <field name="municipality_code"/>
+                <field name="target_municipality"/>
+                <field name="data_type"/>
+                <field name="records_processed"/>
+                <field name="validation_status"/>
+                <field name="timestamp"/>
+                <field name="duration_ms"/>
+                <field name="conflicts_resolved"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="municipality_code"/> → <field name="target_municipality"/>
+                                        </strong>
+                                        <small class="o_kanban_record_subtitle text-muted">
+                                            <field name="data_type"/> - <field name="timestamp" widget="relative"/>
+                                        </small>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-if="record.validation_status.raw_value == 'success'" class="badge badge-success">✓</span>
+                                        <span t-if="record.validation_status.raw_value == 'warning'" class="badge badge-warning">⚠</span>
+                                        <span t-if="record.validation_status.raw_value == 'error'" class="badge badge-danger">✗</span>
+                                        <span t-if="record.validation_status.raw_value == 'failed'" class="badge badge-danger">💥</span>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <span class="fa fa-database"/> <field name="records_processed"/> enreg.
+                                        </div>
+                                        <div class="col-6">
+                                            <span class="fa fa-clock-o"/> <field name="duration_ms"/>ms
+                                        </div>
+                                    </div>
+                                    <div t-if="record.conflicts_resolved.raw_value > 0" class="mt-1">
+                                        <span class="fa fa-exclamation-triangle text-warning"/> <field name="conflicts_resolved"/> conflits résolus
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ========== VUES TÂCHES DE RÉSOLUTION DE CONFLITS ========== -->
+
+    <!-- Vue Tree des Tâches de Résolution -->
+    <record id="view_conflict_resolution_task_tree" model="ir.ui.view">
+        <field name="name">conflict.resolution.task.tree</field>
+        <field name="model">conflict.resolution.task</field>
+        <field name="arch" type="xml">
+            <tree string="Tâches de Résolution de Conflits" default_order="priority desc, created_date desc" decoration-info="status=='pending'" decoration-warning="status=='in_progress'" decoration-success="status=='resolved'" decoration-muted="status=='cancelled'">
+                <field name="display_name"/>
+                <field name="conflict_type"/>
+                <field name="priority" widget="priority"/>
+                <field name="status" widget="badge" decoration-info="status=='pending'" decoration-warning="status=='in_progress'" decoration-success="status=='resolved'" decoration-muted="status=='cancelled'"/>
+                <field name="assigned_to"/>
+                <field name="created_date"/>
+                <field name="due_date"/>
+                <field name="resolution_time_hours" attrs="{'invisible': [('status', '!=', 'resolved')]}"/>
+                <button name="action_assign_to_me" type="object" string="M'assigner" icon="fa-user" attrs="{'invisible': [('status', 'not in', ['pending', 'in_progress'])]}"/>
+                <button name="action_start_resolution" type="object" string="Résoudre" icon="fa-play" attrs="{'invisible': [('status', '!=', 'pending')]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Form des Tâches de Résolution -->
+    <record id="view_conflict_resolution_task_form" model="ir.ui.view">
+        <field name="name">conflict.resolution.task.form</field>
+        <field name="model">conflict.resolution.task</field>
+        <field name="arch" type="xml">
+            <form string="Tâche de Résolution de Conflit">
+                <header>
+                    <button name="action_assign_to_me" type="object" string="M'assigner" class="btn-primary" attrs="{'invisible': [('status', 'not in', ['pending', 'in_progress'])]}"/>
+                    <button name="action_start_resolution" type="object" string="Commencer la résolution" class="btn-primary" attrs="{'invisible': [('status', '!=', 'pending')]}"/>
+                    <button name="action_escalate" type="object" string="Escalader" class="btn-secondary" attrs="{'invisible': [('status', 'in', ['resolved', 'cancelled'])]}"/>
+                    <button name="action_cancel" type="object" string="Annuler" class="btn-secondary" attrs="{'invisible': [('status', '=', 'resolved')]}"/>
+                    <field name="status" widget="statusbar" statusbar_visible="pending,in_progress,resolved"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_conflict_details" type="object" class="oe_stat_button" icon="fa-search">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Détails du Conflit</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group name="conflict_info" string="Informations du Conflit">
+                            <field name="conflict_id"/>
+                            <field name="conflict_type"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="created_date"/>
+                            <field name="due_date"/>
+                        </group>
+                        <group name="assignment" string="Assignation">
+                            <field name="assigned_to"/>
+                            <field name="assigned_date"/>
+                            <field name="escalation_count"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Données du Conflit" name="conflict_data">
+                            <group>
+                                <group name="source" string="Données Source">
+                                    <field name="source_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                </group>
+                                <group name="target" string="Données Cible">
+                                    <field name="target_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                </group>
+                            </group>
+                            <group name="details" string="Détails du Conflit">
+                                <field name="conflict_details" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Résolution" name="resolution" attrs="{'invisible': [('status', 'in', ['pending', 'cancelled'])]}">
+                            <group>
+                                <group name="resolution_info" string="Informations de Résolution">
+                                    <field name="resolution_strategy"/>
+                                    <field name="resolved_date"/>
+                                    <field name="resolved_by"/>
+                                    <field name="resolution_time_hours"/>
+                                </group>
+                            </group>
+                            <group name="resolution_data" string="Données de Résolution">
+                                <field name="resolution_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+                            <group name="notes" string="Notes de Résolution">
+                                <field name="resolution_notes" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== ACTIONS ET MENUS ========== -->
+
+    <!-- Action pour les Audits de Réplication -->
+    <record id="action_replication_audit" model="ir.actions.act_window">
+        <field name="name">Audits de Réplication</field>
+        <field name="res_model">replication.audit</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="context">{'search_default_filter_week': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucun audit de réplication trouvé !
+            </p>
+            <p>
+                Les audits de réplication sont créés automatiquement lors des synchronisations inter-municipales.
+                Ils permettent de tracer toutes les opérations de réplication et d'analyser les performances.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action pour les Tâches de Résolution de Conflits -->
+    <record id="action_conflict_resolution_task" model="ir.actions.act_window">
+        <field name="name">Résolution de Conflits</field>
+        <field name="res_model">conflict.resolution.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('status', 'in', ['pending', 'in_progress'])]</field>
+        <field name="context">{'search_default_group_status': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune tâche de résolution en attente !
+            </p>
+            <p>
+                Les tâches de résolution de conflits sont créées automatiquement lorsque des conflits
+                de données nécessitent une intervention manuelle lors des réplications.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action pour Toutes les Tâches de Résolution -->
+    <record id="action_conflict_resolution_task_all" model="ir.actions.act_window">
+        <field name="name">Toutes les Tâches de Résolution</field>
+        <field name="res_model">conflict.resolution.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{'search_default_group_status': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune tâche de résolution trouvée !
+            </p>
+            <p>
+                Historique complet de toutes les tâches de résolution de conflits,
+                y compris celles qui ont été résolues ou annulées.
+            </p>
+        </field>
+    </record>
+
+    <!-- ========== VUES DASHBOARD PRINCIPAL ========== -->
+
+    <!-- Vue Dashboard de Réplication -->
+    <record id="view_replication_dashboard" model="ir.ui.view">
+        <field name="name">replication.dashboard</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <dashboard string="Tableau de Bord Réplication">
+                <view type="graph" ref="view_replication_audit_graph_success_rate"/>
+                <view type="pivot" ref="view_replication_audit_pivot"/>
+                <group>
+                    <aggregate name="total_replications" string="Total Réplications" field="id" group_operator="count"/>
+                    <aggregate name="avg_duration" string="Durée Moyenne (ms)" field="duration_ms" group_operator="avg"/>
+                    <aggregate name="total_records" string="Total Enregistrements" field="records_processed" group_operator="sum"/>
+                    <aggregate name="avg_throughput" string="Débit Moyen (enreg/s)" field="throughput_records_per_second" group_operator="avg"/>
+                </group>
+            </dashboard>
+        </field>
+    </record>
+
+    <!-- Vue Graph pour Taux de Succès -->
+    <record id="view_replication_audit_graph_success_rate" model="ir.ui.view">
+        <field name="name">replication.audit.graph.success</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Taux de Succès des Réplications" type="line">
+                <field name="timestamp" type="row" interval="day"/>
+                <field name="validation_status" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Vue Pivot pour Analyse -->
+    <record id="view_replication_audit_pivot" model="ir.ui.view">
+        <field name="name">replication.audit.pivot</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des Réplications">
+                <field name="municipality_code" type="row"/>
+                <field name="data_type" type="col"/>
+                <field name="records_processed" type="measure"/>
+                <field name="duration_ms" type="measure"/>
+                <field name="conflicts_resolved" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ========== MENUS PRINCIPAUX ========== -->
+
+    <!-- Menu Principal Réplication -->
+    <menuitem id="menu_replication_admin" name="Administration Réplication" sequence="10" web_icon="fa-sync-alt"/>
+
+    <!-- Sous-menus -->
+    <menuitem id="menu_replication_audit" name="Audits de Réplication" parent="menu_replication_admin" action="action_replication_audit" sequence="10"/>
+    
+    <menuitem id="menu_conflict_resolution" name="Résolution de Conflits" parent="menu_replication_admin" sequence="20"/>
+    <menuitem id="menu_conflict_pending" name="Tâches en Attente" parent="menu_conflict_resolution" action="action_conflict_resolution_task" sequence="10"/>
+    <menuitem id="menu_conflict_all" name="Toutes les Tâches" parent="menu_conflict_resolution" action="action_conflict_resolution_task_all" sequence="20"/>
+
+    <menuitem id="menu_replication_dashboard" name="Tableau de Bord" parent="menu_replication_admin" sequence="30"/>
+
+    <!-- ========== VUES SPÉCIALISÉES ========== -->
+
+    <!-- Vue Calendar pour les Tâches de Résolution -->
+    <record id="view_conflict_resolution_task_calendar" model="ir.ui.view">
+        <field name="name">conflict.resolution.task.calendar</field>
+        <field name="model">conflict.resolution.task</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendrier des Résolutions" date_start="created_date" date_stop="due_date" color="priority" mode="month">
+                <field name="name"/>
+                <field name="conflict_type"/>
+                <field name="assigned_to"/>
+                <field name="status"/>
+            </calendar>
+        </field>
+    </record>
+
+    <!-- Action Calendar pour les Tâches -->
+    <record id="action_conflict_resolution_calendar" model="ir.actions.act_window">
+        <field name="name">Calendrier des Résolutions</field>
+        <field name="res_model">conflict.resolution.task</field>
+        <field name="view_mode">calendar,tree,form</field>
+        <field name="view_id" ref="view_conflict_resolution_task_calendar"/>
+    </record>
+
+    <menuitem id="menu_conflict_calendar" name="Calendrier" parent="menu_conflict_resolution" action="action_conflict_resolution_calendar" sequence="30"/>
+
+    <!-- ========== RAPPORTS ET EXPORTS ========== -->
+
+    <!-- Action pour Rapport de Performance -->
+    <record id="action_replication_performance_report" model="ir.actions.server">
+        <field name="name">Rapport de Performance</field>
+        <field name="model_id" ref="model_replication_audit"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Générer un rapport de performance
+            action = env['replication.audit'].generate_performance_report(env.context.get('active_ids', []))
+        </field>
+    </record>
+
+    <!-- Action pour Export des Audits -->
+    <record id="action_replication_audit_export" model="ir.actions.server">
+        <field name="name">Exporter les Audits</field>
+        <field name="model_id" ref="model_replication_audit"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Exporter les audits sélectionnés
+            action = env['replication.audit'].export_audit_data('json', env.context.get('active_ids', []))
+        </field>
+    </record>
+
+    <!-- ========== WIDGETS ET VUES SPÉCIALISÉES ========== -->
+
+    <!-- Vue Activity pour les Tâches de Résolution -->
+    <record id="view_conflict_resolution_task_activity" model="ir.ui.view">
+        <field name="name">conflict.resolution.task.activity</field>
+        <field name="model">conflict.resolution.task</field>
+        <field name="arch" type="xml">
+            <activity string="Activités de Résolution">
+                <field name="assigned_to"/>
+                <templates>
+                    <div t-name="activity-box">
+                        <img t-att-src="activity_image('conflict.resolution.task', 'assigned_to', record.assigned_to.raw_value)" role="img" t-att-title="record.assigned_to.value" t-att-alt="record.assigned_to.value"/>
+                        <div>
+                            <strong><field name="name"/></strong>
+                            <div><field name="conflict_type"/> - <field name="priority" widget="priority"/></div>
+                            <div class="text-muted">
+                                Créé le <field name="created_date"/>
+                                <span t-if="record.due_date.raw_value"> - Échéance: <field name="due_date"/></span>
+                            </div>
+                        </div>
+                    </div>
+                </templates>
+            </activity>
+        </field>
+    </record>
+
+    <!-- ========== ACTIONS CONTEXTUELLES ========== -->
+
+    <!-- Action pour Forcer une Synchronisation -->
+    <record id="action_force_sync" model="ir.actions.server">
+        <field name="name">Forcer la Synchronisation</field>
+        <field name="model_id" ref="model_replication_audit"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Forcer une synchronisation
+            replication_service = env['replication.service']
+            result = replication_service.force_sync_all()
+            
+            if result['success']:
+                raise UserError("Synchronisation forcée lancée avec succès. %d opérations en cours." % result['total_syncs'])
+            else:
+                raise UserError("Erreur lors du lancement de la synchronisation: %s" % result.get('error', 'Erreur inconnue'))
+        </field>
+    </record>
+
+    <!-- Action pour Nettoyer les Anciens Audits -->
+    <record id="action_cleanup_old_audits" model="ir.actions.server">
+        <field name="name">Nettoyer les Anciens Audits</field>
+        <field name="model_id" ref="model_replication_audit"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Nettoyer les audits de plus de 90 jours
+            result = env['replication.audit'].cleanup_old_audits(90)
+            raise UserError("Nettoyage terminé. %d audits supprimés." % result['deleted_count'])
+        </field>
+    </record>
+
+    <!-- ========== CONFIGURATION ET PARAMÈTRES ========== -->
+
+    <!-- Vue de Configuration du Service de Réplication -->
+    <record id="view_replication_config" model="ir.ui.view">
+        <field name="name">replication.config.form</field>
+        <field name="model">replication.service</field>
+        <field name="arch" type="xml">
+            <form string="Configuration du Service de Réplication">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Configuration de la Réplication</h1>
+                    </div>
+                    
+                    <group>
+                        <group name="sync_config" string="Configuration de Synchronisation">
+                            <field name="auto_sync_interval_minutes"/>
+                            <field name="batch_size"/>
+                            <field name="max_retries"/>
+                            <field name="retry_delay_seconds"/>
+                            <field name="timeout_seconds"/>
+                        </group>
+                        <group name="conflict_config" string="Configuration des Conflits">
+                            <field name="conflict_resolution_strategy"/>
+                            <field name="enable_monitoring"/>
+                            <field name="enable_metrics"/>
+                        </group>
+                    </group>
+
+                    <footer>
+                        <button name="update_configuration" type="object" string="Sauvegarder" class="btn-primary"/>
+                        <button name="test_configuration" type="object" string="Tester" class="btn-secondary"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour la Configuration -->
+    <record id="action_replication_config" model="ir.actions.act_window">
+        <field name="name">Configuration de la Réplication</field>
+        <field name="res_model">replication.service</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_replication_config"/>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_replication_config" name="Configuration" parent="menu_replication_admin" action="action_replication_config" sequence="40"/>
+
+</odoo>

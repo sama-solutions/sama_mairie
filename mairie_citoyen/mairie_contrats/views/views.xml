@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_mairie_contrats_item_tree" model="ir.ui.view">
+      <field name="name">mairie.contrats.item.tree</field>
+      <field name="model">mairie.contrats.item</field>
+      <field name="arch" type="xml">
+        <list multi_edit="1">
+          <field name="sequence"/>
+          <field name="name"/>
+          <field name="active"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_mairie_contrats_item_form" model="ir.ui.view">
+      <field name="name">mairie.contrats.item.form</field>
+      <field name="model">mairie.contrats.item</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="sequence"/>
+              <field name="active"/>
+              <field name="description"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_mairie_contrats_item" model="ir.actions.act_window">
+      <field name="name">Mairie Contrats - Éléments</field>
+      <field name="res_model">mairie.contrats.item</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_mairie_contrats" name="Mairie Contrats" parent="mairie_citoyen.menu_mairie_root" sequence="50"/>
+    <menuitem id="menu_mairie_contrats_items" name="Éléments" parent="menu_mairie_contrats" action="action_mairie_contrats_item" sequence="10"/>
+  </data>
+</odoo>

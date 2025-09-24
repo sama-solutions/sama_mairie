@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Task 53: Interface d'administration des présences communales -->
+    
+    <!-- ========== VUES LISTE ET FORMULAIRE PRÉSENCES ========== -->
+    
+    <!-- Vue liste des présences communales avec filtres avancés -->
+    <record id="view_presence_communale_admin_tree" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.tree</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <tree string="Administration des Présences Communales" 
+                  decoration-success="statut=='active'" 
+                  decoration-warning="statut=='pending'" 
+                  decoration-danger="statut=='expired'"
+                  multi_edit="1">
+                
+                <!-- Colonnes principales -->
+                <field name="citoyen_id" string="Citoyen"/>
+                <field name="municipality_code" string="Code Commune"/>
+                <field name="municipality_name" string="Nom Commune"/>
+                <field name="type_presence" string="Type de Présence"/>
+                <field name="statut" string="Statut"/>
+                <field name="date_debut" string="Date Début"/>
+                <field name="date_fin" string="Date Fin"/>
+                <field name="droits_acces" string="Droits d'Accès"/>
+                
+                <!-- Colonnes de métadonnées -->
+                <field name="create_date" string="Créé le" optional="hide"/>
+                <field name="write_date" string="Modifié le" optional="hide"/>
+                <field name="create_uid" string="Créé par" optional="hide"/>
+                <field name="write_uid" string="Modifié par" optional="hide"/>
+                
+                <!-- Actions contextuelles -->
+                <button name="action_activate_presence" 
+                        type="object" 
+                        string="Activer" 
+                        icon="fa-check-circle"
+                        attrs="{'invisible': [('statut', '=', 'active')]}"/>
+                        
+                <button name="action_suspend_presence" 
+                        type="object" 
+                        string="Suspendre" 
+                        icon="fa-pause-circle"
+                        attrs="{'invisible': [('statut', '!=', 'active')]}"/>
+                        
+                <button name="action_expire_presence" 
+                        type="object" 
+                        string="Expirer" 
+                        icon="fa-times-circle"
+                        attrs="{'invisible': [('statut', '=', 'expired')]}"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue formulaire détaillée des présences -->
+    <record id="view_presence_communale_admin_form" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.form</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <form string="Administration Présence Communale">
+                <header>
+                    <!-- Boutons d'action dans l'en-tête -->
+                    <button name="action_activate_presence" 
+                            type="object" 
+                            string="Activer" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('statut', '=', 'active')]}"/>
+                            
+                    <button name="action_suspend_presence" 
+                            type="object" 
+                            string="Suspendre" 
+                            class="btn-warning"
+                            attrs="{'invisible': [('statut', '!=', 'active')]}"/>
+                            
+                    <button name="action_expire_presence" 
+                            type="object" 
+                            string="Expirer" 
+                            class="btn-danger"
+                            attrs="{'invisible': [('statut', '=', 'expired')]}"/>
+                            
+                    <button name="action_renew_presence" 
+                            type="object" 
+                            string="Renouveler" 
+                            class="btn-success"
+                            attrs="{'invisible': [('statut', '!=', 'expired')]}"/>
+                    
+                    <!-- Indicateur de statut -->
+                    <field name="statut" widget="statusbar" statusbar_visible="pending,active,suspended,expired"/>
+                </header>
+                
+                <sheet>
+                    <!-- Titre avec informations clés -->
+                    <div class="oe_title">
+                        <h1>
+                            <field name="municipality_name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="citoyen_id" readonly="1"/>
+                        </h2>
+                    </div>
+                    
+                    <!-- Informations principales -->
+                    <group>
+                        <group string="Informations de Présence">
+                            <field name="municipality_code"/>
+                            <field name="type_presence"/>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                            <field name="duree_presence_jours" readonly="1"/>
+                        </group>
+                        
+                        <group string="Droits et Permissions">
+                            <field name="droits_acces" widget="many2many_tags"/>
+                            <field name="niveau_acces"/>
+                            <field name="restrictions_acces" widget="text"/>
+                        </group>
+                    </group>
+                    
+                    <!-- Onglets avec informations détaillées -->
+                    <notebook>
+                        <!-- Onglet Détails -->
+                        <page string="Détails de la Présence">
+                            <group>
+                                <group string="Informations Complémentaires">
+                                    <field name="motif_presence"/>
+                                    <field name="adresse_locale"/>
+                                    <field name="contact_local"/>
+                                    <field name="document_justificatif"/>
+                                </group>
+                                
+                                <group string="Validation et Contrôle">
+                                    <field name="validee_par"/>
+                                    <field name="date_validation"/>
+                                    <field name="numero_autorisation"/>
+                                    <field name="conditions_particulieres" widget="text"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Commentaires et Notes">
+                                <field name="commentaires" widget="text" placeholder="Commentaires administratifs..."/>
+                                <field name="notes_internes" widget="text" placeholder="Notes internes (non visibles par le citoyen)..."/>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Historique -->
+                        <page string="Historique des Modifications">
+                            <group>
+                                <group string="Informations de Création">
+                                    <field name="create_date" readonly="1"/>
+                                    <field name="create_uid" readonly="1"/>
+                                </group>
+                                
+                                <group string="Dernière Modification">
+                                    <field name="write_date" readonly="1"/>
+                                    <field name="write_uid" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Historique des changements de statut -->
+                            <group string="Historique des Statuts">
+                                <field name="historique_statuts" readonly="1" widget="text"/>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Services Associés -->
+                        <page string="Services et Demandes">
+                            <field name="service_demande_ids" readonly="1">
+                                <tree string="Demandes de Services Liées">
+                                    <field name="reference"/>
+                                    <field name="service_type_id"/>
+                                    <field name="statut"/>
+                                    <field name="date_demande"/>
+                                    <field name="commune_traitement"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <!-- Onglet Statistiques -->
+                        <page string="Statistiques d'Usage">
+                            <group>
+                                <group string="Métriques de Présence">
+                                    <field name="nombre_services_utilises" readonly="1"/>
+                                    <field name="derniere_activite" readonly="1"/>
+                                    <field name="frequence_utilisation" readonly="1"/>
+                                </group>
+                                
+                                <group string="Indicateurs de Performance">
+                                    <field name="taux_satisfaction" readonly="1"/>
+                                    <field name="temps_moyen_traitement" readonly="1"/>
+                                    <field name="score_engagement" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <!-- Chatter pour le suivi des communications -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban pour visualisation rapide -->
+    <record id="view_presence_communale_admin_kanban" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.kanban</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="statut" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="citoyen_id"/>
+                <field name="municipality_name"/>
+                <field name="type_presence"/>
+                <field name="statut"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="droits_acces"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <!-- En-tête de la carte -->
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="citoyen_id"/>
+                                        </strong>
+                                        <br/>
+                                        <small class="o_kanban_record_subtitle text-muted">
+                                            <field name="municipality_name"/>
+                                        </small>
+                                    </div>
+                                    
+                                    <!-- Badge de statut -->
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-attf-class="badge badge-pill #{record.statut.raw_value === 'active' ? 'badge-success' : record.statut.raw_value === 'pending' ? 'badge-warning' : record.statut.raw_value === 'suspended' ? 'badge-info' : 'badge-danger'}">
+                                            <field name="statut"/>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <!-- Informations principales -->
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Type:</strong><br/>
+                                            <field name="type_presence"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <strong>Début:</strong><br/>
+                                            <field name="date_debut"/>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mt-2">
+                                        <div class="col-12">
+                                            <strong>Droits d'accès:</strong><br/>
+                                            <field name="droits_acces" widget="many2many_tags"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Actions rapides -->
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="activity_ids" widget="kanban_activity"/>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <button name="action_activate_presence" 
+                                                type="object" 
+                                                class="btn btn-sm btn-primary"
+                                                t-if="record.statut.raw_value !== 'active'">
+                                            Activer
+                                        </button>
+                                        <button name="action_suspend_presence" 
+                                                type="object" 
+                                                class="btn btn-sm btn-warning"
+                                                t-if="record.statut.raw_value === 'active'">
+                                            Suspendre
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- ========== VUES DE RECHERCHE ET FILTRES ========== -->
+    
+    <!-- Vue de recherche avec filtres avancés -->
+    <record id="view_presence_communale_admin_search" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.search</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Présences Communales">
+                <!-- Champs de recherche -->
+                <field name="citoyen_id" string="Citoyen" 
+                       filter_domain="['|', ('citoyen_id.nom', 'ilike', self), ('citoyen_id.prenom', 'ilike', self)]"/>
+                <field name="municipality_code" string="Code Commune"/>
+                <field name="municipality_name" string="Nom Commune"/>
+                <field name="type_presence" string="Type de Présence"/>
+                <field name="statut" string="Statut"/>
+                <field name="droits_acces" string="Droits d'Accès"/>
+                
+                <!-- Filtres prédéfinis -->
+                <filter string="Présences Actives" 
+                        name="filter_active" 
+                        domain="[('statut', '=', 'active')]"/>
+                        
+                <filter string="Présences En Attente" 
+                        name="filter_pending" 
+                        domain="[('statut', '=', 'pending')]"/>
+                        
+                <filter string="Présences Suspendues" 
+                        name="filter_suspended" 
+                        domain="[('statut', '=', 'suspended')]"/>
+                        
+                <filter string="Présences Expirées" 
+                        name="filter_expired" 
+                        domain="[('statut', '=', 'expired')]"/>
+                
+                <separator/>
+                
+                <!-- Filtres par type de présence -->
+                <filter string="Résidents" 
+                        name="filter_residents" 
+                        domain="[('type_presence', '=', 'resident')]"/>
+                        
+                <filter string="Travailleurs" 
+                        name="filter_workers" 
+                        domain="[('type_presence', '=', 'worker')]"/>
+                        
+                <filter string="Étudiants" 
+                        name="filter_students" 
+                        domain="[('type_presence', '=', 'student')]"/>
+                        
+                <filter string="Visiteurs" 
+                        name="filter_visitors" 
+                        domain="[('type_presence', '=', 'visitor')]"/>
+                
+                <separator/>
+                
+                <!-- Filtres temporels -->
+                <filter string="Créées Aujourd'hui" 
+                        name="filter_today" 
+                        domain="[('create_date', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+                        
+                <filter string="Créées Cette Semaine" 
+                        name="filter_week" 
+                        domain="[('create_date', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                        
+                <filter string="Créées Ce Mois" 
+                        name="filter_month" 
+                        domain="[('create_date', '&gt;=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                
+                <separator/>
+                
+                <!-- Filtres par droits d'accès -->
+                <filter string="Accès Complet" 
+                        name="filter_full_access" 
+                        domain="[('niveau_acces', '=', 'full')]"/>
+                        
+                <filter string="Accès Limité" 
+                        name="filter_limited_access" 
+                        domain="[('niveau_acces', '=', 'limited')]"/>
+                        
+                <filter string="Accès Lecture Seule" 
+                        name="filter_readonly_access" 
+                        domain="[('niveau_acces', '=', 'readonly')]"/>
+                
+                <separator/>
+                
+                <!-- Groupements -->
+                <group expand="0" string="Grouper par">
+                    <filter string="Statut" name="group_statut" context="{'group_by': 'statut'}"/>
+                    <filter string="Type de Présence" name="group_type" context="{'group_by': 'type_presence'}"/>
+                    <filter string="Commune" name="group_municipality" context="{'group_by': 'municipality_code'}"/>
+                    <filter string="Niveau d'Accès" name="group_access_level" context="{'group_by': 'niveau_acces'}"/>
+                    <filter string="Date de Création" name="group_create_date" context="{'group_by': 'create_date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- ========== VUES GRAPHIQUES ET TABLEAUX DE BORD ========== -->
+    
+    <!-- Vue graphique pour les statistiques -->
+    <record id="view_presence_communale_admin_graph" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.graph</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <graph string="Statistiques des Présences" type="bar">
+                <field name="municipality_code" type="row"/>
+                <field name="type_presence" type="col"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Vue pivot pour analyses croisées -->
+    <record id="view_presence_communale_admin_pivot" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.admin.pivot</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des Présences">
+                <field name="municipality_code" type="row"/>
+                <field name="type_presence" type="col"/>
+                <field name="statut" type="col"/>
+                <field name="id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- ========== ACTIONS ET MENUS ========== -->
+    
+    <!-- Action principale pour l'administration des présences -->
+    <record id="action_presence_communale_admin" model="ir.actions.act_window">
+        <field name="name">Administration des Présences</field>
+        <field name="res_model">mairie.presence.communale</field>
+        <field name="view_mode">kanban,tree,form,graph,pivot</field>
+        <field name="view_id" ref="view_presence_communale_admin_kanban"/>
+        <field name="search_view_id" ref="view_presence_communale_admin_search"/>
+        <field name="context">{
+            'search_default_filter_active': 1,
+            'search_default_group_municipality': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Aucune présence communale trouvée !
+            </p>
+            <p>
+                L'administration des présences communales vous permet de gérer
+                les différents types de présence des citoyens dans les municipalités.
+            </p>
+            <p>
+                Vous pouvez activer, suspendre ou expirer les présences selon
+                les besoins administratifs.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action pour les présences en attente de validation -->
+    <record id="action_presence_pending_validation" model="ir.actions.act_window">
+        <field name="name">Présences en Attente</field>
+        <field name="res_model">mairie.presence.communale</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_id" ref="view_presence_communale_admin_tree"/>
+        <field name="domain">[('statut', '=', 'pending')]</field>
+        <field name="context">{
+            'search_default_filter_pending': 1,
+            'default_statut': 'pending'
+        }</field>
+    </record>
+    
+    <!-- Action pour les présences expirées -->
+    <record id="action_presence_expired" model="ir.actions.act_window">
+        <field name="name">Présences Expirées</field>
+        <field name="res_model">mairie.presence.communale</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_id" ref="view_presence_communale_admin_tree"/>
+        <field name="domain">[('statut', '=', 'expired')]</field>
+        <field name="context">{
+            'search_default_filter_expired': 1,
+            'default_statut': 'expired'
+        }</field>
+    </record>
+    
+    <!-- Action pour les statistiques par commune -->
+    <record id="action_presence_statistics_by_municipality" model="ir.actions.act_window">
+        <field name="name">Statistiques par Commune</field>
+        <field name="res_model">mairie.presence.communale</field>
+        <field name="view_mode">graph,pivot</field>
+        <field name="view_id" ref="view_presence_communale_admin_graph"/>
+        <field name="context">{
+            'search_default_group_municipality': 1,
+            'search_default_filter_active': 1
+        }</field>
+    </record>
+    
+    <!-- ========== MENUS DE NAVIGATION ========== -->
+    
+    <!-- Menu principal Administration des Présences -->
+    <menuitem id="menu_presence_admin_main"
+              name="Administration Présences"
+              parent="mairie_services_citoyens.menu_mairie_services_citoyens_root"
+              sequence="30"/>
+    
+    <!-- Sous-menu Gestion des Présences -->
+    <menuitem id="menu_presence_admin_management"
+              name="Gestion des Présences"
+              parent="menu_presence_admin_main"
+              action="action_presence_communale_admin"
+              sequence="10"/>
+    
+    <!-- Sous-menu Validation des Présences -->
+    <menuitem id="menu_presence_pending_validation"
+              name="Validation en Attente"
+              parent="menu_presence_admin_main"
+              action="action_presence_pending_validation"
+              sequence="20"/>
+    
+    <!-- Sous-menu Présences Expirées -->
+    <menuitem id="menu_presence_expired"
+              name="Présences Expirées"
+              parent="menu_presence_admin_main"
+              action="action_presence_expired"
+              sequence="30"/>
+    
+    <!-- Sous-menu Statistiques -->
+    <menuitem id="menu_presence_statistics"
+              name="Statistiques"
+              parent="menu_presence_admin_main"
+              action="action_presence_statistics_by_municipality"
+              sequence="40"/>
+    
+    <!-- ========== ACTIONS SERVEUR POUR AUTOMATISATION ========== -->
+    
+    <!-- Action serveur pour activation en masse -->
+    <record id="action_server_activate_presences" model="ir.actions.server">
+        <field name="name">Activer les Présences Sélectionnées</field>
+        <field name="model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    if record.statut != 'active':
+        record.action_activate_presence()
+        </field>
+    </record>
+    
+    <!-- Action serveur pour suspension en masse -->
+    <record id="action_server_suspend_presences" model="ir.actions.server">
+        <field name="name">Suspendre les Présences Sélectionnées</field>
+        <field name="model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    if record.statut == 'active':
+        record.action_suspend_presence()
+        </field>
+    </record>
+    
+    <!-- Action serveur pour expiration en masse -->
+    <record id="action_server_expire_presences" model="ir.actions.server">
+        <field name="name">Expirer les Présences Sélectionnées</field>
+        <field name="model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_model_id" ref="model_mairie_presence_communale"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">
+for record in records:
+    if record.statut != 'expired':
+        record.action_expire_presence()
+        </field>
+    </record>
+    
+    <!-- ========== RÈGLES D'ACCÈS ET SÉCURITÉ ========== -->
+    
+    <!-- Règle d'accès pour les administrateurs multi-commune -->
+    <record id="access_presence_admin_multi_commune_manager" model="ir.model.access">
+        <field name="name">Présence Admin - Gestionnaire Multi-Commune</field>
+        <field name="model_id" ref="model_mairie_presence_communale"/>
+        <field name="group_id" ref="group_multi_commune_manager"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <!-- Règle d'accès pour les utilisateurs multi-commune -->
+    <record id="access_presence_admin_multi_commune_user" model="ir.model.access">
+        <field name="name">Présence Admin - Utilisateur Multi-Commune</field>
+        <field name="model_id" ref="model_mairie_presence_communale"/>
+        <field name="group_id" ref="group_multi_commune_user"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- ========== VUES SPÉCIALISÉES POUR DIFFÉRENTS CONTEXTES ========== -->
+    
+    <!-- Vue simplifiée pour validation rapide -->
+    <record id="view_presence_validation_tree" model="ir.ui.view">
+        <field name="name">mairie.presence.communale.validation.tree</field>
+        <field name="model">mairie.presence.communale</field>
+        <field name="arch" type="xml">
+            <tree string="Validation des Présences" 
+                  decoration-warning="statut=='pending'"
+                  editable="bottom">
+                
+                <field name="citoyen_id" readonly="1"/>
+                <field name="municipality_name" readonly="1"/>
+                <field name="type_presence" readonly="1"/>
+                <field name="date_debut" readonly="1"/>
+                <field name="date_fin"/>
+                <field name="statut"/>
+                <field name="droits_acces" widget="many2many_tags"/>
+                <field name="commentaires" placeholder="Commentaires de validation..."/>
+                
+                <button name="action_activate_presence" 
+                        type="object" 
+                        string="Valider" 
+                        icon="fa-check"
+                        attrs="{'invisible': [('statut', '!=', 'pending')]}"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action pour validation rapide -->
+    <record id="action_presence_quick_validation" model="ir.actions.act_window">
+        <field name="name">Validation Rapide</field>
+        <field name="res_model">mairie.presence.communale</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="view_presence_validation_tree"/>
+        <field name="domain">[('statut', '=', 'pending')]</field>
+        <field name="context">{'default_statut': 'pending'}</field>
+    </record>
+    
+    <!-- Menu pour validation rapide -->
+    <menuitem id="menu_presence_quick_validation"
+              name="Validation Rapide"
+              parent="menu_presence_admin_main"
+              action="action_presence_quick_validation"
+              sequence="15"/>
+
+</odoo>

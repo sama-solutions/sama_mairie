@@ -1,0 +1,504 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- ========== VUES API USAGE LOG ========== -->
+        
+        <!-- Vue Tree API Usage Log -->
+        <record id="view_api_usage_log_tree" model="ir.ui.view">
+            <field name="name">api.usage.log.tree</field>
+            <field name="model">api.usage.log</field>
+            <field name="arch" type="xml">
+                <tree string="Journal d'Utilisation API" decoration-success="success==True" 
+                      decoration-danger="success==False" default_order="timestamp desc">
+                    <field name="timestamp"/>
+                    <field name="api_version" widget="badge"/>
+                    <field name="municipality_code"/>
+                    <field name="endpoint"/>
+                    <field name="method" widget="badge"/>
+                    <field name="status_code" widget="badge" 
+                           decoration-success="status_code&lt;300"
+                           decoration-warning="status_code&gt;=300 and status_code&lt;400"
+                           decoration-danger="status_code&gt;=400"/>
+                    <field name="success" widget="boolean_toggle"/>
+                    <field name="response_time_ms"/>
+                    <field name="request_size_bytes"/>
+                    <field name="response_size_bytes"/>
+                    <field name="error_message"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form API Usage Log -->
+        <record id="view_api_usage_log_form" model="ir.ui.view">
+            <field name="name">api.usage.log.form</field>
+            <field name="model">api.usage.log</field>
+            <field name="arch" type="xml">
+                <form string="Journal d'Utilisation API" create="false" edit="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="api_info">
+                                <field name="api_version"/>
+                                <field name="municipality_code"/>
+                                <field name="endpoint"/>
+                                <field name="method"/>
+                                <field name="timestamp"/>
+                            </group>
+                            <group name="response_info">
+                                <field name="status_code"/>
+                                <field name="success"/>
+                                <field name="response_time_ms"/>
+                                <field name="request_size_bytes"/>
+                                <field name="response_size_bytes"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Détails" name="details">
+                                <group>
+                                    <field name="user_agent"/>
+                                    <field name="ip_address"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="error_message" nolabel="1" 
+                                           attrs="{'invisible': [('error_message', '=', False)]}"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Search API Usage Log -->
+        <record id="view_api_usage_log_search" model="ir.ui.view">
+            <field name="name">api.usage.log.search</field>
+            <field name="model">api.usage.log</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Logs d'Utilisation">
+                    <field name="api_version" string="Version API"/>
+                    <field name="municipality_code" string="Municipalité"/>
+                    <field name="endpoint" string="Endpoint"/>
+                    <field name="method" string="Méthode"/>
+                    
+                    <filter name="success" string="Succès" domain="[('success', '=', True)]"/>
+                    <filter name="errors" string="Erreurs" domain="[('success', '=', False)]"/>
+                    <filter name="today" string="Aujourd'hui" 
+                            domain="[('timestamp', '>=', datetime.datetime.now().replace(hour=0, minute=0, second=0))]"/>
+                    <filter name="this_week" string="Cette Semaine" 
+                            domain="[('timestamp', '>=', (datetime.datetime.now() - datetime.timedelta(days=7)))]"/>
+                    
+                    <separator/>
+                    <filter name="slow_requests" string="Requêtes Lentes (>1s)" 
+                            domain="[('response_time_ms', '>', 1000)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_api_version" string="Version API" context="{'group_by': 'api_version'}"/>
+                        <filter name="group_municipality" string="Municipalité" context="{'group_by': 'municipality_code'}"/>
+                        <filter name="group_endpoint" string="Endpoint" context="{'group_by': 'endpoint'}"/>
+                        <filter name="group_method" string="Méthode" context="{'group_by': 'method'}"/>
+                        <filter name="group_date" string="Date" context="{'group_by': 'timestamp:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Vue Graph API Usage Log -->
+        <record id="view_api_usage_log_graph" model="ir.ui.view">
+            <field name="name">api.usage.log.graph</field>
+            <field name="model">api.usage.log</field>
+            <field name="arch" type="xml">
+                <graph string="Statistiques d'Utilisation API" type="line">
+                    <field name="timestamp" type="row" interval="day"/>
+                    <field name="api_version" type="col"/>
+                    <field name="response_time_ms" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Vue Pivot API Usage Log -->
+        <record id="view_api_usage_log_pivot" model="ir.ui.view">
+            <field name="name">api.usage.log.pivot</field>
+            <field name="model">api.usage.log</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse d'Utilisation API">
+                    <field name="api_version" type="row"/>
+                    <field name="municipality_code" type="row"/>
+                    <field name="timestamp" type="col" interval="day"/>
+                    <field name="response_time_ms" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- ========== VUES REPLICATION AUDIT ========== -->
+        
+        <!-- Vue Tree Replication Audit -->
+        <record id="view_replication_audit_tree" model="ir.ui.view">
+            <field name="name">replication.audit.tree</field>
+            <field name="model">replication.audit</field>
+            <field name="arch" type="xml">
+                <tree string="Audit de Réplication" decoration-success="validation_status=='success' and compatibility_status=='compatible'" 
+                      decoration-warning="validation_status=='warning' or compatibility_status=='migration_required'" 
+                      decoration-danger="validation_status=='failed' or compatibility_status=='incompatible'"
+                      default_order="timestamp desc">
+                    <field name="timestamp"/>
+                    <field name="municipality_code"/>
+                    <field name="api_version" widget="badge"/>
+                    <field name="data_type"/>
+                    <field name="sync_id"/>
+                    <field name="records_count"/>
+                    <field name="records_processed"/>
+                    <field name="conflicts_resolved"/>
+                    <field name="validation_status" widget="badge" 
+                           decoration-success="validation_status=='success'"
+                           decoration-warning="validation_status=='warning'"
+                           decoration-danger="validation_status=='failed'"/>
+                    <field name="compatibility_status" widget="badge" 
+                           decoration-success="compatibility_status=='compatible'"
+                           decoration-warning="compatibility_status=='migration_required'"
+                           decoration-danger="compatibility_status=='incompatible'"/>
+                    <field name="coherence_status" widget="badge" 
+                           decoration-success="coherence_status=='coherent'"
+                           decoration-warning="coherence_status=='resolved'"
+                           decoration-danger="coherence_status=='conflicts'"/>
+                    <field name="migration_applied" widget="boolean_toggle"/>
+                    <field name="duration_ms"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form Replication Audit -->
+        <record id="view_replication_audit_form" model="ir.ui.view">
+            <field name="name">replication.audit.form</field>
+            <field name="model">replication.audit</field>
+            <field name="arch" type="xml">
+                <form string="Audit de Réplication" create="false" edit="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="audit_info">
+                                <field name="audit_id"/>
+                                <field name="municipality_code"/>
+                                <field name="api_version"/>
+                                <field name="data_type"/>
+                                <field name="sync_id"/>
+                                <field name="timestamp"/>
+                                <field name="duration_ms"/>
+                            </group>
+                            <group name="metrics">
+                                <field name="records_count"/>
+                                <field name="records_processed"/>
+                                <field name="conflicts_resolved"/>
+                                <field name="migration_applied"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="statuses">
+                                <field name="validation_status"/>
+                                <field name="compatibility_status"/>
+                                <field name="coherence_status"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Détails de Validation" name="validation">
+                                <field name="validation_details" widget="ace" readonly="1" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Détails de Compatibilité" name="compatibility">
+                                <field name="compatibility_details" widget="ace" readonly="1" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Détails de Cohérence" name="coherence">
+                                <field name="coherence_details" widget="ace" readonly="1" nolabel="1"/>
+                            </page>
+                            
+                            <page string="Erreurs" name="errors" 
+                                  attrs="{'invisible': [('error_details', '=', False)]}">
+                                <field name="error_details" widget="ace" readonly="1" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Search Replication Audit -->
+        <record id="view_replication_audit_search" model="ir.ui.view">
+            <field name="name">replication.audit.search</field>
+            <field name="model">replication.audit</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Audits de Réplication">
+                    <field name="municipality_code" string="Municipalité"/>
+                    <field name="api_version" string="Version API"/>
+                    <field name="data_type" string="Type de Données"/>
+                    <field name="sync_id" string="ID Sync"/>
+                    
+                    <filter name="validation_success" string="Validation Réussie" 
+                            domain="[('validation_status', '=', 'success')]"/>
+                    <filter name="validation_failed" string="Validation Échouée" 
+                            domain="[('validation_status', '=', 'failed')]"/>
+                    <filter name="compatible" string="Compatible" 
+                            domain="[('compatibility_status', '=', 'compatible')]"/>
+                    <filter name="migration_required" string="Migration Requise" 
+                            domain="[('compatibility_status', '=', 'migration_required')]"/>
+                    <filter name="coherent" string="Cohérent" 
+                            domain="[('coherence_status', '=', 'coherent')]"/>
+                    <filter name="conflicts" string="Conflits" 
+                            domain="[('coherence_status', '=', 'conflicts')]"/>
+                    
+                    <separator/>
+                    <filter name="today" string="Aujourd'hui" 
+                            domain="[('timestamp', '>=', datetime.datetime.now().replace(hour=0, minute=0, second=0))]"/>
+                    <filter name="this_week" string="Cette Semaine" 
+                            domain="[('timestamp', '>=', (datetime.datetime.now() - datetime.timedelta(days=7)))]"/>
+                    <filter name="migration_applied" string="Migration Appliquée" 
+                            domain="[('migration_applied', '=', True)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_municipality" string="Municipalité" context="{'group_by': 'municipality_code'}"/>
+                        <filter name="group_api_version" string="Version API" context="{'group_by': 'api_version'}"/>
+                        <filter name="group_data_type" string="Type de Données" context="{'group_by': 'data_type'}"/>
+                        <filter name="group_validation_status" string="Statut Validation" context="{'group_by': 'validation_status'}"/>
+                        <filter name="group_date" string="Date" context="{'group_by': 'timestamp:day'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Vue Graph Replication Audit -->
+        <record id="view_replication_audit_graph" model="ir.ui.view">
+            <field name="name">replication.audit.graph</field>
+            <field name="model">replication.audit</field>
+            <field name="arch" type="xml">
+                <graph string="Statistiques d'Audit de Réplication" type="bar">
+                    <field name="timestamp" type="row" interval="day"/>
+                    <field name="validation_status" type="col"/>
+                    <field name="records_processed" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- ========== VUES API SCHEMA MANAGER ========== -->
+        
+        <!-- Vue Tree API Schema Manager -->
+        <record id="view_api_schema_manager_tree" model="ir.ui.view">
+            <field name="name">api.schema.manager.tree</field>
+            <field name="model">api.schema.manager</field>
+            <field name="arch" type="xml">
+                <tree string="Gestionnaire des Schémas API" decoration-success="is_current==True">
+                    <field name="name"/>
+                    <field name="version"/>
+                    <field name="api_version"/>
+                    <field name="is_current" widget="boolean_toggle"/>
+                    <field name="created_date"/>
+                    <field name="last_updated"/>
+                    <button name="validate_data" type="object" string="Valider Données" 
+                            icon="fa-check" class="btn-sm btn-primary"/>
+                    <button name="get_schema_diff" type="object" string="Comparer" 
+                            icon="fa-exchange" class="btn-sm btn-info"/>
+                    <button name="generate_migration_script" type="object" string="Migration" 
+                            icon="fa-arrow-right" class="btn-sm btn-warning"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form API Schema Manager -->
+        <record id="view_api_schema_manager_form" model="ir.ui.view">
+            <field name="name">api.schema.manager.form</field>
+            <field name="model">api.schema.manager</field>
+            <field name="arch" type="xml">
+                <form string="Gestionnaire des Schémas API">
+                    <header>
+                        <button name="validate_data" type="object" string="Valider Données" 
+                                class="btn-primary"/>
+                        <button name="get_schema_diff" type="object" string="Comparer Schémas" 
+                                class="btn-info"/>
+                        <button name="generate_migration_script" type="object" string="Générer Migration" 
+                                class="btn-warning"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="schema_info">
+                                <field name="name"/>
+                                <field name="schema_id" readonly="1"/>
+                                <field name="version"/>
+                                <field name="api_version"/>
+                                <field name="is_current"/>
+                            </group>
+                            <group name="dates">
+                                <field name="created_date" readonly="1"/>
+                                <field name="last_updated" readonly="1"/>
+                                <field name="created_by_id" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Définition du Schéma" name="schema_definition">
+                                <group>
+                                    <field name="schema_definition" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Types de Données" name="data_types">
+                                <group>
+                                    <field name="data_types" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="required_fields" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="optional_fields" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Compatibilité" name="compatibility">
+                                <group>
+                                    <field name="compatible_versions" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="breaking_changes" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="migration_paths" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Validation" name="validation">
+                                <group>
+                                    <field name="validation_rules" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="field_constraints" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="business_rules" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Documentation" name="documentation">
+                                <group>
+                                    <field name="description" nolabel="1" placeholder="Description du schéma..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="changelog" nolabel="1" placeholder="Journal des changements..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes internes..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- ========== ACTIONS ========== -->
+        
+        <!-- Action API Usage Log -->
+        <record id="action_api_usage_log" model="ir.actions.act_window">
+            <field name="name">Journal d'Utilisation API</field>
+            <field name="res_model">api.usage.log</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="context">{'search_default_today': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucun log d'utilisation API trouvé
+                </p>
+                <p>
+                    Les logs d'utilisation API sont créés automatiquement
+                    lors des appels aux endpoints de réplication.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Replication Audit -->
+        <record id="action_replication_audit" model="ir.actions.act_window">
+            <field name="name">Audit de Réplication</field>
+            <field name="res_model">replication.audit</field>
+            <field name="view_mode">tree,form,graph</field>
+            <field name="context">{'search_default_today': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucun audit de réplication trouvé
+                </p>
+                <p>
+                    Les audits de réplication sont créés automatiquement
+                    lors des synchronisations inter-municipales.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action API Schema Manager -->
+        <record id="action_api_schema_manager" model="ir.actions.act_window">
+            <field name="name">Gestionnaire des Schémas API</field>
+            <field name="res_model">api.schema.manager</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_is_current': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau schéma API
+                </p>
+                <p>
+                    Le gestionnaire des schémas API permet de définir
+                    et valider les structures de données.
+                </p>
+            </field>
+        </record>
+        
+        <!-- ========== MENUS AUDIT ========== -->
+        
+        <!-- Sous-menus Audit -->
+        <menuitem id="menu_api_usage_log" 
+                  name="Logs d'Utilisation" 
+                  parent="menu_api_versioning_main" 
+                  action="action_api_usage_log" 
+                  sequence="40"/>
+        
+        <menuitem id="menu_replication_audit" 
+                  name="Audit de Réplication" 
+                  parent="menu_api_versioning_main" 
+                  action="action_replication_audit" 
+                  sequence="50"/>
+        
+        <menuitem id="menu_api_schema_manager" 
+                  name="Schémas API" 
+                  parent="menu_api_versioning_main" 
+                  action="action_api_schema_manager" 
+                  sequence="60"/>
+        
+    </data>
+</odoo>

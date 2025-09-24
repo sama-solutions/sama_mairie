@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================= -->
+    <!-- TEMPLATE PRINCIPAL DU MENU INTERNE       -->
+    <!-- NIVEAU 1 - VUE PRINCIPALE                -->
+    <!-- ========================================= -->
+    <template id="main_landing_page_template" name="Mairie Citoyen - Menu Interne">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="mairie-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-city"/> Mairie Citoyen – Menu</h1>
+                    <div class="dashboard-subtitle">Navigation moderne à 3 niveaux (accès aux fonctionnalités)</div>
+                </div>
+                
+                <div class="dashboard-grid-level1">
+                    
+                    <!-- Compétences Municipales -->
+                    <div class="dashboard-card-level1 municipal">
+                        <a href="/mairie/landing/competences-municipales" class="card-link card-link-level1">
+                            <i class="fa fa-building fa-3x"/>
+                            <span>Compétences<br/>Municipales</span>
+                            <div class="card-badge">4 domaines</div>
+                        </a>
+                    </div>
+
+                    <!-- Compétences Transférées -->
+                    <div class="dashboard-card-level1 transferred">
+                        <a href="/mairie/landing/competences-transferees" class="card-link card-link-level1">
+                            <i class="fa fa-exchange-alt fa-3x"/>
+                            <span>Compétences<br/>Transférées</span>
+                            <div class="card-badge">9 domaines</div>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE COMPÉTENCES MUNICIPALES         -->
+    <!-- NIVEAU 2 - COMPÉTENCES MUNICIPALES       -->
+    <!-- ========================================= -->
+    <template id="competences_municipales_template" name="Compétences Municipales">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="mairie-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-building"/> Compétences Municipales</h1>
+                    <div class="dashboard-subtitle">Gestion des compétences propres de la commune</div>
+                </div>
+                
+                <div class="dashboard-breadcrumb">
+                    <a href="/mairie/landing" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour à l'Accueil
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Compétences Municipales</span>
+                </div>
+                
+                <div class="dashboard-grid-level2">
+                    
+                    <!-- État Civil & Population -->
+                    <div class="dashboard-card-level2 etat-civil">
+                        <a href="/mairie/landing/etat-civil" class="card-link card-link-level2">
+                            <i class="fa fa-id-card fa-2x"/>
+                            <span>État Civil &amp;<br/>Population</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_etat_civil_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Police & Sécurité -->
+                    <div class="dashboard-card-level2 police-securite">
+                        <a href="/mairie/landing/police-securite" class="card-link card-link-level2">
+                            <i class="fa fa-shield-alt fa-2x"/>
+                            <span>Police &amp;<br/>Sécurité</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_police_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Services aux Citoyens -->
+                    <div class="dashboard-card-level2 services-citoyens">
+                        <a href="/mairie/landing/services-citoyens" class="card-link card-link-level2">
+                            <i class="fa fa-users fa-2x"/>
+                            <span>Services aux<br/>Citoyens</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_services_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Gestion Interne -->
+                    <div class="dashboard-card-level2 gestion-interne">
+                        <a href="/mairie/landing/gestion-interne" class="card-link card-link-level2">
+                            <i class="fa fa-cogs fa-2x"/>
+                            <span>Gestion<br/>Interne</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_gestion_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE COMPÉTENCES TRANSFÉRÉES         -->
+    <!-- NIVEAU 2 - COMPÉTENCES TRANSFÉRÉES       -->
+    <!-- ========================================= -->
+    <template id="competences_transferees_template" name="Compétences Transférées">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="mairie-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-exchange-alt"/> Compétences Transférées</h1>
+                    <div class="dashboard-subtitle">9 domaines de compétences déléguées par l'État</div>
+                </div>
+                
+                <div class="dashboard-breadcrumb">
+                    <a href="/mairie/landing" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour à l'Accueil
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Compétences Transférées</span>
+                </div>
+                
+                <div class="dashboard-grid-level2">
+                    
+                    <!-- 1. Urbanisme -->
+                    <div class="dashboard-card-level2 urbanisme">
+                        <a href="/mairie/landing/urbanisme" class="card-link card-link-level2">
+                            <i class="fa fa-city fa-2x"/>
+                            <span>Urbanisme</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_urbanisme_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 2. Environnement -->
+                    <div class="dashboard-card-level2 environnement">
+                        <a href="/mairie/landing/environnement" class="card-link card-link-level2">
+                            <i class="fa fa-leaf fa-2x"/>
+                            <span>Environnement</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_environnement_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 3. Santé & Social -->
+                    <div class="dashboard-card-level2 sante-social">
+                        <a href="/mairie/landing/sante-social" class="card-link card-link-level2">
+                            <i class="fa fa-heartbeat fa-2x"/>
+                            <span>Santé &amp;<br/>Social</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_sante_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 4. Éducation & Culture -->
+                    <div class="dashboard-card-level2 education-culture">
+                        <a href="/mairie/landing/education-culture" class="card-link card-link-level2">
+                            <i class="fa fa-graduation-cap fa-2x"/>
+                            <span>Éducation &amp;<br/>Culture</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_education_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 5. Développement Économique -->
+                    <div class="dashboard-card-level2 dev-economique">
+                        <a href="/mairie/landing/dev-economique" class="card-link card-link-level2">
+                            <i class="fa fa-chart-line fa-2x"/>
+                            <span>Développement<br/>Économique</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_dev_eco_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 6. Domaines & Forêts -->
+                    <div class="dashboard-card-level2 domaines-forets">
+                        <a href="/mairie/landing/domaines-forets" class="card-link card-link-level2">
+                            <i class="fa fa-tree fa-2x"/>
+                            <span>Domaines &amp;<br/>Forêts</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_domaines_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 7. Protection Civile -->
+                    <div class="dashboard-card-level2 protection-civile">
+                        <a href="/mairie/landing/protection-civile" class="card-link card-link-level2">
+                            <i class="fa fa-life-ring fa-2x"/>
+                            <span>Protection<br/>Civile</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_protection_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 8. Assainissement -->
+                    <div class="dashboard-card-level2 assainissement">
+                        <a href="/mairie/landing/assainissement" class="card-link card-link-level2">
+                            <i class="fa fa-tint fa-2x"/>
+                            <span>Assainissement</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_assainissement_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- 9. Équipements -->
+                    <div class="dashboard-card-level2 equipements">
+                        <a href="/mairie/landing/equipements" class="card-link card-link-level2">
+                            <i class="fa fa-tools fa-2x"/>
+                            <span>Équipements</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_equipements_config'" class="card-config-link">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATES NIVEAU 3 - ACTIONS SPÉCIFIQUES -->
+    <!-- COMPÉTENCES MUNICIPALES                   -->
+    <!-- ========================================= -->
+
+    <!-- État Civil & Population - Niveau 3 -->
+    <template id="etat_civil_dashboard_template" name="État Civil – Menu">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="mairie-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-id-card"/> État Civil &amp; Population</h1>
+                    <div class="dashboard-subtitle">Gestion des actes d'état civil et de la population</div>
+                </div>
+                
+                <div class="dashboard-breadcrumb">
+                    <a href="/mairie/landing/competences-municipales" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour aux Compétences Municipales
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">État Civil &amp; Population</span>
+                </div>
+                
+                <div class="dashboard-grid-level3">
+                    
+                    <!-- Naissances -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-baby"/>
+                            <span>Naissances</span>
+                        </a>
+                    </div>
+
+                    <!-- Mariages -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-ring"/>
+                            <span>Mariages</span>
+                        </a>
+                    </div>
+
+                    <!-- Décès -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-cross"/>
+                            <span>Décès</span>
+                        </a>
+                    </div>
+
+                    <!-- Certificats -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-certificate"/>
+                            <span>Certificats</span>
+                        </a>
+                    </div>
+
+                    <!-- Légalisations -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-stamp"/>
+                            <span>Légalisations</span>
+                        </a>
+                    </div>
+
+                    <!-- Registres -->
+                    <div class="dashboard-card-level3 etat-civil">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-book"/>
+                            <span>Registres</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- EXEMPLE TEMPLATE NIVEAU 3 - URBANISME    -->
+    <!-- ========================================= -->
+
+    <!-- Urbanisme - Niveau 3 -->
+    <template id="urbanisme_dashboard_template" name="Urbanisme – Menu">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="mairie-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-city"/> Urbanisme</h1>
+                    <div class="dashboard-subtitle">Gestion de l'urbanisme et de l'aménagement du territoire</div>
+                </div>
+                
+                <div class="dashboard-breadcrumb">
+                    <a href="/mairie/landing/competences-transferees" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour aux Compétences Transférées
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Urbanisme</span>
+                </div>
+                
+                <div class="dashboard-grid-level3">
+                    
+                    <!-- Permis de Construire -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-hammer"/>
+                            <span>Permis de<br/>Construire</span>
+                        </a>
+                    </div>
+
+                    <!-- Autorisations Travaux -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-tools"/>
+                            <span>Autorisations<br/>Travaux</span>
+                        </a>
+                    </div>
+
+                    <!-- Lotissements -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-map"/>
+                            <span>Lotissements</span>
+                        </a>
+                    </div>
+
+                    <!-- Voirie -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-road"/>
+                            <span>Voirie</span>
+                        </a>
+                    </div>
+
+                    <!-- Éclairage Public -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-lightbulb"/>
+                            <span>Éclairage<br/>Public</span>
+                        </a>
+                    </div>
+
+                    <!-- Espaces Verts -->
+                    <div class="dashboard-card-level3 urbanisme">
+                        <a t-att-data-action-xmlid="'mairie_dashboard.action_module_en_developpement'" class="card-link card-link-level3">
+                            <i class="fa fa-tree"/>
+                            <span>Espaces<br/>Verts</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

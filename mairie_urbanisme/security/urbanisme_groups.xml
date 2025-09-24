@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        
+        <!-- Catégorie pour les groupes d'urbanisme -->
+        <record id="module_category_urbanisme" model="res.groups.category">
+            <field name="name">Urbanisme</field>
+            <field name="description">Gestion de l'urbanisme municipal</field>
+            <field name="sequence">10</field>
+        </record>
+
+        <!-- Groupe Utilisateur Urbanisme -->
+        <record id="group_urbanisme_user" model="res.groups">
+            <field name="name">Urbanisme: Utilisateur</field>
+            <field name="category_id" ref="module_category_urbanisme"/>
+            <field name="comment">Accès en lecture/écriture aux dossiers d'urbanisme</field>
+        </record>
+
+        <!-- Groupe Instructeur Urbanisme -->
+        <record id="group_urbanisme_instructeur" model="res.groups">
+            <field name="name">Urbanisme: Instructeur</field>
+            <field name="category_id" ref="module_category_urbanisme"/>
+            <field name="implied_ids" eval="[(4, ref('group_urbanisme_user'))]"/>
+            <field name="comment">Peut instruire et valider les dossiers d'urbanisme</field>
+        </record>
+
+        <!-- Groupe Inspecteur Urbanisme -->
+        <record id="group_urbanisme_inspecteur" model="res.groups">
+            <field name="name">Urbanisme: Inspecteur</field>
+            <field name="category_id" ref="module_category_urbanisme"/>
+            <field name="implied_ids" eval="[(4, ref('group_urbanisme_user'))]"/>
+            <field name="comment">Peut réaliser les inspections et constater les infractions</field>
+        </record>
+
+        <!-- Groupe Responsable Urbanisme -->
+        <record id="group_urbanisme_manager" model="res.groups">
+            <field name="name">Urbanisme: Responsable</field>
+            <field name="category_id" ref="module_category_urbanisme"/>
+            <field name="implied_ids" eval="[(4, ref('group_urbanisme_instructeur')), (4, ref('group_urbanisme_inspecteur'))]"/>
+            <field name="comment">Accès complet au module d'urbanisme</field>
+        </record>
+
+    </data>
+</odoo>

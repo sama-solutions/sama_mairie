@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Paramètres de configuration par défaut -->
+        <record id="urbanisme_config_delai_certificat" model="ir.config_parameter">
+            <field name="key">mairie_urbanisme.delai_certificat</field>
+            <field name="value">15</field>
+        </record>
+
+        <record id="urbanisme_config_delai_permis" model="ir.config_parameter">
+            <field name="key">mairie_urbanisme.delai_permis</field>
+            <field name="value">60</field>
+        </record>
+
+        <record id="urbanisme_config_delai_lotissement" model="ir.config_parameter">
+            <field name="key">mairie_urbanisme.delai_lotissement</field>
+            <field name="value">90</field>
+        </record>
+
+        <record id="urbanisme_config_notification_retard" model="ir.config_parameter">
+            <field name="key">mairie_urbanisme.notification_retard</field>
+            <field name="value">True</field>
+        </record>
+
+        <record id="urbanisme_config_notification_expiration" model="ir.config_parameter">
+            <field name="key">mairie_urbanisme.notification_expiration</field>
+            <field name="value">True</field>
+        </record>
+
+    </data>
+</odoo>

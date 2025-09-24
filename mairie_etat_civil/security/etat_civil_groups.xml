@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Catégorie État Civil -->
+        <record id="module_category_etat_civil" model="ir.module.category">
+            <field name="name">État Civil</field>
+            <field name="description">Gestion des droits d'accès pour l'état civil</field>
+            <field name="sequence">25</field>
+        </record>
+        
+        <!-- Groupe Utilisateur État Civil -->
+        <record id="group_etat_civil_user" model="res.groups">
+            <field name="name">État Civil / Utilisateur</field>
+            <field name="category_id" ref="module_category_etat_civil"/>
+            <field name="comment">
+                Droits de base pour consulter les actes d'état civil publics et demander des délivrances.
+                
+                Permissions :
+                - Consultation des actes publics
+                - Demande de délivrances
+                - Suivi des demandes personnelles
+            </field>
+        </record>
+        
+        <!-- Groupe Agent État Civil -->
+        <record id="group_etat_civil_agent" model="res.groups">
+            <field name="name">État Civil / Agent</field>
+            <field name="category_id" ref="module_category_etat_civil"/>
+            <field name="implied_ids" eval="[(4, ref('group_etat_civil_user'))]"/>
+            <field name="comment">
+                Droits pour les agents d'état civil chargés de la saisie et du traitement des actes.
+                
+                Permissions :
+                - Saisie des actes d'état civil
+                - Traitement des délivrances
+                - Recherches dans les registres
+                - Ajout de mentions marginales
+                - Gestion des publications de bans
+            </field>
+        </record>
+        
+        <!-- Groupe Officier État Civil -->
+        <record id="group_etat_civil_officier" model="res.groups">
+            <field name="name">État Civil / Officier</field>
+            <field name="category_id" ref="module_category_etat_civil"/>
+            <field name="implied_ids" eval="[(4, ref('group_etat_civil_agent'))]"/>
+            <field name="comment">
+                Droits pour les officiers d'état civil habilités à valider et signer les actes.
+                
+                Permissions :
+                - Validation des actes d'état civil
+                - Signatures officielles
+                - Célébration des mariages
+                - Délivrance d'autorisations de sépulture
+                - Gestion des registres
+                - Transcription d'actes étrangers
+            </field>
+        </record>
+        
+        <!-- Groupe Responsable État Civil -->
+        <record id="group_etat_civil_manager" model="res.groups">
+            <field name="name">État Civil / Responsable</field>
+            <field name="category_id" ref="module_category_etat_civil"/>
+            <field name="implied_ids" eval="[(4, ref('group_etat_civil_officier'))]"/>
+            <field name="comment">
+                Droits complets pour la gestion et l'administration du service d'état civil.
+                
+                Permissions :
+                - Tous les droits des autres groupes
+                - Configuration du module
+                - Gestion des utilisateurs
+                - Statistiques et rapports de gestion
+                - Clôture et archivage des registres
+                - Paramétrage des tarifs
+                - Supervision générale
+            </field>
+        </record>
+        
+    </data>
+</odoo>

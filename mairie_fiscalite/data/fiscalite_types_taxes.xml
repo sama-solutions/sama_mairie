@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Types de Taxes d'Urbanisme -->
+        <record id="taxe_cui" model="fiscalite.type.taxe">
+            <field name="name">Certificat d'Urbanisme d'Information</field>
+            <field name="code">CUI</field>
+            <field name="sequence">10</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">cui</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">15</field>
+            <field name="description">Taxe pour l'obtention d'un certificat d'urbanisme d'information selon la réglementation sénégalaise.</field>
+        </record>
+        
+        <record id="taxe_cuo" model="fiscalite.type.taxe">
+            <field name="name">Certificat d'Urbanisme Opérationnel</field>
+            <field name="code">CUO</field>
+            <field name="sequence">20</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">cuo</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">15</field>
+            <field name="description">Taxe pour l'obtention d'un certificat d'urbanisme opérationnel selon la réglementation sénégalaise.</field>
+        </record>
+        
+        <record id="taxe_pc_individuel" model="fiscalite.type.taxe">
+            <field name="name">Permis de Construire Individuel</field>
+            <field name="code">PCI</field>
+            <field name="sequence">30</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">surface</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">pc_individuel</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">30</field>
+            <field name="description">Taxe pour l'obtention d'un permis de construire pour habitation individuelle.</field>
+        </record>
+        
+        <record id="taxe_pc_collectif" model="fiscalite.type.taxe">
+            <field name="name">Permis de Construire Collectif</field>
+            <field name="code">PCC</field>
+            <field name="sequence">40</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">surface</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">pc_collectif</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">30</field>
+            <field name="description">Taxe pour l'obtention d'un permis de construire pour habitation collective.</field>
+        </record>
+        
+        <record id="taxe_pc_commercial" model="fiscalite.type.taxe">
+            <field name="name">Permis de Construire Commercial</field>
+            <field name="code">PCOM</field>
+            <field name="sequence">50</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">surface</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">pc_commercial</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">30</field>
+            <field name="description">Taxe pour l'obtention d'un permis de construire pour usage commercial.</field>
+        </record>
+        
+        <record id="taxe_autorisation_lotir" model="fiscalite.type.taxe">
+            <field name="name">Autorisation de Lotir</field>
+            <field name="code">AL</field>
+            <field name="sequence">60</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">surface</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">autorisation_lotir</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">45</field>
+            <field name="description">Taxe pour l'obtention d'une autorisation de lotir selon la réglementation sénégalaise.</field>
+        </record>
+        
+        <record id="taxe_certificat_conformite" model="fiscalite.type.taxe">
+            <field name="name">Certificat de Conformité</field>
+            <field name="code">CC</field>
+            <field name="sequence">70</field>
+            <field name="categorie">urbanisme</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="integration_urbanisme" eval="True"/>
+            <field name="type_dossier_urbanisme">certificat_conformite</field>
+            <field name="periodicite">unique</field>
+            <field name="jour_echeance">15</field>
+            <field name="description">Taxe pour l'obtention d'un certificat de conformité des travaux.</field>
+        </record>
+        
+        <!-- Types de Taxes Foncières -->
+        <record id="taxe_propriete_batie" model="fiscalite.type.taxe">
+            <field name="name">Taxe sur la Propriété Bâtie</field>
+            <field name="code">TPB</field>
+            <field name="sequence">100</field>
+            <field name="categorie">fonciere</field>
+            <field name="mode_calcul">valeur_locative</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">3</field>
+            <field name="description">Taxe annuelle sur les propriétés bâties basée sur la valeur locative.</field>
+        </record>
+        
+        <record id="taxe_propriete_non_batie" model="fiscalite.type.taxe">
+            <field name="name">Taxe sur la Propriété Non Bâtie</field>
+            <field name="code">TPNB</field>
+            <field name="sequence">110</field>
+            <field name="categorie">fonciere</field>
+            <field name="mode_calcul">surface</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">3</field>
+            <field name="description">Taxe annuelle sur les terrains nus et propriétés non bâties.</field>
+        </record>
+        
+        <record id="taxe_habitation" model="fiscalite.type.taxe">
+            <field name="name">Taxe d'Habitation</field>
+            <field name="code">TH</field>
+            <field name="sequence">120</field>
+            <field name="categorie">fonciere</field>
+            <field name="mode_calcul">valeur_locative</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">6</field>
+            <field name="description">Taxe d'habitation pour les résidences principales et secondaires.</field>
+        </record>
+        
+        <!-- Types de Taxes Professionnelles -->
+        <record id="taxe_patente" model="fiscalite.type.taxe">
+            <field name="name">Patente</field>
+            <field name="code">PAT</field>
+            <field name="sequence">200</field>
+            <field name="categorie">professionnelle</field>
+            <field name="mode_calcul">tranche</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">90</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Patente pour les activités commerciales et professionnelles.</field>
+        </record>
+        
+        <record id="taxe_licence_debit_boisson" model="fiscalite.type.taxe">
+            <field name="name">Licence de Débit de Boissons</field>
+            <field name="code">LDB</field>
+            <field name="sequence">210</field>
+            <field name="categorie">professionnelle</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">30</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Licence pour l'exploitation de débits de boissons.</field>
+        </record>
+        
+        <record id="taxe_enseignes_publicites" model="fiscalite.type.taxe">
+            <field name="name">Taxe sur les Enseignes et Publicités</field>
+            <field name="code">TEP</field>
+            <field name="sequence">220</field>
+            <field name="categorie">professionnelle</field>
+            <field name="mode_calcul">surface</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">2</field>
+            <field name="description">Taxe sur les enseignes commerciales et panneaux publicitaires.</field>
+        </record>
+        
+        <record id="taxe_vehicules_transport" model="fiscalite.type.taxe">
+            <field name="name">Taxe sur les Véhicules de Transport</field>
+            <field name="code">TVT</field>
+            <field name="sequence">230</field>
+            <field name="categorie">professionnelle</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Taxe sur les véhicules de transport public et de marchandises.</field>
+        </record>
+        
+        <!-- Types de Taxes de Services -->
+        <record id="taxe_ordures_menageres" model="fiscalite.type.taxe">
+            <field name="name">Taxe d'Enlèvement des Ordures Ménagères</field>
+            <field name="code">TEOM</field>
+            <field name="sequence">300</field>
+            <field name="categorie">service</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Taxe pour le service d'enlèvement des ordures ménagères.</field>
+        </record>
+        
+        <record id="taxe_assainissement" model="fiscalite.type.taxe">
+            <field name="name">Taxe d'Assainissement</field>
+            <field name="code">TA</field>
+            <field name="sequence">310</field>
+            <field name="categorie">service</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Taxe pour les services d'assainissement et d'évacuation des eaux usées.</field>
+        </record>
+        
+        <record id="taxe_eclairage_public" model="fiscalite.type.taxe">
+            <field name="name">Taxe d'Éclairage Public</field>
+            <field name="code">TEP</field>
+            <field name="sequence">320</field>
+            <field name="categorie">service</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">annuelle</field>
+            <field name="jour_echeance">60</field>
+            <field name="mois_echeance">1</field>
+            <field name="description">Taxe pour l'éclairage public et l'entretien des installations.</field>
+        </record>
+        
+        <record id="taxe_marche" model="fiscalite.type.taxe">
+            <field name="name">Taxe de Marché</field>
+            <field name="code">TM</field>
+            <field name="sequence">330</field>
+            <field name="categorie">service</field>
+            <field name="mode_calcul">fixe</field>
+            <field name="periodicite">mensuelle</field>
+            <field name="jour_echeance">15</field>
+            <field name="description">Taxe pour l'occupation des places de marché.</field>
+        </record>
+        
+    </data>
+</odoo>

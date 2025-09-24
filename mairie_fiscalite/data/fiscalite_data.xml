@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Zones Fiscales par Défaut -->
+        <record id="zone_centre_ville" model="fiscalite.zone">
+            <field name="name">Centre-ville</field>
+            <field name="code">CV</field>
+            <field name="type_zone">centre</field>
+            <field name="niveau_developpement">tres_eleve</field>
+            <field name="coefficient_foncier">1.5</field>
+            <field name="coefficient_commercial">2.0</field>
+            <field name="coefficient_industriel">1.2</field>
+            <field name="description">Zone centrale de la municipalité avec forte densité commerciale</field>
+            <field name="quartiers">Plateau, Médina, Rebeuss</field>
+        </record>
+        
+        <record id="zone_residentielle_1" model="fiscalite.zone">
+            <field name="name">Zone Résidentielle 1</field>
+            <field name="code">ZR1</field>
+            <field name="type_zone">residentiel</field>
+            <field name="niveau_developpement">eleve</field>
+            <field name="coefficient_foncier">1.2</field>
+            <field name="coefficient_commercial">1.5</field>
+            <field name="coefficient_industriel">1.0</field>
+            <field name="description">Zone résidentielle haut standing</field>
+            <field name="quartiers">Almadies, Ngor, Ouakam</field>
+        </record>
+        
+        <record id="zone_residentielle_2" model="fiscalite.zone">
+            <field name="name">Zone Résidentielle 2</field>
+            <field name="code">ZR2</field>
+            <field name="type_zone">residentiel</field>
+            <field name="niveau_developpement">moyen</field>
+            <field name="coefficient_foncier">1.0</field>
+            <field name="coefficient_commercial">1.2</field>
+            <field name="coefficient_industriel">1.0</field>
+            <field name="description">Zone résidentielle standard</field>
+            <field name="quartiers">Sacré-Cœur, Mermoz, Liberté</field>
+        </record>
+        
+        <record id="zone_commerciale" model="fiscalite.zone">
+            <field name="name">Zone Commerciale</field>
+            <field name="code">ZC</field>
+            <field name="type_zone">commercial</field>
+            <field name="niveau_developpement">eleve</field>
+            <field name="coefficient_foncier">1.3</field>
+            <field name="coefficient_commercial">1.8</field>
+            <field name="coefficient_industriel">1.1</field>
+            <field name="description">Zone dédiée aux activités commerciales</field>
+            <field name="quartiers">Sandaga, Kermel, Tilène</field>
+        </record>
+        
+        <record id="zone_industrielle" model="fiscalite.zone">
+            <field name="name">Zone Industrielle</field>
+            <field name="code">ZI</field>
+            <field name="type_zone">industriel</field>
+            <field name="niveau_developpement">moyen</field>
+            <field name="coefficient_foncier">0.8</field>
+            <field name="coefficient_commercial">1.0</field>
+            <field name="coefficient_industriel">1.5</field>
+            <field name="description">Zone dédiée aux activités industrielles</field>
+            <field name="quartiers">Hann, Bel-Air, Colobane</field>
+        </record>
+        
+        <record id="zone_peripherie" model="fiscalite.zone">
+            <field name="name">Périphérie</field>
+            <field name="code">PER</field>
+            <field name="type_zone">peripherie</field>
+            <field name="niveau_developpement">faible</field>
+            <field name="coefficient_foncier">0.7</field>
+            <field name="coefficient_commercial">0.8</field>
+            <field name="coefficient_industriel">0.9</field>
+            <field name="description">Zone périphérique en développement</field>
+            <field name="quartiers">Pikine, Guédiawaye, Parcelles Assainies</field>
+        </record>
+        
+        <!-- Activités Cron -->
+        <record id="ir_cron_verifier_echeances" model="ir.cron">
+            <field name="name">Fiscalité: Vérifier les échéances</field>
+            <field name="model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="state">code</field>
+            <field name="code">model.verifier_echeances()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <record id="ir_cron_traiter_relances" model="ir.cron">
+            <field name="name">Fiscalité: Traiter les relances automatiques</field>
+            <field name="model_id" ref="model_fiscalite_relance"/>
+            <field name="state">code</field>
+            <field name="code">model.traiter_relances_automatiques()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <record id="ir_cron_generer_relances" model="ir.cron">
+            <field name="name">Fiscalité: Générer les relances automatiques</field>
+            <field name="model_id" ref="model_fiscalite_relance"/>
+            <field name="state">code</field>
+            <field name="code">model.generer_relances_automatiques()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <record id="ir_cron_rapprocher_paiements" model="ir.cron">
+            <field name="name">Fiscalité: Rapprocher les paiements automatiquement</field>
+            <field name="model_id" ref="model_fiscalite_paiement"/>
+            <field name="state">code</field>
+            <field name="code">model.rapprocher_paiements_automatique()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <record id="ir_cron_verifier_exonerations" model="ir.cron">
+            <field name="name">Fiscalité: Vérifier les exonérations expirées</field>
+            <field name="model_id" ref="model_fiscalite_exoneration"/>
+            <field name="state">code</field>
+            <field name="code">model.verifier_exonerations_expirees()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

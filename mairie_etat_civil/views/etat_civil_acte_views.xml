@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Kanban Actes d'État Civil (Vue Obligatoire #1) -->
+        <record id="view_etat_civil_acte_kanban" model="ir.ui.view">
+            <field name="name">etat_civil.acte.kanban</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="type_acte" class="o_kanban_small_column" quick_create="false">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="type_acte"/>
+                    <field name="state"/>
+                    <field name="date_acte"/>
+                    <field name="personne_principale_id"/>
+                    <field name="officier_id"/>
+                    <field name="nb_mentions"/>
+                    <field name="nb_delivrances"/>
+                    <field name="delai_declaration"/>
+                    <field name="color" invisible="1"/>
+                    
+                    <progressbar field="state" colors='{"brouillon": "warning", "valide": "success", "transcrit": "info", "annule": "danger"}'/>
+                    
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.state.raw_value == 'annule' ? 'oe_kanban_card_danger' : ''}">
+                                <div class="oe_kanban_content">
+                                    <!-- En-tête avec type et statut -->
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <br/>
+                                            <span class="o_kanban_record_subtitle text-muted">
+                                                <field name="personne_principale_id"/>
+                                            </span>
+                                        </div>
+                                        <div class="o_kanban_manage_button_section">
+                                            <a class="o_kanban_manage_toggle_button" href="#">
+                                                <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Informations principales -->
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="fa fa-calendar" title="Date de l'acte"/> 
+                                                <field name="date_acte"/>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="fa fa-user" title="Officier"/> 
+                                                <field name="officier_id"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <!-- Indicateurs -->
+                                        <div class="row mt-2">
+                                            <div class="col-4 text-center">
+                                                <span class="badge badge-pill badge-info">
+                                                    <i class="fa fa-sticky-note"/> <field name="nb_mentions"/>
+                                                </span>
+                                                <br/><small>Mentions</small>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <span class="badge badge-pill badge-success">
+                                                    <i class="fa fa-file-text"/> <field name="nb_delivrances"/>
+                                                </span>
+                                                <br/><small>Délivrances</small>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <span t-attf-class="badge badge-pill #{record.delai_declaration.raw_value > 30 ? 'badge-danger' : 'badge-success'}">
+                                                    <i class="fa fa-clock-o"/> <field name="delai_declaration"/>j
+                                                </span>
+                                                <br/><small>Délai</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Pied avec statut et actions -->
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <span t-attf-class="badge #{record.state.raw_value == 'valide' ? 'badge-success' : record.state.raw_value == 'brouillon' ? 'badge-warning' : record.state.raw_value == 'transcrit' ? 'badge-info' : 'badge-danger'}">
+                                                <field name="state"/>
+                                            </span>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <img t-att-src="kanban_image('res.users', 'avatar_128', record.officier_id.raw_value)" 
+                                                 t-att-title="record.officier_id.value" 
+                                                 t-att-alt="record.officier_id.value" 
+                                                 class="oe_kanban_avatar"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Menu déroulant -->
+                                <div class="oe_kanban_manage_button_section">
+                                    <div class="o_kanban_manage_button_section">
+                                        <div class="dropdown-menu" role="menu">
+                                            <a role="menuitem" type="edit" class="dropdown-item">Modifier</a>
+                                            <a role="menuitem" type="delete" class="dropdown-item" groups="mairie_etat_civil.group_etat_civil_manager">Supprimer</a>
+                                            <div class="dropdown-divider"/>
+                                            <a role="menuitem" name="action_ajouter_mention" type="object" class="dropdown-item" groups="mairie_etat_civil.group_etat_civil_agent">Ajouter Mention</a>
+                                            <a role="menuitem" name="action_delivrer_extrait" type="object" class="dropdown-item">Délivrer Extrait</a>
+                                            <a role="menuitem" name="action_imprimer_acte" type="object" class="dropdown-item" groups="mairie_etat_civil.group_etat_civil_officier">Imprimer Acte</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Liste Actes -->
+        <record id="view_etat_civil_acte_tree" model="ir.ui.view">
+            <field name="name">etat_civil.acte.tree</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='valide'" 
+                      decoration-info="state=='transcrit'" 
+                      decoration-muted="state=='annule'"
+                      decoration-warning="state=='brouillon'">
+                    <field name="name"/>
+                    <field name="type_acte"/>
+                    <field name="personne_principale_id"/>
+                    <field name="date_acte"/>
+                    <field name="date_enregistrement"/>
+                    <field name="registre_id"/>
+                    <field name="numero_registre"/>
+                    <field name="officier_id"/>
+                    <field name="nb_mentions"/>
+                    <field name="nb_delivrances"/>
+                    <field name="delai_declaration"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state=='valide'" 
+                           decoration-info="state=='transcrit'" 
+                           decoration-warning="state=='brouillon'"
+                           decoration-danger="state=='annule'"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Acte -->
+        <record id="view_etat_civil_acte_form" model="ir.ui.view">
+            <field name="name">etat_civil.acte.form</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_valider" type="object" string="Valider" 
+                                class="btn-primary" states="brouillon" 
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                        <button name="action_transcrire" type="object" string="Transcrire" 
+                                class="btn-primary" states="valide" 
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                        <button name="action_annuler" type="object" string="Annuler" 
+                                states="brouillon,valide" 
+                                groups="mairie_etat_civil.group_etat_civil_manager"/>
+                        <button name="action_remettre_en_brouillon" type="object" string="Remettre en Brouillon" 
+                                states="valide,transcrit" 
+                                groups="mairie_etat_civil.group_etat_civil_manager"/>
+                        <field name="state" widget="statusbar" statusbar_visible="brouillon,valide,transcrit"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_ajouter_mention" type="object" 
+                                    class="oe_stat_button" icon="fa-sticky-note"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <field name="nb_mentions" widget="statinfo" string="Mentions"/>
+                            </button>
+                            <button name="action_delivrer_extrait" type="object" 
+                                    class="oe_stat_button" icon="fa-file-text">
+                                <field name="nb_delivrances" widget="statinfo" string="Délivrances"/>
+                            </button>
+                            <button name="action_imprimer_acte" type="object" 
+                                    class="oe_stat_button" icon="fa-print"
+                                    groups="mairie_etat_civil.group_etat_civil_officier">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Imprimer</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <h2>
+                                <field name="type_acte" widget="badge"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="personne_principale_id" required="1"/>
+                                <field name="declarant_id" required="1"/>
+                                <field name="date_acte" required="1"/>
+                                <field name="lieu_acte" required="1"/>
+                                <field name="date_declaration"/>
+                                <field name="delai_declaration" readonly="1"/>
+                            </group>
+                            <group name="registre_info">
+                                <field name="registre_id" required="1"/>
+                                <field name="numero_registre" readonly="1"/>
+                                <field name="date_enregistrement" readonly="1"/>
+                                <field name="officier_id" required="1"/>
+                                <field name="company_id" groups="base.group_multi_company"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Détails Spécifiques" name="details">
+                                <field name="naissance_id" context="{'default_acte_id': active_id}" 
+                                       attrs="{'invisible': [('type_acte', '!=', 'naissance')]}"/>
+                                <field name="mariage_id" context="{'default_acte_id': active_id}" 
+                                       attrs="{'invisible': [('type_acte', '!=', 'mariage')]}"/>
+                                <field name="deces_id" context="{'default_acte_id': active_id}" 
+                                       attrs="{'invisible': [('type_acte', '!=', 'deces')]}"/>
+                            </page>
+                            
+                            <page string="Mentions Marginales" name="mentions">
+                                <field name="mention_ids" context="{'default_acte_id': active_id}">
+                                    <tree editable="bottom">
+                                        <field name="type_mention"/>
+                                        <field name="date_mention"/>
+                                        <field name="contenu"/>
+                                        <field name="agent_id"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Délivrances" name="delivrances">
+                                <field name="delivrance_ids" context="{'default_acte_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_delivrance"/>
+                                        <field name="demandeur_id"/>
+                                        <field name="date_demande"/>
+                                        <field name="date_delivrance"/>
+                                        <field name="montant_taxe"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations particulières sur cet acte..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Actes -->
+        <record id="view_etat_civil_acte_search" model="ir.ui.view">
+            <field name="name">etat_civil.acte.search</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Numéro d'Acte"/>
+                    <field name="personne_principale_id" string="Personne"/>
+                    <field name="declarant_id" string="Déclarant"/>
+                    <field name="lieu_acte" string="Lieu"/>
+                    <field name="officier_id" string="Officier"/>
+                    <field name="registre_id" string="Registre"/>
+                    
+                    <filter string="Brouillons" name="brouillon" domain="[('state', '=', 'brouillon')]"/>
+                    <filter string="Validés" name="valide" domain="[('state', '=', 'valide')]"/>
+                    <filter string="Transcrits" name="transcrit" domain="[('state', '=', 'transcrit')]"/>
+                    <filter string="Annulés" name="annule" domain="[('state', '=', 'annule')]"/>
+                    
+                    <separator/>
+                    <filter string="Naissances" name="naissance" domain="[('type_acte', '=', 'naissance')]"/>
+                    <filter string="Mariages" name="mariage" domain="[('type_acte', '=', 'mariage')]"/>
+                    <filter string="Décès" name="deces" domain="[('type_acte', '=', 'deces')]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Année" name="cette_annee" 
+                            domain="[('date_acte', '&gt;=', datetime.datetime.now().strftime('%Y-01-01')),
+                                     ('date_acte', '&lt;=', datetime.datetime.now().strftime('%Y-12-31'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_acte', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    <filter string="Aujourd'hui" name="aujourd_hui" 
+                            domain="[('date_acte', '=', datetime.datetime.now().strftime('%Y-%m-%d'))]"/>
+                    
+                    <separator/>
+                    <filter string="Mes Actes" name="mes_actes" domain="[('officier_id', '=', uid)]"/>
+                    <filter string="Avec Mentions" name="avec_mentions" domain="[('nb_mentions', '>', 0)]"/>
+                    <filter string="Avec Délivrances" name="avec_delivrances" domain="[('nb_delivrances', '>', 0)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type d'Acte" name="group_type_acte" context="{'group_by': 'type_acte'}"/>
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Registre" name="group_registre" context="{'group_by': 'registre_id'}"/>
+                        <filter string="Officier" name="group_officier" context="{'group_by': 'officier_id'}"/>
+                        <filter string="Date d'Acte" name="group_date_acte" context="{'group_by': 'date_acte:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Kanban Actes -->
+        <record id="action_etat_civil_acte_kanban" model="ir.actions.act_window">
+            <field name="name">Actes d'État Civil</field>
+            <field name="res_model">etat_civil.acte</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="view_etat_civil_acte_kanban"/>
+            <field name="search_view_id" ref="view_etat_civil_acte_search"/>
+            <field name="context">{'search_default_group_type_acte': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre premier acte d'état civil
+                </p>
+                <p>
+                    Les actes d'état civil permettent d'enregistrer officiellement les événements 
+                    de la vie civile : naissances, mariages, décès.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Liste Actes -->
+        <record id="action_etat_civil_acte_tree" model="ir.actions.act_window">
+            <field name="name">Actes d'État Civil</field>
+            <field name="res_model">etat_civil.acte</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_acte_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_acte_search"/>
+        </record>
+        
+    </data>
+</odoo>

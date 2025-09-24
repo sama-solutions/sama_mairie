@@ -1,0 +1,250 @@
+/* SAMA MAIRIE - Fiscalité CSS */
+
+/* Kanban Cards Styling */
+.o_kanban_view .oe_kanban_card {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.o_kanban_view .oe_kanban_card:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    transform: translateY(-2px);
+}
+
+/* Fiscal Status Colors */
+.o_kanban_view .oe_kanban_card.border-danger {
+    border-left: 4px solid #dc3545;
+}
+
+.o_kanban_view .oe_kanban_card.border-success {
+    border-left: 4px solid #28a745;
+}
+
+.o_kanban_view .oe_kanban_card.border-warning {
+    border-left: 4px solid #ffc107;
+}
+
+/* Dashboard Styling */
+.o_dashboard .o_dashboard_action {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.o_dashboard .o_dashboard_action:hover {
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+
+/* Fiscal Badges */
+.badge-fiscal-actif {
+    background-color: #28a745;
+    color: white;
+}
+
+.badge-fiscal-retard {
+    background-color: #dc3545;
+    color: white;
+}
+
+.badge-fiscal-suspendu {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.badge-fiscal-exonere {
+    background-color: #17a2b8;
+    color: white;
+}
+
+/* Form Styling */
+.o_form_view .o_form_sheet {
+    border-radius: 8px;
+}
+
+.o_form_view .oe_title h1 {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Button Styling */
+.btn-fiscal-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+    border-radius: 6px;
+}
+
+.btn-fiscal-success {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+    border-radius: 6px;
+}
+
+.btn-fiscal-warning {
+    background-color: #ffc107;
+    border-color: #ffc107;
+    color: #212529;
+    border-radius: 6px;
+}
+
+.btn-fiscal-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+    color: white;
+    border-radius: 6px;
+}
+
+/* List View Styling */
+.o_list_view .table-striped > tbody > tr:nth-of-type(odd) {
+    background-color: rgba(0,123,255,0.05);
+}
+
+/* Monetary Fields */
+.o_field_monetary {
+    font-weight: 600;
+    font-family: 'Courier New', monospace;
+}
+
+.o_field_monetary.text-danger {
+    color: #dc3545 !important;
+}
+
+.o_field_monetary.text-success {
+    color: #28a745 !important;
+}
+
+/* Status Bar */
+.o_form_statusbar {
+    border-radius: 8px 8px 0 0;
+}
+
+.o_form_statusbar .o_statusbar_status {
+    border-radius: 20px;
+    padding: 6px 12px;
+    margin: 0 4px;
+}
+
+/* Notebook Tabs */
+.o_notebook .nav-tabs {
+    border-bottom: 2px solid #dee2e6;
+}
+
+.o_notebook .nav-tabs .nav-link {
+    border-radius: 8px 8px 0 0;
+    font-weight: 500;
+}
+
+.o_notebook .nav-tabs .nav-link.active {
+    background-color: #007bff;
+    color: white;
+    border-color: #007bff;
+}
+
+/* Stat Buttons */
+.oe_stat_button {
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.oe_stat_button:hover {
+    background-color: #f8f9fa;
+    transform: scale(1.05);
+}
+
+/* Search Panel */
+.o_search_panel {
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Chatter */
+.o_chatter {
+    border-radius: 0 0 8px 8px;
+}
+
+/* Custom Fiscal Icons */
+.fa-fiscal-contribuable:before {
+    content: "\f007";
+    color: #007bff;
+}
+
+.fa-fiscal-avis:before {
+    content: "\f15c";
+    color: #28a745;
+}
+
+.fa-fiscal-paiement:before {
+    content: "\f155";
+    color: #ffc107;
+}
+
+.fa-fiscal-relance:before {
+    content: "\f0f3";
+    color: #dc3545;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .o_kanban_view .oe_kanban_card {
+        margin-bottom: 10px;
+    }
+    
+    .o_form_view .o_form_sheet {
+        padding: 15px;
+    }
+    
+    .oe_stat_button {
+        margin-bottom: 10px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .o_control_panel,
+    .o_form_statusbar,
+    .oe_chatter {
+        display: none !important;
+    }
+    
+    .o_form_view .o_form_sheet {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}
+
+/* Animation for loading */
+.o_loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}

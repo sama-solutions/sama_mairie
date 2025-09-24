@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Décès -->
+        <record id="view_etat_civil_deces_tree" model="ir.ui.view">
+            <field name="name">etat_civil.deces.tree</field>
+            <field name="model">etat_civil.deces</field>
+            <field name="arch" type="xml">
+                <tree decoration-danger="mort_violente" decoration-warning="delai_declaration > 72">
+                    <field name="nom_complet_defunt"/>
+                    <field name="date_deces"/>
+                    <field name="lieu_deces"/>
+                    <field name="age_deces"/>
+                    <field name="sexe_defunt"/>
+                    <field name="cause_naturelle" widget="boolean_toggle"/>
+                    <field name="mort_violente" widget="boolean_toggle"/>
+                    <field name="declarant_id"/>
+                    <field name="qualite_declarant"/>
+                    <field name="delai_declaration"/>
+                    <field name="autorisation_sepulture" widget="boolean_toggle"/>
+                    <field name="acte_id"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Décès -->
+        <record id="view_etat_civil_deces_form" model="ir.ui.view">
+            <field name="name">etat_civil.deces.form</field>
+            <field name="model">etat_civil.deces</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_delivrer_autorisation_sepulture" type="object" string="Délivrer Autorisation" 
+                                class="btn-primary" 
+                                attrs="{'invisible': [('autorisation_sepulture', '=', True)]}"
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                        <button name="action_informer_procureur" type="object" string="Informer Procureur" 
+                                class="btn-warning" 
+                                attrs="{'invisible': ['|', ('mort_violente', '=', False), ('procureur_informe', '=', True)]}"
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                        <button name="action_autoriser_transport" type="object" string="Autoriser Transport" 
+                                attrs="{'invisible': ['|', ('transport_corps', '=', False), ('autorisation_transport', '=', True)]}"
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_delivrer_autorisation_sepulture" type="object" 
+                                    class="oe_stat_button" icon="fa-certificate"
+                                    groups="mairie_etat_civil.group_etat_civil_officier">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Autorisation</span>
+                                </div>
+                            </button>
+                            <button name="action_mettre_a_jour_statut_defunt" type="object" 
+                                    class="oe_stat_button" icon="fa-user-times"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Maj Statut</span>
+                                </div>
+                            </button>
+                            <button name="action_generer_certificat_deces" type="object" 
+                                    class="oe_stat_button" icon="fa-print">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Certificat</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                Décès de <field name="nom_complet_defunt" readonly="1"/>
+                            </h1>
+                            <h2>
+                                <field name="age_deces" readonly="1"/> ans - <field name="sexe_defunt" readonly="1"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="defunt_info">
+                                <field name="defunt_id" required="1"/>
+                                <field name="date_deces" required="1"/>
+                                <field name="lieu_deces" required="1"/>
+                                <field name="situation_familiale"/>
+                                <field name="conjoint_survivant_id"/>
+                                <field name="nb_enfants"/>
+                            </group>
+                            <group name="declaration_info">
+                                <field name="declarant_id" required="1"/>
+                                <field name="qualite_declarant" required="1"/>
+                                <field name="delai_declaration" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Cause du Décès">
+                            <group>
+                                <field name="cause_naturelle"/>
+                                <field name="mort_violente"/>
+                                <field name="cause_deces"/>
+                            </group>
+                            <group name="enquete" attrs="{'invisible': [('mort_violente', '=', False)]}">
+                                <field name="enquete_judiciaire"/>
+                                <field name="procureur_informe"/>
+                                <field name="date_information_procureur" attrs="{'invisible': [('procureur_informe', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Informations Médicales">
+                            <group>
+                                <field name="certificat_medical" filename="certificat_medical_filename"/>
+                                <field name="certificat_medical_filename" invisible="1"/>
+                                <field name="medecin_certificateur"/>
+                                <field name="date_certificat"/>
+                            </group>
+                            <group>
+                                <field name="etablissement_deces"/>
+                                <field name="service_hospitalier"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Sépulture">
+                            <group>
+                                <field name="lieu_sepulture"/>
+                                <field name="date_sepulture"/>
+                                <field name="heure_sepulture" widget="float_time"/>
+                                <field name="mode_sepulture"/>
+                            </group>
+                            <group>
+                                <field name="autorisation_sepulture" readonly="1"/>
+                                <field name="date_autorisation" readonly="1"/>
+                                <field name="agent_autorisation_id" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Transport du Corps" attrs="{'invisible': [('transport_corps', '=', False)]}">
+                            <group>
+                                <field name="transport_corps"/>
+                                <field name="destination_transport" attrs="{'required': [('transport_corps', '=', True)]}"/>
+                                <field name="autorisation_transport" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations particulières sur ce décès..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Décès -->
+        <record id="view_etat_civil_deces_search" model="ir.ui.view">
+            <field name="name">etat_civil.deces.search</field>
+            <field name="model">etat_civil.deces</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nom_complet_defunt" string="Défunt"/>
+                    <field name="lieu_deces" string="Lieu"/>
+                    <field name="declarant_id" string="Déclarant"/>
+                    <field name="medecin_certificateur" string="Médecin"/>
+                    
+                    <filter string="Morts Violentes" name="mort_violente" domain="[('mort_violente', '=', True)]"/>
+                    <filter string="Causes Naturelles" name="cause_naturelle" domain="[('cause_naturelle', '=', True)]"/>
+                    <filter string="Avec Autorisation" name="avec_autorisation" domain="[('autorisation_sepulture', '=', True)]"/>
+                    <filter string="Sans Autorisation" name="sans_autorisation" domain="[('autorisation_sepulture', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter string="Masculin" name="masculin" domain="[('sexe_defunt', '=', 'male')]"/>
+                    <filter string="Féminin" name="feminin" domain="[('sexe_defunt', '=', 'female')]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Année" name="cette_annee" 
+                            domain="[('date_deces', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_deces', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <separator/>
+                    <filter string="Délai Dépassé (&gt;72h)" name="delai_depasse" domain="[('delai_declaration', '>', 72)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Sexe" name="group_sexe" context="{'group_by': 'sexe_defunt'}"/>
+                        <filter string="Lieu de Décès" name="group_lieu" context="{'group_by': 'lieu_deces'}"/>
+                        <filter string="Qualité Déclarant" name="group_declarant" context="{'group_by': 'qualite_declarant'}"/>
+                        <filter string="Date de Décès" name="group_date" context="{'group_by': 'date_deces:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Décès -->
+        <record id="action_etat_civil_deces_tree" model="ir.actions.act_window">
+            <field name="name">Actes de Décès</field>
+            <field name="res_model">etat_civil.deces</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_deces_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_deces_search"/>
+            <field name="context">{'search_default_cette_annee': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premier décès
+                </p>
+                <p>
+                    Les décès doivent être déclarés dans les 3 jours (72 heures) 
+                    suivant le décès selon la réglementation sénégalaise.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

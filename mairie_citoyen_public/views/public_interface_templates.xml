@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================= -->
+    <!-- INTERFACE PUBLIQUE ÉVOLUTIVE             -->
+    <!-- Version minimale - s'enrichit progressivement -->
+    <!-- ========================================= -->
+    
+    <template id="main_public_interface_template" name="Mairie Citoyen - Interface Publique">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_citoyen_public/static/src/css/public_interface.css"/>
+            </t>
+            <div class="mairie-citoyen-public-container">
+                <div class="public-interface-header">
+                    <h1><i class="fa fa-city"/> Mairie Citoyen – Interface Publique</h1>
+                    <div class="public-interface-subtitle">Accès aux services municipaux (version évolutive)</div>
+                </div>
+                
+                <!-- SECTION MICROMODULES FONCTIONNELS -->
+                <div class="public-interface-grid-level1">
+                    
+                    <!-- Services aux Citoyens (FONCTIONNEL) -->
+                    <div class="public-interface-card-level1 services-citoyens">
+                        <a href="/my/requests" class="card-link card-link-level1">
+                            <i class="fa fa-users fa-3x"/>
+                            <span>Services aux<br/>Citoyens</span>
+                            <div class="card-badge">✅ Opérationnel</div>
+                        </a>
+                    </div>
+
+                    <!-- Module en cours de développement -->
+                    <div class="public-interface-card-level1 municipal" id="module-en-cours">
+                        <a href="#" class="card-link card-link-level1">
+                            <i class="fa fa-cogs fa-3x"/>
+                            <span>Module en<br/>Développement</span>
+                            <div class="card-badge">🔄 En cours</div>
+                        </a>
+                    </div>
+
+                </div>
+
+                <!-- SECTION MICROMODULES À VENIR -->
+                <div class="public-interface-header" style="margin-top: 40px;">
+                    <h2><i class="fa fa-clock"/> Micromodules à Venir</h2>
+                    <div class="public-interface-subtitle">Développement progressif selon priorités</div>
+                </div>
+
+                <div class="public-interface-grid-level2">
+                    
+                    <!-- État Civil (PRIORITÉ 1) -->
+                    <div class="public-interface-card-level2 etat-civil">
+                        <div class="card-link card-link-level2">
+                            <i class="fa fa-id-card fa-2x"/>
+                            <span>État Civil</span>
+                            <div class="card-badge">📋 Priorité 1</div>
+                        </div>
+                    </div>
+
+                    <!-- Police (PRIORITÉ 2) -->
+                    <div class="public-interface-card-level2 police-securite">
+                        <div class="card-link card-link-level2">
+                            <i class="fa fa-shield-alt fa-2x"/>
+                            <span>Police &amp; Sécurité</span>
+                            <div class="card-badge">📋 Priorité 2</div>
+                        </div>
+                    </div>
+
+                    <!-- Fiscalité (PRIORITÉ 3) -->
+                    <div class="public-interface-card-level2 fiscalite">
+                        <div class="card-link card-link-level2">
+                            <i class="fa fa-calculator fa-2x"/>
+                            <span>Fiscalité</span>
+                            <div class="card-badge">📋 Priorité 3</div>
+                        </div>
+                    </div>
+
+                    <!-- Urbanisme (PRIORITÉ 4) -->
+                    <div class="public-interface-card-level2 urbanisme">
+                        <div class="card-link card-link-level2">
+                            <i class="fa fa-city fa-2x"/>
+                            <span>Urbanisme</span>
+                            <div class="card-badge">📋 Priorité 4</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- SECTION INFORMATIONS -->
+                <div class="info-section" style="margin-top: 40px; text-align: center; color: white;">
+                    <p><i class="fa fa-info-circle"/> Cette interface évolue progressivement avec le développement des micromodules</p>
+                    <p><strong>Actuellement fonctionnel :</strong> Services aux Citoyens</p>
+                    <p><strong>En développement :</strong> <span id="module-actuel">État Civil</span></p>
+                </div>
+
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SERVICES CITOYENS (FONCTIONNEL) -->
+    <!-- ========================================= -->
+    
+    <template id="services_citoyens_public_template" name="Services aux Citoyens - Public">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_citoyen_public/static/src/css/public_interface.css"/>
+            </t>
+            <div class="mairie-citoyen-public-container">
+                <div class="public-interface-header">
+                    <h1><i class="fa fa-users"/> Services aux Citoyens</h1>
+                    <div class="public-interface-subtitle">Demandes et suivi de services municipaux</div>
+                </div>
+                
+                <div class="public-interface-breadcrumb">
+                    <a href="/mairie/public" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour à l'Interface Publique
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Services aux Citoyens</span>
+                </div>
+                
+                <div class="public-interface-grid-level3">
+                    
+                    <!-- Mes Demandes -->
+                    <div class="public-interface-card-level3 services-citoyens">
+                        <a href="/my/requests" class="card-link card-link-level3">
+                            <i class="fa fa-list"/>
+                            <span>Mes Demandes</span>
+                        </a>
+                    </div>
+
+                    <!-- Nouvelle Demande -->
+                    <div class="public-interface-card-level3 services-citoyens">
+                        <a href="/my/requests/new" class="card-link card-link-level3">
+                            <i class="fa fa-plus"/>
+                            <span>Nouvelle<br/>Demande</span>
+                        </a>
+                    </div>
+
+                    <!-- Suivi Demandes -->
+                    <div class="public-interface-card-level3 services-citoyens">
+                        <a href="/my/requests" class="card-link card-link-level3">
+                            <i class="fa fa-search"/>
+                            <span>Suivi</span>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE MODULE EN DÉVELOPPEMENT         -->
+    <!-- ========================================= -->
+    
+    <template id="module_en_developpement_template" name="Module en Développement">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/mairie_citoyen_public/static/src/css/public_interface.css"/>
+            </t>
+            <div class="mairie-citoyen-public-container">
+                <div class="public-interface-header">
+                    <h1><i class="fa fa-cogs"/> Module en Développement</h1>
+                    <div class="public-interface-subtitle">Ce module est actuellement en cours de développement</div>
+                </div>
+                
+                <div class="public-interface-breadcrumb">
+                    <a href="/mairie/public" class="btn-back">
+                        <i class="fa fa-arrow-left"/> Retour à l'Interface Publique
+                    </a>
+                    <span class="breadcrumb-separator">/</span>
+                    <span class="breadcrumb-current">Module en Développement</span>
+                </div>
+                
+                <div style="text-align: center; color: white; margin-top: 50px;">
+                    <i class="fa fa-tools fa-5x" style="margin-bottom: 30px; opacity: 0.7;"/>
+                    <h2>Module en Cours de Développement</h2>
+                    <p>Ce module sera bientôt disponible.</p>
+                    <p>Développement progressif selon les priorités définies.</p>
+                    
+                    <div style="margin-top: 40px;">
+                        <a href="/mairie/public" class="btn-back">
+                            <i class="fa fa-arrow-left"/> Retour à l'Interface Publique
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

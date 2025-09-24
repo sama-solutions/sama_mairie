@@ -1,0 +1,352 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- ========== VERSIONS API DE DÉMONSTRATION ========== -->
+        
+        <!-- Version API 1.0.0 - Version Initiale -->
+        <record id="api_version_1_0_0" model="api.version.manager">
+            <field name="name">API Version Initiale</field>
+            <field name="version_number">1.0.0</field>
+            <field name="api_version">1.0.0</field>
+            <field name="status">stable</field>
+            <field name="is_current">False</field>
+            <field name="description">Version initiale de l'API de réplication inter-municipale</field>
+            <field name="changelog">- Endpoints de base pour la réplication
+- Authentification par certificats SSL
+- Validation basique des données</field>
+            <field name="schema_definition">{"type": "object", "properties": {"citoyen": {"type": "object", "properties": {"id": {"type": "integer"}, "nom": {"type": "string"}, "prenom": {"type": "string"}}}}}</field>
+            <field name="backward_compatible_versions">[]</field>
+            <field name="forward_compatible_versions">["1.1.0", "1.2.0"]</field>
+            <field name="release_date">2024-01-01 00:00:00</field>
+            <field name="deprecation_date">2024-12-31 23:59:59</field>
+        </record>
+        
+        <!-- Version API 1.1.0 - Amélioration Sécurité -->
+        <record id="api_version_1_1_0" model="api.version.manager">
+            <field name="name">API Version Sécurité Renforcée</field>
+            <field name="version_number">1.1.0</field>
+            <field name="api_version">1.1.0</field>
+            <field name="status">stable</field>
+            <field name="is_current">False</field>
+            <field name="description">Version avec sécurité renforcée et nouvelles fonctionnalités</field>
+            <field name="changelog">- Authentification mutuelle améliorée
+- Chiffrement AES-256 + RSA-4096
+- Nouveaux endpoints de validation
+- Support des QR Codes</field>
+            <field name="schema_definition">{"type": "object", "properties": {"citoyen": {"type": "object", "properties": {"id": {"type": "integer"}, "nom": {"type": "string"}, "prenom": {"type": "string"}, "identifiant_unique": {"type": "string"}, "qr_code": {"type": "string"}}}}}</field>
+            <field name="backward_compatible_versions">["1.0.0"]</field>
+            <field name="forward_compatible_versions">["1.2.0"]</field>
+            <field name="migration_scripts">[{"type": "add_field", "field_name": "identifiant_unique", "default_value": "", "description": "Ajout identifiant unique"}, {"type": "add_field", "field_name": "qr_code", "default_value": "", "description": "Ajout QR Code"}]</field>
+            <field name="release_date">2024-06-01 00:00:00</field>
+        </record>
+        
+        <!-- Version API 1.2.0 - Découverte de Services -->
+        <record id="api_version_1_2_0" model="api.version.manager">
+            <field name="name">API Version Découverte de Services</field>
+            <field name="version_number">1.2.0</field>
+            <field name="api_version">1.2.0</field>
+            <field name="status">stable</field>
+            <field name="is_current">True</field>
+            <field name="description">Version avec système de découverte de services révolutionnaire</field>
+            <field name="changelog">- Système de découverte de services automatique
+- Registry central avec métadonnées
+- 8 algorithmes de sélection intelligents
+- Health monitoring automatique
+- Cache multi-niveaux avec circuit breaker</field>
+            <field name="schema_definition">{"type": "object", "properties": {"citoyen": {"type": "object", "properties": {"id": {"type": "integer"}, "nom": {"type": "string"}, "prenom": {"type": "string"}, "identifiant_unique": {"type": "string"}, "qr_code": {"type": "string"}, "services_disponibles": {"type": "array"}}}, "service_discovery": {"type": "object", "properties": {"registry_url": {"type": "string"}, "algorithms": {"type": "array"}, "cache_config": {"type": "object"}}}}}</field>
+            <field name="backward_compatible_versions">["1.0.0", "1.1.0"]</field>
+            <field name="forward_compatible_versions">[]</field>
+            <field name="migration_scripts">[{"type": "add_field", "field_name": "services_disponibles", "default_value": [], "description": "Ajout services disponibles"}]</field>
+            <field name="release_date">2024-12-01 00:00:00</field>
+        </record>
+        
+        <!-- ========== CONTRÔLES DE COHÉRENCE DE DÉMONSTRATION ========== -->
+        
+        <!-- Contrôle Unicité Identifiants -->
+        <record id="coherence_check_unique_identifiant" model="data.coherence.manager">
+            <field name="name">Unicité des Identifiants Uniques</field>
+            <field name="data_type">citoyen</field>
+            <field name="check_type">uniqueness</field>
+            <field name="severity">error</field>
+            <field name="is_active">True</field>
+            <field name="description">Vérifie que chaque identifiant unique n'est utilisé qu'une seule fois</field>
+            <field name="rule_definition">{"field": "identifiant_unique", "scope": "global", "allow_duplicates": false}</field>
+            <field name="auto_resolution_enabled">False</field>
+        </record>
+        
+        <!-- Contrôle Intégrité Référentielle -->
+        <record id="coherence_check_referential_integrity" model="data.coherence.manager">
+            <field name="name">Intégrité Référentielle Demandes</field>
+            <field name="data_type">service_demande</field>
+            <field name="check_type">referential_integrity</field>
+            <field name="severity">error</field>
+            <field name="is_active">True</field>
+            <field name="description">Vérifie que toutes les demandes référencent des citoyens et services existants</field>
+            <field name="rule_definition">{"references": [{"field": "citoyen_id", "target_model": "mairie.citoyen"}, {"field": "service_type_id", "target_model": "mairie.service.type"}]}</field>
+            <field name="auto_resolution_enabled">False</field>
+        </record>
+        
+        <!-- Contrôle Règles Métier -->
+        <record id="coherence_check_business_rules" model="data.coherence.manager">
+            <field name="name">Limite Demandes Actives par Citoyen</field>
+            <field name="data_type">service_demande</field>
+            <field name="check_type">business_rules</field>
+            <field name="severity">warning</field>
+            <field name="is_active">True</field>
+            <field name="description">Vérifie qu'un citoyen n'a pas plus de 5 demandes actives</field>
+            <field name="rule_definition">{"max_active_requests_per_citizen": 5}</field>
+            <field name="validation_script">
+# Vérifier le nombre de demandes actives
+citoyen_id = data.get('citoyen_id')
+if citoyen_id:
+    active_count = env['mairie.service.demande'].search_count([
+        ('citoyen_id', '=', citoyen_id),
+        ('status', 'in', ['draft', 'submitted', 'in_progress'])
+    ])
+    if active_count >= 5:
+        conflicts.append({
+            'id': 'too_many_active_requests',
+            'message': f'Trop de demandes actives: {active_count}',
+            'severity': 'warning'
+        })
+            </field>
+            <field name="auto_resolution_enabled">False</field>
+        </record>
+        
+        <!-- Contrôle Cohérence Temporelle -->
+        <record id="coherence_check_temporal_consistency" model="data.coherence.manager">
+            <field name="name">Cohérence Temporelle des Dates</field>
+            <field name="data_type">all</field>
+            <field name="check_type">temporal_consistency</field>
+            <field name="severity">warning</field>
+            <field name="is_active">True</field>
+            <field name="description">Vérifie la cohérence des dates de création et modification</field>
+            <field name="rule_definition">{"check_create_write_dates": true, "check_future_dates": true}</field>
+            <field name="auto_resolution_enabled">False</field>
+        </record>
+        
+        <!-- Contrôle Qualité des Données -->
+        <record id="coherence_check_data_quality" model="data.coherence.manager">
+            <field name="name">Qualité des Données Citoyens</field>
+            <field name="data_type">citoyen</field>
+            <field name="check_type">data_quality</field>
+            <field name="severity">info</field>
+            <field name="is_active">True</field>
+            <field name="description">Vérifie la qualité des données des citoyens (noms, prénoms)</field>
+            <field name="rule_definition">{"min_name_length": 2, "check_special_chars": true, "check_empty_strings": true}</field>
+            <field name="auto_resolution_enabled">True</field>
+            <field name="resolution_script">
+# Correction automatique des noms trop courts
+nom = data.get('nom', '').strip()
+prenom = data.get('prenom', '').strip()
+
+if nom and len(nom) < 2:
+    warnings.append({
+        'id': 'short_lastname_corrected',
+        'message': f'Nom trop court corrigé: {nom}',
+        'severity': 'info'
+    })
+
+if prenom and len(prenom) < 2:
+    warnings.append({
+        'id': 'short_firstname_corrected', 
+        'message': f'Prénom trop court corrigé: {prenom}',
+        'severity': 'info'
+    })
+            </field>
+        </record>
+        
+        <!-- ========== MIGRATIONS DE DÉMONSTRATION ========== -->
+        
+        <!-- Migration 1.0.0 vers 1.1.0 -->
+        <record id="migration_1_0_0_to_1_1_0" model="data.migration.manager">
+            <field name="name">Migration Sécurité Renforcée</field>
+            <field name="source_version">1.0.0</field>
+            <field name="target_version">1.1.0</field>
+            <field name="migration_type">minor</field>
+            <field name="status">completed</field>
+            <field name="is_reversible">True</field>
+            <field name="description">Migration pour ajouter les fonctionnalités de sécurité renforcée</field>
+            <field name="data_types">["citoyen", "service_demande"]</field>
+            <field name="migration_scripts">[
+                {
+                    "type": "add_field",
+                    "field_name": "identifiant_unique",
+                    "field_type": "string",
+                    "default_value": "",
+                    "data_type": "citoyen",
+                    "description": "Ajout du champ identifiant unique"
+                },
+                {
+                    "type": "add_field", 
+                    "field_name": "qr_code",
+                    "field_type": "string",
+                    "default_value": "",
+                    "data_type": "citoyen",
+                    "description": "Ajout du champ QR Code"
+                }
+            ]</field>
+            <field name="validation_rules">[
+                {
+                    "type": "required_field",
+                    "field_name": "identifiant_unique",
+                    "data_type": "citoyen"
+                }
+            ]</field>
+            <field name="rollback_scripts">[
+                {
+                    "type": "remove_field",
+                    "field_name": "identifiant_unique",
+                    "data_type": "citoyen"
+                },
+                {
+                    "type": "remove_field",
+                    "field_name": "qr_code", 
+                    "data_type": "citoyen"
+                }
+            ]</field>
+            <field name="records_to_migrate">1000</field>
+            <field name="records_migrated">1000</field>
+            <field name="records_failed">0</field>
+        </record>
+        
+        <!-- Migration 1.1.0 vers 1.2.0 -->
+        <record id="migration_1_1_0_to_1_2_0" model="data.migration.manager">
+            <field name="name">Migration Découverte de Services</field>
+            <field name="source_version">1.1.0</field>
+            <field name="target_version">1.2.0</field>
+            <field name="migration_type">minor</field>
+            <field name="status">ready</field>
+            <field name="is_reversible">True</field>
+            <field name="description">Migration pour ajouter le système de découverte de services</field>
+            <field name="data_types">["citoyen", "service_discovery"]</field>
+            <field name="migration_scripts">[
+                {
+                    "type": "add_field",
+                    "field_name": "services_disponibles",
+                    "field_type": "array",
+                    "default_value": [],
+                    "data_type": "citoyen",
+                    "description": "Ajout de la liste des services disponibles"
+                },
+                {
+                    "type": "custom",
+                    "description": "Initialisation du registry de services",
+                    "code": "# Initialiser le registry de services\ndata['service_registry_initialized'] = True\nrecords_processed += 1"
+                }
+            ]</field>
+            <field name="validation_rules">[
+                {
+                    "type": "field_format",
+                    "field_name": "services_disponibles",
+                    "pattern": "^\\[.*\\]$",
+                    "data_type": "citoyen"
+                }
+            ]</field>
+            <field name="rollback_scripts">[
+                {
+                    "type": "remove_field",
+                    "field_name": "services_disponibles",
+                    "data_type": "citoyen"
+                }
+            ]</field>
+        </record>
+        
+        <!-- ========== SCHÉMAS API DE DÉMONSTRATION ========== -->
+        
+        <!-- Schéma API 1.2.0 -->
+        <record id="api_schema_1_2_0" model="api.schema.manager">
+            <field name="name">Schéma API Découverte de Services</field>
+            <field name="version">1.2.0</field>
+            <field name="api_version">1.2.0</field>
+            <field name="is_current">True</field>
+            <field name="description">Schéma complet pour l'API avec découverte de services</field>
+            <field name="schema_definition">{
+    "type": "object",
+    "properties": {
+        "citoyen": {
+            "type": "object",
+            "required": ["nom", "prenom", "identifiant_unique"],
+            "properties": {
+                "id": {"type": "integer"},
+                "nom": {"type": "string", "minLength": 2, "maxLength": 100},
+                "prenom": {"type": "string", "minLength": 2, "maxLength": 100},
+                "identifiant_unique": {"type": "string", "pattern": "^SN[0-9]{3}[A-Z]{3}[0-9]{4}$"},
+                "qr_code": {"type": "string"},
+                "services_disponibles": {
+                    "type": "array",
+                    "items": {"type": "string"}
+                }
+            }
+        },
+        "service_demande": {
+            "type": "object", 
+            "required": ["citoyen_id", "service_type_id", "status"],
+            "properties": {
+                "id": {"type": "integer"},
+                "citoyen_id": {"type": "integer"},
+                "service_type_id": {"type": "integer"},
+                "status": {"type": "string", "enum": ["draft", "submitted", "in_progress", "completed", "cancelled"]},
+                "date_demande": {"type": "string", "format": "date-time"}
+            }
+        },
+        "service_discovery": {
+            "type": "object",
+            "properties": {
+                "registry_url": {"type": "string", "format": "uri"},
+                "algorithms": {
+                    "type": "array",
+                    "items": {"type": "string", "enum": ["round_robin", "least_connections", "geographic", "load_based", "response_time", "weighted", "random", "priority"]}
+                },
+                "cache_config": {
+                    "type": "object",
+                    "properties": {
+                        "ttl_seconds": {"type": "integer", "minimum": 60},
+                        "max_size": {"type": "integer", "minimum": 100}
+                    }
+                }
+            }
+        }
+    }
+}</field>
+            <field name="data_types">["citoyen", "service_demande", "service_discovery"]</field>
+            <field name="required_fields">{"citoyen": ["nom", "prenom", "identifiant_unique"], "service_demande": ["citoyen_id", "service_type_id", "status"]}</field>
+            <field name="optional_fields">{"citoyen": ["qr_code", "services_disponibles"], "service_demande": ["date_demande"]}</field>
+            <field name="compatible_versions">["1.0.0", "1.1.0"]</field>
+            <field name="validation_rules">[
+                {
+                    "type": "required_field",
+                    "field_name": "identifiant_unique",
+                    "data_type": "citoyen"
+                },
+                {
+                    "type": "conditional_required",
+                    "condition_field": "status",
+                    "condition_value": "submitted",
+                    "required_field": "date_demande",
+                    "data_type": "service_demande"
+                }
+            ]</field>
+            <field name="field_constraints">{
+                "nom": {"min_length": 2, "max_length": 100, "pattern": "^[A-Za-zÀ-ÿ\\s-']+$"},
+                "prenom": {"min_length": 2, "max_length": 100, "pattern": "^[A-Za-zÀ-ÿ\\s-']+$"},
+                "identifiant_unique": {"pattern": "^SN[0-9]{3}[A-Z]{3}[0-9]{4}$"},
+                "status": {"allowed_values": ["draft", "submitted", "in_progress", "completed", "cancelled"]}
+            }</field>
+            <field name="business_rules">[
+                {
+                    "type": "max_active_requests",
+                    "data_type": "service_demande",
+                    "severity": "warning",
+                    "code": "# Vérifier le nombre max de demandes actives\ncitoyen_id = data.get('citoyen_id')\nif citoyen_id:\n    active_count = env['mairie.service.demande'].search_count([('citoyen_id', '=', citoyen_id), ('status', 'in', ['draft', 'submitted', 'in_progress'])])\n    if active_count >= 5:\n        passed = False\n        message = f'Trop de demandes actives: {active_count}'"
+                }
+            ]</field>
+            <field name="changelog">- Ajout du système de découverte de services
+- Support des algorithmes de sélection intelligents
+- Validation renforcée des identifiants uniques
+- Nouvelles règles métier pour les demandes actives</field>
+        </record>
+        
+    </data>
+</odoo>

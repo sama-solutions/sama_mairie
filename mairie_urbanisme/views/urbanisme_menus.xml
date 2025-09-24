@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Menu principal Urbanisme -->
+        <menuitem id="menu_urbanisme_root"
+                  name="Urbanisme"
+                  sequence="20"
+                  web_icon="mairie_urbanisme,static/description/icon.png"/>
+
+        <!-- Sous-menu Tableau de bord -->
+        <menuitem id="menu_urbanisme_dashboard"
+                  name="Tableau de bord"
+                  parent="menu_urbanisme_root"
+                  action="action_urbanisme_dashboard"
+                  sequence="1"/>
+
+        <!-- Sous-menu Dossiers -->
+        <menuitem id="menu_urbanisme_dossiers"
+                  name="Dossiers"
+                  parent="menu_urbanisme_root"
+                  sequence="10"/>
+
+        <menuitem id="menu_urbanisme_dossier_all"
+                  name="Tous les dossiers"
+                  parent="menu_urbanisme_dossiers"
+                  action="action_urbanisme_dossier"
+                  sequence="1"/>
+
+        <menuitem id="menu_urbanisme_dossier_en_cours"
+                  name="Dossiers en cours"
+                  parent="menu_urbanisme_dossiers"
+                  action="action_urbanisme_dossier_en_cours"
+                  sequence="2"/>
+
+        <menuitem id="menu_urbanisme_dossier_retard"
+                  name="Dossiers en retard"
+                  parent="menu_urbanisme_dossiers"
+                  action="action_urbanisme_dossier_retard"
+                  sequence="3"/>
+
+        <!-- Sous-menu Autorisations -->
+        <menuitem id="menu_urbanisme_autorisations"
+                  name="Autorisations"
+                  parent="menu_urbanisme_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_urbanisme_autorisation_all"
+                  name="Toutes les autorisations"
+                  parent="menu_urbanisme_autorisations"
+                  action="action_urbanisme_autorisation"
+                  sequence="1"/>
+
+        <menuitem id="menu_urbanisme_autorisation_accordees"
+                  name="Autorisations accordées"
+                  parent="menu_urbanisme_autorisations"
+                  action="action_urbanisme_autorisation_accordees"
+                  sequence="2"/>
+
+        <!-- Sous-menu Inspections -->
+        <menuitem id="menu_urbanisme_inspections"
+                  name="Inspections"
+                  parent="menu_urbanisme_root"
+                  sequence="30"/>
+
+        <menuitem id="menu_urbanisme_inspection_all"
+                  name="Toutes les inspections"
+                  parent="menu_urbanisme_inspections"
+                  action="action_urbanisme_inspection"
+                  sequence="1"/>
+
+        <menuitem id="menu_urbanisme_inspection_planifiees"
+                  name="Inspections planifiées"
+                  parent="menu_urbanisme_inspections"
+                  action="action_urbanisme_inspection_planifiees"
+                  sequence="2"/>
+
+        <!-- Sous-menu Documents -->
+        <menuitem id="menu_urbanisme_documents"
+                  name="Documents d'urbanisme"
+                  parent="menu_urbanisme_root"
+                  action="action_urbanisme_document"
+                  sequence="40"/>
+
+        <!-- Sous-menu Lotissements -->
+        <menuitem id="menu_urbanisme_lotissements"
+                  name="Lotissements"
+                  parent="menu_urbanisme_root"
+                  action="action_urbanisme_lotissement"
+                  sequence="50"/>
+
+        <!-- Sous-menu Infractions -->
+        <menuitem id="menu_urbanisme_infractions"
+                  name="Infractions"
+                  parent="menu_urbanisme_root"
+                  action="action_urbanisme_infraction"
+                  sequence="60"/>
+
+        <!-- Sous-menu Configuration -->
+        <menuitem id="menu_urbanisme_configuration"
+                  name="Configuration"
+                  parent="menu_urbanisme_root"
+                  sequence="90"/>
+
+        <menuitem id="menu_urbanisme_config_settings"
+                  name="Paramètres"
+                  parent="menu_urbanisme_configuration"
+                  action="base.action_res_config_settings"
+                  sequence="1"/>
+
+    </data>
+</odoo>

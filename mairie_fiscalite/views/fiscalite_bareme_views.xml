@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Baremes -->
+        <record id="fiscalite_bareme_tree" model="ir.ui.view">
+            <field name="name">Baremes Liste</field>
+            <field name="model">fiscalite.bareme</field>
+            <field name="arch" type="xml">
+                <tree string="Baremes" multi_edit="1"
+                      decoration-success="est_actuel"
+                      decoration-muted="state == 'archive'">
+                    <field name="type_taxe_id"/>
+                    <field name="name"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="montant_fixe" widget="monetary"/>
+                    <field name="taux_pourcentage"/>
+                    <field name="montant_par_m2" widget="monetary"/>
+                    <field name="est_actuel" widget="boolean_toggle"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'valide'"
+                           decoration-warning="state == 'brouillon'"
+                           decoration-muted="state == 'archive'"/>
+                    <field name="nb_avis_utilises"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Baremes -->
+        <record id="fiscalite_bareme_form" model="ir.ui.view">
+            <field name="name">Bareme Formulaire</field>
+            <field name="model">fiscalite.bareme</field>
+            <field name="arch" type="xml">
+                <form string="Bareme">
+                    <header>
+                        <button name="action_valider" type="object" string="Valider" 
+                                class="btn-primary" attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
+                        <button name="action_dupliquer" type="object" string="Dupliquer" 
+                                class="btn-secondary"/>
+                        <button name="action_archiver" type="object" string="Archiver" 
+                                attrs="{'invisible': [('state', '=', 'archive')]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="brouillon,valide,archive"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="type_taxe_id" required="1"/>
+                                <field name="name" required="1"/>
+                                <field name="est_actuel" readonly="1"/>
+                                <field name="duree_validite" readonly="1"/>
+                            </group>
+                            <group name="periode">
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                                <field name="date_creation" readonly="1"/>
+                                <field name="user_creation_id" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="tarification" string="Tarification">
+                                <field name="montant_fixe" widget="monetary"/>
+                                <field name="taux_pourcentage"/>
+                                <field name="montant_par_m2" widget="monetary"/>
+                            </group>
+                            <group name="limites" string="Limites">
+                                <field name="base_minimum"/>
+                                <field name="base_maximum"/>
+                                <field name="montant_minimum" widget="monetary"/>
+                                <field name="montant_maximum" widget="monetary"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="abattements" string="Abattements">
+                                <field name="abattement_fixe" widget="monetary"/>
+                                <field name="abattement_pourcentage"/>
+                            </group>
+                            <group name="validation" string="Validation">
+                                <field name="date_validation" readonly="1"/>
+                                <field name="user_validation_id" readonly="1"/>
+                                <field name="nb_avis_utilises" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Zones d'Application" name="zones">
+                                <field name="zone_ids">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="type_zone"/>
+                                        <field name="coefficient_foncier"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Tranches" name="tranches" 
+                                  attrs="{'invisible': [('type_taxe_id.mode_calcul', '!=', 'tranche')]}">
+                                <field name="tranche_ids">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="seuil_min"/>
+                                        <field name="seuil_max"/>
+                                        <field name="taux"/>
+                                        <field name="montant_fixe" widget="monetary"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Notes" name="notes">
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes et commentaires..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Baremes -->
+        <record id="fiscalite_bareme_search" model="ir.ui.view">
+            <field name="name">Baremes Recherche</field>
+            <field name="model">fiscalite.bareme</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Baremes">
+                    <field name="name"/>
+                    <field name="type_taxe_id"/>
+                    
+                    <filter string="Actuels" name="actuels" domain="[('est_actuel', '=', True)]"/>
+                    <filter string="Valides" name="valides" domain="[('state', '=', 'valide')]"/>
+                    <filter string="Brouillons" name="brouillons" domain="[('state', '=', 'brouillon')]"/>
+                    <filter string="Actifs" name="actifs" domain="[('active', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Annee" name="cette_annee" 
+                            domain="[('date_debut', '>=', (context_today().replace(month=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type de Taxe" name="group_type_taxe" context="{'group_by': 'type_taxe_id'}"/>
+                        <filter string="Etat" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Annee de Debut" name="group_annee" context="{'group_by': 'date_debut:year'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Baremes -->
+        <record id="action_fiscalite_bareme" model="ir.actions.act_window">
+            <field name="name">Baremes</field>
+            <field name="res_model">fiscalite.bareme</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_actifs': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premier bareme !
+                </p>
+                <p>
+                    Les baremes definissent les montants et taux applicables pour chaque type de taxe.
+                    Ils peuvent varier selon les zones geographiques et les periodes.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

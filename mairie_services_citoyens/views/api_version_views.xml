@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- ========== VUES API VERSION MANAGER ========== -->
+        
+        <!-- Vue Tree API Version Manager -->
+        <record id="view_api_version_manager_tree" model="ir.ui.view">
+            <field name="name">api.version.manager.tree</field>
+            <field name="model">api.version.manager</field>
+            <field name="arch" type="xml">
+                <tree string="Gestionnaire des Versions API" decoration-success="status=='stable' and is_current==True" 
+                      decoration-warning="status=='deprecated'" 
+                      decoration-danger="status=='obsolete'">
+                    <field name="name"/>
+                    <field name="version_number"/>
+                    <field name="api_version"/>
+                    <field name="status" widget="badge" 
+                           decoration-success="status=='stable'"
+                           decoration-warning="status=='deprecated'"
+                           decoration-danger="status=='obsolete'"/>
+                    <field name="is_current" widget="boolean_toggle"/>
+                    <field name="is_supported" widget="boolean_toggle"/>
+                    <field name="usage_count"/>
+                    <field name="municipality_count"/>
+                    <field name="release_date"/>
+                    <field name="last_used"/>
+                    <button name="check_compatibility" type="object" string="Vérifier Compatibilité" 
+                            icon="fa-check-circle" class="btn-sm btn-info"/>
+                    <button name="deprecate_version" type="object" string="Déprécier" 
+                            icon="fa-exclamation-triangle" class="btn-sm btn-warning"
+                            attrs="{'invisible': [('status', 'in', ['deprecated', 'obsolete'])]}"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form API Version Manager -->
+        <record id="view_api_version_manager_form" model="ir.ui.view">
+            <field name="name">api.version.manager.form</field>
+            <field name="model">api.version.manager</field>
+            <field name="arch" type="xml">
+                <form string="Gestionnaire des Versions API">
+                    <header>
+                        <button name="check_compatibility" type="object" string="Vérifier Compatibilité" 
+                                class="btn-info"/>
+                        <button name="get_migration_path" type="object" string="Chemin de Migration" 
+                                class="btn-primary"/>
+                        <button name="deprecate_version" type="object" string="Déprécier Version" 
+                                class="btn-warning"
+                                attrs="{'invisible': [('status', 'in', ['deprecated', 'obsolete'])]}"/>
+                        <field name="status" widget="statusbar" 
+                               statusbar_visible="development,testing,stable,deprecated,obsolete"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="get_version_statistics" type="object" class="oe_stat_button" icon="fa-bar-chart">
+                                <field name="usage_count" widget="statinfo" string="Utilisations"/>
+                            </button>
+                            <button name="action_view_municipalities" type="object" class="oe_stat_button" icon="fa-building">
+                                <field name="municipality_count" widget="statinfo" string="Municipalités"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="basic_info">
+                                <field name="name"/>
+                                <field name="version_number"/>
+                                <field name="api_version"/>
+                                <field name="is_current"/>
+                                <field name="is_supported" readonly="1"/>
+                            </group>
+                            <group name="version_parts">
+                                <field name="major_version" readonly="1"/>
+                                <field name="minor_version" readonly="1"/>
+                                <field name="patch_version" readonly="1"/>
+                                <field name="pre_release" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Compatibilité" name="compatibility">
+                                <group>
+                                    <field name="backward_compatible_versions" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="forward_compatible_versions" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="breaking_changes" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="migration_required_from" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Schéma" name="schema">
+                                <group>
+                                    <field name="schema_definition" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="schema_changes" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="migration_scripts" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Dates" name="dates">
+                                <group>
+                                    <group name="lifecycle_dates">
+                                        <field name="release_date"/>
+                                        <field name="deprecation_date"/>
+                                        <field name="end_of_life_date"/>
+                                    </group>
+                                    <group name="usage_dates">
+                                        <field name="last_used" readonly="1"/>
+                                        <field name="create_date" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Documentation" name="documentation">
+                                <group>
+                                    <field name="description" nolabel="1" placeholder="Description de la version..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="changelog" nolabel="1" placeholder="Journal des changements..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="documentation_url"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes internes..."/>
+                                </group>
+                            </page>
+                            
+                            <page string="Métadonnées" name="metadata">
+                                <group>
+                                    <group name="creation">
+                                        <field name="created_by_id" readonly="1"/>
+                                        <field name="create_date" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Search API Version Manager -->
+        <record id="view_api_version_manager_search" model="ir.ui.view">
+            <field name="name">api.version.manager.search</field>
+            <field name="model">api.version.manager</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Versions API">
+                    <field name="name" string="Nom"/>
+                    <field name="version_number" string="Version"/>
+                    <field name="api_version" string="Version API"/>
+                    
+                    <filter name="current" string="Version Actuelle" domain="[('is_current', '=', True)]"/>
+                    <filter name="supported" string="Supportées" domain="[('is_supported', '=', True)]"/>
+                    <filter name="stable" string="Stables" domain="[('status', '=', 'stable')]"/>
+                    <filter name="deprecated" string="Dépréciées" domain="[('status', '=', 'deprecated')]"/>
+                    <filter name="obsolete" string="Obsolètes" domain="[('status', '=', 'obsolete')]"/>
+                    
+                    <separator/>
+                    <filter name="recent_usage" string="Utilisées Récemment" 
+                            domain="[('last_used', '>=', datetime.datetime.now() - datetime.timedelta(days=30))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter name="group_status" string="Statut" context="{'group_by': 'status'}"/>
+                        <filter name="group_major_version" string="Version Majeure" context="{'group_by': 'major_version'}"/>
+                        <filter name="group_api_version" string="Version API" context="{'group_by': 'api_version'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- ========== VUES DATA COHERENCE MANAGER ========== -->
+        
+        <!-- Vue Tree Data Coherence Manager -->
+        <record id="view_data_coherence_manager_tree" model="ir.ui.view">
+            <field name="name">data.coherence.manager.tree</field>
+            <field name="model">data.coherence.manager</field>
+            <field name="arch" type="xml">
+                <tree string="Gestionnaire de Cohérence des Données" decoration-success="is_active==True and success_rate>=90" 
+                      decoration-warning="success_rate<90 and success_rate>=70" 
+                      decoration-danger="success_rate<70">
+                    <field name="name"/>
+                    <field name="data_type" widget="badge"/>
+                    <field name="check_type" widget="badge"/>
+                    <field name="severity" widget="badge" 
+                           decoration-info="severity=='info'"
+                           decoration-warning="severity=='warning'"
+                           decoration-danger="severity in ['error', 'critical']"/>
+                    <field name="is_active" widget="boolean_toggle"/>
+                    <field name="total_checks"/>
+                    <field name="conflicts_found"/>
+                    <field name="conflicts_resolved"/>
+                    <field name="success_rate" widget="progressbar"/>
+                    <field name="resolution_rate" widget="progressbar"/>
+                    <field name="last_execution"/>
+                    <button name="check_record_coherence" type="object" string="Tester" 
+                            icon="fa-play" class="btn-sm btn-primary"/>
+                    <button name="get_coherence_statistics" type="object" string="Statistiques" 
+                            icon="fa-bar-chart" class="btn-sm btn-info"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form Data Coherence Manager -->
+        <record id="view_data_coherence_manager_form" model="ir.ui.view">
+            <field name="name">data.coherence.manager.form</field>
+            <field name="model">data.coherence.manager</field>
+            <field name="arch" type="xml">
+                <form string="Gestionnaire de Cohérence des Données">
+                    <header>
+                        <button name="check_record_coherence" type="object" string="Tester Cohérence" 
+                                class="btn-primary"/>
+                        <button name="execute_bulk_check" type="object" string="Contrôle en Lot" 
+                                class="btn-info"/>
+                        <button name="get_coherence_statistics" type="object" string="Statistiques" 
+                                class="btn-secondary"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_conflicts" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                                <field name="conflicts_found" widget="statinfo" string="Conflits Trouvés"/>
+                            </button>
+                            <button name="action_view_resolutions" type="object" class="oe_stat_button" icon="fa-check">
+                                <field name="conflicts_resolved" widget="statinfo" string="Conflits Résolus"/>
+                            </button>
+                            <button name="action_view_executions" type="object" class="oe_stat_button" icon="fa-play">
+                                <field name="execution_count" widget="statinfo" string="Exécutions"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="basic_config">
+                                <field name="name"/>
+                                <field name="data_type"/>
+                                <field name="check_type"/>
+                                <field name="severity"/>
+                                <field name="is_active"/>
+                            </group>
+                            <group name="auto_resolution">
+                                <field name="auto_resolution_enabled"/>
+                                <field name="last_execution" readonly="1"/>
+                                <field name="execution_count" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Configuration" name="config">
+                                <group>
+                                    <field name="rule_definition" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="validation_script" widget="ace" options="{'mode': 'python'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="resolution_script" widget="ace" options="{'mode': 'python'}"
+                                           attrs="{'invisible': [('auto_resolution_enabled', '=', False)]}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Métriques" name="metrics">
+                                <group>
+                                    <group name="check_metrics">
+                                        <field name="total_checks" readonly="1"/>
+                                        <field name="conflicts_found" readonly="1"/>
+                                        <field name="conflicts_resolved" readonly="1"/>
+                                    </group>
+                                    <group name="rates">
+                                        <field name="success_rate" widget="progressbar" readonly="1"/>
+                                        <field name="resolution_rate" widget="progressbar" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Documentation" name="documentation">
+                                <group>
+                                    <field name="description" nolabel="1" placeholder="Description du contrôle..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes internes..."/>
+                                </group>
+                            </page>
+                            
+                            <page string="Métadonnées" name="metadata">
+                                <group>
+                                    <group name="creation">
+                                        <field name="created_by_id" readonly="1"/>
+                                        <field name="create_date" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- ========== VUES DATA MIGRATION MANAGER ========== -->
+        
+        <!-- Vue Tree Data Migration Manager -->
+        <record id="view_data_migration_manager_tree" model="ir.ui.view">
+            <field name="name">data.migration.manager.tree</field>
+            <field name="model">data.migration.manager</field>
+            <field name="arch" type="xml">
+                <tree string="Gestionnaire de Migration des Données" decoration-success="status=='completed'" 
+                      decoration-warning="status=='running'" 
+                      decoration-danger="status=='failed'">
+                    <field name="name"/>
+                    <field name="source_version"/>
+                    <field name="target_version"/>
+                    <field name="migration_type" widget="badge"/>
+                    <field name="status" widget="badge" 
+                           decoration-success="status=='completed'"
+                           decoration-warning="status=='running'"
+                           decoration-danger="status=='failed'"/>
+                    <field name="municipality_code"/>
+                    <field name="records_to_migrate"/>
+                    <field name="records_migrated"/>
+                    <field name="success_rate" widget="progressbar"/>
+                    <field name="duration_seconds"/>
+                    <field name="is_reversible" widget="boolean_toggle"/>
+                    <button name="migrate_data" type="object" string="Migrer" 
+                            icon="fa-arrow-right" class="btn-sm btn-primary"
+                            attrs="{'invisible': [('status', 'not in', ['ready', 'draft'])]}"/>
+                    <button name="rollback_migration" type="object" string="Rollback" 
+                            icon="fa-undo" class="btn-sm btn-warning"
+                            attrs="{'invisible': ['|', ('status', '!=', 'completed'), ('is_reversible', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Form Data Migration Manager -->
+        <record id="view_data_migration_manager_form" model="ir.ui.view">
+            <field name="name">data.migration.manager.form</field>
+            <field name="model">data.migration.manager</field>
+            <field name="arch" type="xml">
+                <form string="Gestionnaire de Migration des Données">
+                    <header>
+                        <button name="validate_migration_readiness" type="object" string="Valider Préparation" 
+                                class="btn-info"/>
+                        <button name="migrate_data" type="object" string="Lancer Migration" 
+                                class="btn-primary"
+                                attrs="{'invisible': [('status', 'not in', ['ready', 'draft'])]}"/>
+                        <button name="rollback_migration" type="object" string="Annuler Migration" 
+                                class="btn-warning"
+                                attrs="{'invisible': ['|', ('status', '!=', 'completed'), ('is_reversible', '=', False)]}"/>
+                        <field name="status" widget="statusbar" 
+                               statusbar_visible="draft,ready,running,completed,failed,rolled_back"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="get_migration_statistics" type="object" class="oe_stat_button" icon="fa-bar-chart">
+                                <field name="records_migrated" widget="statinfo" string="Enregistrements Migrés"/>
+                            </button>
+                            <button name="action_view_migration_log" type="object" class="oe_stat_button" icon="fa-file-text">
+                                <field name="success_rate" widget="statinfo" string="Taux de Succès %"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="migration_info">
+                                <field name="name"/>
+                                <field name="migration_id" readonly="1"/>
+                                <field name="source_version"/>
+                                <field name="target_version"/>
+                                <field name="migration_type"/>
+                                <field name="municipality_code"/>
+                            </group>
+                            <group name="migration_config">
+                                <field name="is_reversible"/>
+                                <field name="auto_rollback_on_error"/>
+                                <field name="started_at" readonly="1"/>
+                                <field name="completed_at" readonly="1"/>
+                                <field name="duration_seconds" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Configuration" name="config">
+                                <group>
+                                    <field name="data_types" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="migration_scripts" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="validation_rules" widget="ace" options="{'mode': 'json'}"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="rollback_scripts" widget="ace" options="{'mode': 'json'}"
+                                           attrs="{'invisible': [('is_reversible', '=', False)]}"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Métriques" name="metrics">
+                                <group>
+                                    <group name="migration_metrics">
+                                        <field name="records_to_migrate" readonly="1"/>
+                                        <field name="records_migrated" readonly="1"/>
+                                        <field name="records_failed" readonly="1"/>
+                                    </group>
+                                    <group name="rates">
+                                        <field name="success_rate" widget="progressbar" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Logs" name="logs">
+                                <group>
+                                    <field name="migration_log" widget="ace" readonly="1" nolabel="1"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="error_log" widget="ace" readonly="1" nolabel="1"/>
+                                </group>
+                                
+                                <group>
+                                    <field name="validation_results" widget="ace" options="{'mode': 'json'}" readonly="1"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Documentation" name="documentation">
+                                <group>
+                                    <field name="description" nolabel="1" placeholder="Description de la migration..."/>
+                                </group>
+                                
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes sur cette migration..."/>
+                                </group>
+                            </page>
+                            
+                            <page string="Métadonnées" name="metadata">
+                                <group>
+                                    <group name="creation">
+                                        <field name="created_by_id" readonly="1"/>
+                                        <field name="create_date" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids" widget="mail_followers"/>
+                        <field name="message_ids" widget="mail_thread"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- ========== ACTIONS ========== -->
+        
+        <!-- Action API Version Manager -->
+        <record id="action_api_version_manager" model="ir.actions.act_window">
+            <field name="name">Gestionnaire des Versions API</field>
+            <field name="res_model">api.version.manager</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_supported': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle version d'API
+                </p>
+                <p>
+                    Le gestionnaire des versions API permet de gérer les versions,
+                    la compatibilité et les migrations automatiques.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Data Coherence Manager -->
+        <record id="action_data_coherence_manager" model="ir.actions.act_window">
+            <field name="name">Gestionnaire de Cohérence des Données</field>
+            <field name="res_model">data.coherence.manager</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_is_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau contrôle de cohérence
+                </p>
+                <p>
+                    Le gestionnaire de cohérence permet de définir et exécuter
+                    des contrôles de qualité sur les données inter-municipales.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Data Migration Manager -->
+        <record id="action_data_migration_manager" model="ir.actions.act_window">
+            <field name="name">Gestionnaire de Migration des Données</field>
+            <field name="res_model">data.migration.manager</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_status': 'ready'}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle migration de données
+                </p>
+                <p>
+                    Le gestionnaire de migration permet de migrer automatiquement
+                    les données entre différentes versions de schéma.
+                </p>
+            </field>
+        </record>
+        
+        <!-- ========== MENUS TASK 34 ========== -->
+        
+        <!-- Menu Principal Versioning -->
+        <menuitem id="menu_api_versioning_main" 
+                  name="Gestion des Versions" 
+                  parent="menu_mairie_services_citoyens_root" 
+                  sequence="70"/>
+        
+        <!-- Sous-menus Versions -->
+        <menuitem id="menu_api_version_manager" 
+                  name="Versions API" 
+                  parent="menu_api_versioning_main" 
+                  action="action_api_version_manager" 
+                  sequence="10"/>
+        
+        <menuitem id="menu_data_coherence_manager" 
+                  name="Cohérence des Données" 
+                  parent="menu_api_versioning_main" 
+                  action="action_data_coherence_manager" 
+                  sequence="20"/>
+        
+        <menuitem id="menu_data_migration_manager" 
+                  name="Migration des Données" 
+                  parent="menu_api_versioning_main" 
+                  action="action_data_migration_manager" 
+                  sequence="30"/>
+        
+    </data>
+</odoo>

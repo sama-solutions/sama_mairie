@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Template email pour dossier soumis -->
+        <record id="mail_template_dossier_soumis" model="mail.template">
+            <field name="name">Dossier Urbanisme - Accusé de réception</field>
+            <field name="model_id" ref="model_urbanisme_dossier"/>
+            <field name="subject">Accusé de réception - Dossier ${object.name}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.demandeur_id.email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Bonjour ${object.demandeur_id.name},</p>
+                    
+                    <p>Nous accusons réception de votre dossier d'urbanisme <strong>${object.name}</strong>.</p>
+                    
+                    <p><strong>Détails du dossier :</strong></p>
+                    <ul>
+                        <li>Type : ${dict(object._fields['type_dossier'].selection)[object.type_dossier]}</li>
+                        <li>Date de dépôt : ${object.date_depot}</li>
+                        <li>Date limite de traitement : ${object.date_limite}</li>
+                        <li>Adresse du projet : ${object.adresse_projet}</li>
+                    </ul>
+                    
+                    <p>Votre dossier sera traité dans les délais réglementaires. Vous serez informé(e) de l'évolution de votre demande.</p>
+                    
+                    <p>Cordialement,<br/>
+                    Le Service d'Urbanisme</p>
+                </div>
+            ]]></field>
+        </record>
+
+        <!-- Template email pour dossier validé -->
+        <record id="mail_template_dossier_valide" model="mail.template">
+            <field name="name">Dossier Urbanisme - Validation</field>
+            <field name="model_id" ref="model_urbanisme_dossier"/>
+            <field name="subject">Validation de votre dossier ${object.name}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.demandeur_id.email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Bonjour ${object.demandeur_id.name},</p>
+                    
+                    <p>Nous avons le plaisir de vous informer que votre dossier d'urbanisme <strong>${object.name}</strong> a été <strong>validé</strong>.</p>
+                    
+                    <p><strong>Détails :</strong></p>
+                    <ul>
+                        <li>Type : ${dict(object._fields['type_dossier'].selection)[object.type_dossier]}</li>
+                        <li>Date de validation : ${object.date_decision}</li>
+                        <li>Adresse du projet : ${object.adresse_projet}</li>
+                    </ul>
+                    
+                    <p>Vous pouvez venir retirer votre autorisation au service d'urbanisme aux heures d'ouverture.</p>
+                    
+                    <p>Cordialement,<br/>
+                    Le Service d'Urbanisme</p>
+                </div>
+            ]]></field>
+        </record>
+
+        <!-- Template email pour dossier refusé -->
+        <record id="mail_template_dossier_refuse" model="mail.template">
+            <field name="name">Dossier Urbanisme - Refus</field>
+            <field name="model_id" ref="model_urbanisme_dossier"/>
+            <field name="subject">Refus de votre dossier ${object.name}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.demandeur_id.email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p>Bonjour ${object.demandeur_id.name},</p>
+                    
+                    <p>Nous avons le regret de vous informer que votre dossier d'urbanisme <strong>${object.name}</strong> a été <strong>refusé</strong>.</p>
+                    
+                    <p><strong>Motif du refus :</strong></p>
+                    <p>${object.motif_refus or 'Non conforme à la réglementation en vigueur'}</p>
+                    
+                    <p>Vous disposez d'un délai de recours selon la réglementation en vigueur.</p>
+                    
+                    <p>Pour plus d'informations, vous pouvez contacter le service d'urbanisme.</p>
+                    
+                    <p>Cordialement,<br/>
+                    Le Service d'Urbanisme</p>
+                </div>
+            ]]></field>
+        </record>
+
+    </data>
+</odoo>

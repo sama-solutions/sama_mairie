@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Kanban Contribuables (OBLIGATOIRE) -->
+        <record id="fiscalite_contribuable_kanban" model="ir.ui.view">
+            <field name="name">Contribuables Kanban</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="categorie_contribuable" class="o_kanban_small_column" quick_create="false">
+                    <field name="name"/>
+                    <field name="numero_fiscal"/>
+                    <field name="categorie_contribuable"/>
+                    <field name="statut_fiscal"/>
+                    <field name="total_du"/>
+                    <field name="total_paye"/>
+                    <field name="solde"/>
+                    <field name="nb_avis_en_cours"/>
+                    <field name="nb_avis_en_retard"/>
+                    <field name="derniere_activite"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <div class="o_kanban_record_subtitle">
+                                                N° Fiscal: <field name="numero_fiscal"/>
+                                            </div>
+                                        </div>
+                                        <div class="o_kanban_manage_button_section">
+                                            <a class="o_kanban_manage_toggle_button" href="#">
+                                                <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="badge badge-pill" 
+                                                      t-attf-class="badge-#{record.statut_fiscal.raw_value == 'actif' ? 'success' : 'warning'}">
+                                                    <field name="statut_fiscal"/>
+                                                </span>
+                                            </div>
+                                            <div class="col-6 text-right">
+                                                <t t-if="record.nb_avis_en_retard.raw_value &gt; 0">
+                                                    <span class="badge badge-danger">
+                                                        <i class="fa fa-exclamation-triangle"/> 
+                                                        <field name="nb_avis_en_retard"/> en retard
+                                                    </span>
+                                                </t>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-2">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <strong>Solde: </strong>
+                                                    <span t-attf-class="#{record.solde.raw_value &gt; 0 ? 'text-danger' : 'text-success'}">
+                                                        <field name="solde" widget="monetary"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                            <div class="row mt-1">
+                                                <div class="col-6">
+                                                    <small class="text-muted">
+                                                        Dû: <field name="total_du" widget="monetary"/>
+                                                    </small>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small class="text-muted">
+                                                        Paye: <field name="total_paye" widget="monetary"/>
+                                                    </small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="mt-2">
+                                            <t t-if="record.email.raw_value">
+                                                <i class="fa fa-envelope text-primary"/> 
+                                                <field name="email"/>
+                                            </t>
+                                            <t t-if="record.phone.raw_value">
+                                                <br/><i class="fa fa-phone text-success"/> 
+                                                <field name="phone"/>
+                                            </t>
+                                        </div>
+                                        
+                                        <div class="mt-2">
+                                            <small class="text-muted">
+                                                Derniere activite: 
+                                                <field name="derniere_activite" widget="date"/>
+                                            </small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <t t-if="record.nb_avis_en_cours.raw_value &gt; 0">
+                                                <span class="badge badge-info">
+                                                    <field name="nb_avis_en_cours"/> avis en cours
+                                                </span>
+                                            </t>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <div class="btn-group" role="group">
+                                                <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                        name="action_voir_avis_imposition" string="Avis"/>
+                                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                                        name="action_enregistrer_paiement" string="Paiement"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_manage_button_section">
+                                    <div class="o_kanban_manage_buttons">
+                                        <button type="button" class="btn btn-sm btn-link" name="action_voir_proprietes">
+                                            <i class="fa fa-home"/> Proprietes
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-link" name="action_voir_activites">
+                                            <i class="fa fa-briefcase"/> Activites
+                                        </button>
+                                        <button type="button" class="btn btn-sm btn-link" name="action_emettre_avis">
+                                            <i class="fa fa-file-text"/> Nouvel Avis
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Liste Contribuables -->
+        <record id="fiscalite_contribuable_tree" model="ir.ui.view">
+            <field name="name">Contribuables Liste</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <tree string="Contribuables" multi_edit="1" sample="1">
+                    <field name="numero_fiscal"/>
+                    <field name="name"/>
+                    <field name="categorie_contribuable"/>
+                    <field name="statut_fiscal" widget="badge" 
+                           decoration-success="statut_fiscal == 'actif'"
+                           decoration-warning="statut_fiscal == 'suspendu'"
+                           decoration-danger="statut_fiscal == 'radie'"/>
+                    <field name="total_du" widget="monetary" sum="Total Dû"/>
+                    <field name="total_paye" widget="monetary" sum="Total Paye"/>
+                    <field name="solde" widget="monetary" sum="Solde Total"
+                           decoration-danger="solde &gt; 0"
+                           decoration-success="solde &lt;= 0"/>
+                    <field name="nb_avis_en_cours"/>
+                    <field name="nb_avis_en_retard" decoration-danger="nb_avis_en_retard &gt; 0"/>
+                    <field name="derniere_activite"/>
+                    <field name="email" optional="hide"/>
+                    <field name="phone" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Contribuables -->
+        <record id="fiscalite_contribuable_form" model="ir.ui.view">
+            <field name="name">Contribuable Formulaire</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <form string="Contribuable">
+                    <header>
+                        <button name="action_emettre_avis" type="object" string="Emettre un Avis" 
+                                class="btn-primary" attrs="{'invisible': [('statut_fiscal', '!=', 'actif')]}"/>
+                        <button name="action_enregistrer_paiement" type="object" string="Enregistrer un Paiement" 
+                                class="btn-success" attrs="{'invisible': [('solde', '&lt;=', 0)]}"/>
+                        <button name="action_suspendre" type="object" string="Suspendre" 
+                                attrs="{'invisible': [('statut_fiscal', '!=', 'actif')]}"/>
+                        <button name="action_reactiver" type="object" string="Reactiver" 
+                                attrs="{'invisible': [('statut_fiscal', '!=', 'suspendu')]}"/>
+                        <field name="statut_fiscal" widget="statusbar" statusbar_visible="actif,suspendu,radie"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_voir_avis_imposition" type="object" class="oe_stat_button" icon="fa-file-text">
+                                <field name="nb_avis_emis" widget="statinfo" string="Avis Emis"/>
+                            </button>
+                            <button name="action_voir_paiements" type="object" class="oe_stat_button" icon="fa-money">
+                                <field name="nb_paiements" widget="statinfo" string="Paiements"/>
+                            </button>
+                            <button name="action_voir_proprietes" type="object" class="oe_stat_button" icon="fa-home">
+                                <field name="nb_proprietes" widget="statinfo" string="Proprietes"/>
+                            </button>
+                            <button name="action_voir_activites" type="object" class="oe_stat_button" icon="fa-briefcase">
+                                <field name="nb_activites" widget="statinfo" string="Activites"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="numero_fiscal" readonly="1"/>
+                                <field name="name" required="1"/>
+                                <field name="categorie_contribuable"/>
+                                <field name="sous_categorie"/>
+                                <field name="date_inscription"/>
+                            </group>
+                            <group name="fiscal_summary">
+                                <field name="total_du" widget="monetary"/>
+                                <field name="total_paye" widget="monetary"/>
+                                <field name="solde" widget="monetary" 
+                                       decoration-danger="solde &gt; 0"
+                                       decoration-success="solde &lt;= 0"/>
+                                <field name="derniere_activite"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Informations Generales" name="general">
+                                <group>
+                                    <group string="Contact">
+                                        <field name="email"/>
+                                        <field name="phone"/>
+                                        <field name="mobile"/>
+                                        <field name="street"/>
+                                        <field name="city"/>
+                                    </group>
+                                    <group string="Contact Fiscal">
+                                        <field name="email_fiscal"/>
+                                        <field name="telephone_fiscal"/>
+                                        <field name="adresse_fiscale"/>
+                                        <field name="mode_notification"/>
+                                        <field name="accepte_email"/>
+                                        <field name="accepte_sms"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Proprietes" name="proprietes">
+                                <field name="propriete_ids">
+                                    <tree editable="bottom">
+                                        <field name="numero_propriete"/>
+                                        <field name="name"/>
+                                        <field name="type_propriete"/>
+                                        <field name="surface_totale"/>
+                                        <field name="zone_id"/>
+                                        <field name="valeur_locative" widget="monetary"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Activites" name="activites">
+                                <field name="activite_ids">
+                                    <tree editable="bottom">
+                                        <field name="numero_activite"/>
+                                        <field name="name"/>
+                                        <field name="type_activite"/>
+                                        <field name="chiffre_affaires" widget="monetary"/>
+                                        <field name="zone_id"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Exonerations" name="exonerations">
+                                <field name="exoneration_ids">
+                                    <tree>
+                                        <field name="numero_exoneration"/>
+                                        <field name="name"/>
+                                        <field name="type_exoneration"/>
+                                        <field name="pourcentage_exoneration"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="est_valide" widget="boolean_toggle"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Historique Fiscal" name="historique">
+                                <group>
+                                    <group string="Avis d'Imposition">
+                                        <field name="avis_imposition_ids" nolabel="1">
+                                            <tree limit="10">
+                                                <field name="name"/>
+                                                <field name="type_taxe_id"/>
+                                                <field name="date_emission"/>
+                                                <field name="montant_total" widget="monetary"/>
+                                                <field name="state" widget="badge"/>
+                                            </tree>
+                                        </field>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Contribuables -->
+        <record id="fiscalite_contribuable_search" model="ir.ui.view">
+            <field name="name">Contribuables Recherche</field>
+            <field name="model">fiscalite.contribuable</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Contribuables">
+                    <field name="name" string="Nom" filter_domain="['|', ('name', 'ilike', self), ('numero_fiscal', 'ilike', self)]"/>
+                    <field name="numero_fiscal"/>
+                    <field name="email"/>
+                    <field name="phone"/>
+                    
+                    <filter string="Actifs" name="actifs" domain="[('statut_fiscal', '=', 'actif')]"/>
+                    <filter string="En Retard" name="en_retard" domain="[('nb_avis_en_retard', '&gt;', 0)]"/>
+                    <filter string="Avec Solde Du" name="solde_du" domain="[('solde', '&gt;', 0)]"/>
+                    <filter string="A Jour" name="a_jour" domain="[('solde', '&lt;=', 0)]"/>
+                    
+                    <separator/>
+                    <filter string="Particuliers" name="particuliers" domain="[('categorie_contribuable', '=', 'particulier')]"/>
+                    <filter string="Professionnels" name="professionnels" domain="[('categorie_contribuable', '=', 'professionnel')]"/>
+                    <filter string="Collectivites" name="collectivites" domain="[('categorie_contribuable', '=', 'collectivite')]"/>
+                    <filter string="Exoneres" name="exoneres" domain="[('categorie_contribuable', '=', 'exonere')]"/>
+                    
+                    <separator/>
+                    <filter string="Activite Recente" name="activite_recente" 
+                            domain="[('derniere_activite', '>=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Categorie" name="group_categorie" context="{'group_by': 'categorie_contribuable'}"/>
+                        <filter string="Statut Fiscal" name="group_statut" context="{'group_by': 'statut_fiscal'}"/>
+                        <filter string="Mois d'Inscription" name="group_mois" context="{'group_by': 'date_inscription:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Contribuables -->
+        <record id="action_fiscalite_contribuable" model="ir.actions.act_window">
+            <field name="name">Contribuables</field>
+            <field name="res_model">fiscalite.contribuable</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_actifs': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premier contribuable !
+                </p>
+                <p>
+                    Les contribuables sont les personnes physiques ou morales soumises aux taxes municipales.
+                    Vous pouvez gerer leurs proprietes, activites professionnelles et historique fiscal.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

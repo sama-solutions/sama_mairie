@@ -1,0 +1,400 @@
+# SAMA MAIRIE - GitIgnore Configuration
+# Projet: Premier Système Municipal Complet au Monde
+# Date: 24 septembre 2025
+
+# ========================================
+# FICHIERS PYTHON ET CACHE
+# ========================================
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Translations
+*.mo
+*.pot
+
+# Django stuff:
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+
+# Flask stuff:
+instance/
+.webassets-cache
+
+# Scrapy stuff:
+.scrapy
+
+# Sphinx documentation
+docs/_build/
+
+# PyBuilder
+target/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# IPython
+profile_default/
+ipython_config.py
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# PEP 582
+__pypackages__/
+
+# Celery stuff
+celerybeat-schedule
+celerybeat.pid
+
+# SageMath parsed files
+*.sage.py
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Spyder project settings
+.spyderproject
+.spyproject
+
+# Rope project settings
+.ropeproject
+
+# mkdocs documentation
+/site
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Pyre type checker
+.pyre/
+
+# ========================================
+# ODOO SPÉCIFIQUE
+# ========================================
+
+# Odoo filestore
+filestore/
+
+# Odoo sessions
+sessions/
+
+# Odoo addons path
+addons/
+
+# Odoo configuration
+*.conf
+!odoo.conf.example
+
+# Odoo logs
+*.log
+
+# ========================================
+# FICHIERS TEMPORAIRES ET LOGS
+# ========================================
+
+# Logs généraux
+logs/
+*.log
+*.log.*
+
+# Fichiers temporaires
+temp/
+tmp/
+*.tmp
+*.temp
+*~
+
+# Scripts temporaires
+scripts_temp/
+*_temp/
+*_tmp/
+
+# Fichiers de sauvegarde
+*.bak
+*.backup
+*.old
+
+# ========================================
+# FICHIERS DE DÉVELOPPEMENT
+# ========================================
+
+# Fichiers de test et validation temporaires
+test_*.py
+*_test.py
+validate_*.py
+*_validate.py
+
+# Scripts de démarrage et arrêt
+start_*.sh
+stop_*.sh
+restart_*.sh
+*_start.sh
+*_stop.sh
+
+# Fichiers de configuration locale
+local_*.py
+*_local.py
+config_local.py
+
+# Fichiers PID
+*.pid
+
+# ========================================
+# DOCUMENTATION ET RAPPORTS TEMPORAIRES
+# ========================================
+
+# Rapports de développement (garder les finaux)
+*_REPORT.md
+*_STATUS.md
+POINT_*.md
+CONTINUATION_*.md
+PLAN_*.md
+
+# Fichiers de validation temporaires
+final_validation_*.json
+final_validation_*.txt
+final_validation.log
+
+# ========================================
+# AUDIT ET CONFORMITÉ (TEMPORAIRES)
+# ========================================
+
+# Logs d'audit temporaires
+audit_conformite_2024/logs/
+audit_conformite_2024/scripts/
+
+# Rapports intermédiaires (garder les finaux)
+audit_conformite_2024/rapports/*_intermediaire*.md
+
+# ========================================
+# SPÉCIFICATIONS ET DÉVELOPPEMENT
+# ========================================
+
+# Fichiers Claude et Specify temporaires
+spec_development/.claude/
+spec_development/.specify/memory/
+spec_development/.specify/scripts/
+
+# Rapports de tasks temporaires (garder les finaux)
+spec_development/TASK_*_COMPLETION_REPORT.md
+spec_development/TASKS_*_COMPLETION_REPORT.md
+spec_development/PHASE_*_COMPLETION*.md
+spec_development/GROUPE_*_COMPLETION*.md
+
+# ========================================
+# MODULES DEPRECATED ET TEMPORAIRES
+# ========================================
+
+# Modules dépréciés
+mairie_citoyen/mairie_dashboard_DEPRECATED/
+
+# Modules de test et développement
+mairie_citoyen/test_framework/
+mairie_citoyen/scripts_temp/
+
+# Micro-modules de développement (garder pour référence)
+# mairie_citoyen/mairie_*/
+
+# ========================================
+# FICHIERS SYSTÈME ET ÉDITEURS
+# ========================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# PyCharm
+.idea/
+
+# ========================================
+# FICHIERS DE DONNÉES SENSIBLES
+# ========================================
+
+# Fichiers de configuration avec mots de passe
+*password*
+*secret*
+*key*
+*.pem
+*.key
+*.crt
+
+# Fichiers de base de données
+*.db
+*.sqlite
+*.sqlite3
+
+# Fichiers de session
+session_*
+*.session
+
+# ========================================
+# FICHIERS DE BUILD ET DÉPLOIEMENT
+# ========================================
+
+# Fichiers de build
+build/
+dist/
+*.egg-info/
+
+# Fichiers de déploiement temporaires
+deploy_*.sh
+deployment/
+docker-compose.override.yml
+
+# ========================================
+# FICHIERS SPÉCIFIQUES AU PROJET
+# ========================================
+
+# Fichiers de test JSON temporaires
+test_report.json
+*_test_report.json
+
+# Fichiers de validation module
+validate_module.py
+test_features.py
+
+# Scripts de cycle de test
+test_cycle*.sh
+run_tests*.sh
+
+# Fichiers de configuration temporaires
+odoo.conf
+*.conf
+
+# ========================================
+# EXCEPTIONS - FICHIERS À GARDER
+# ========================================
+
+# Garder les fichiers essentiels même s'ils matchent les patterns ci-dessus
+!README.md
+!CHANGELOG.md
+!LICENSE
+!requirements.txt
+!setup.py
+!__manifest__.py
+!__init__.py
+
+# Garder les rapports finaux importants
+!*_FINAL_*.md
+!PROJECT_STATUS_FINAL.md
+!SAMA_MAIRIE_PROJECT_FINAL_COMPLETION_REPORT.md
+!MAIRIE_SERVICES_CITOYENS_FINAL_COMPLETION_REPORT.md
+!FINAL_PROJECT_METRICS.md
+
+# Garder la documentation essentielle
+!docs/
+!documentation/
+
+# Garder les fichiers de sécurité
+!security/
+!*/security/
+
+# Garder les manifestes Odoo
+!**/__manifest__.py
+
+# ========================================
+# NOTES
+# ========================================
+
+# Ce .gitignore est configuré pour SAMA MAIRIE
+# Il exclut les fichiers temporaires, de développement et sensibles
+# Tout en gardant les fichiers essentiels pour le fonctionnement
+# et la documentation du projet
+
+# Pour forcer l'ajout d'un fichier ignoré : git add -f <fichier>
+# Pour voir les fichiers ignorés : git status --ignored

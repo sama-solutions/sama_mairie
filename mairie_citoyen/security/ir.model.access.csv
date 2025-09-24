@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mairie_citoyen_user,mairie.citoyen.user,model_mairie_citoyen,base.group_user,1,1,1,1
+access_mairie_carte_user,mairie.carte.user,model_mairie_carte,base.group_user,1,1,1,1
+access_mairie_carte_type_user,mairie.carte.type.user,model_mairie_carte_type,base.group_user,1,1,1,1
+access_mairie_dashboard_user,mairie.dashboard.user,model_mairie_dashboard,base.group_user,1,1,1,1

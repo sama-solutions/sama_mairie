@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Kanban Proprietes -->
+        <record id="fiscalite_propriete_kanban" model="ir.ui.view">
+            <field name="name">Proprietes Kanban</field>
+            <field name="model">fiscalite.propriete</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="type_propriete" class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="numero_propriete"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_propriete"/>
+                    <field name="usage_principal"/>
+                    <field name="surface_totale"/>
+                    <field name="valeur_locative"/>
+                    <field name="zone_id"/>
+                    <field name="adresse"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <div class="o_kanban_record_subtitle">
+                                                N° <field name="numero_propriete"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <strong><field name="contribuable_id"/></strong>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-1">
+                                            <div class="col-12">
+                                                <span class="badge badge-info">
+                                                    <field name="usage_principal"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-6">
+                                                <strong><field name="surface_totale"/> m²</strong><br/>
+                                                <small class="text-muted">Surface</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong><field name="valeur_locative" widget="monetary"/></strong><br/>
+                                                <small class="text-muted">Valeur Locative</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-12">
+                                                <small class="text-muted">
+                                                    Zone: <field name="zone_id"/>
+                                                </small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-1">
+                                            <div class="col-12">
+                                                <small class="text-muted">
+                                                    <field name="adresse"/>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_right">
+                                            <div class="btn-group" role="group">
+                                                <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                        name="action_calculer_taxes" string="Calculer Taxes"/>
+                                                <button type="button" class="btn btn-sm btn-outline-info" 
+                                                        name="action_evaluer_propriete" string="Evaluer"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Liste Proprietes -->
+        <record id="fiscalite_propriete_tree" model="ir.ui.view">
+            <field name="name">Proprietes Liste</field>
+            <field name="model">fiscalite.propriete</field>
+            <field name="arch" type="xml">
+                <tree string="Proprietes" multi_edit="1">
+                    <field name="numero_propriete"/>
+                    <field name="name"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_propriete"/>
+                    <field name="usage_principal"/>
+                    <field name="surface_totale"/>
+                    <field name="surface_batie"/>
+                    <field name="valeur_locative" widget="monetary"/>
+                    <field name="zone_id"/>
+                    <field name="statut_occupation"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Proprietes -->
+        <record id="fiscalite_propriete_form" model="ir.ui.view">
+            <field name="name">Propriete Formulaire</field>
+            <field name="model">fiscalite.propriete</field>
+            <field name="arch" type="xml">
+                <form string="Propriete">
+                    <header>
+                        <button name="action_calculer_taxes" type="object" string="Calculer Taxes" 
+                                class="btn-primary"/>
+                        <button name="action_evaluer_propriete" type="object" string="Evaluer Propriete" 
+                                class="btn-info"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="numero_propriete" readonly="1"/>
+                                <field name="name" required="1"/>
+                                <field name="contribuable_id" required="1"/>
+                                <field name="zone_id" required="1"/>
+                            </group>
+                            <group name="classification">
+                                <field name="type_propriete"/>
+                                <field name="usage_principal"/>
+                                <field name="statut_occupation"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Localisation" name="localisation">
+                                <group>
+                                    <group string="Adresse">
+                                        <field name="adresse" nolabel="1"/>
+                                        <field name="quartier"/>
+                                    </group>
+                                    <group string="References">
+                                        <field name="titre_propriete"/>
+                                        <field name="numero_cadastral"/>
+                                        <field name="permis_construire"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Caracteristiques" name="caracteristiques">
+                                <group>
+                                    <group string="Surfaces">
+                                        <field name="surface_totale"/>
+                                        <field name="surface_batie"/>
+                                        <field name="surface_non_batie" readonly="1"/>
+                                        <field name="surface" readonly="1"/>
+                                    </group>
+                                    <group string="Bâtiment">
+                                        <field name="nombre_pieces"/>
+                                        <field name="nombre_etages"/>
+                                        <field name="date_construction"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Valeurs Fiscales" name="valeurs">
+                                <group>
+                                    <group string="Valeurs">
+                                        <field name="valeur_locative" widget="monetary"/>
+                                        <field name="valeur_venale" widget="monetary"/>
+                                        <field name="loyer_mensuel" widget="monetary"/>
+                                        <field name="date_derniere_evaluation"/>
+                                    </group>
+                                    <group string="Dates">
+                                        <field name="date_acquisition"/>
+                                        <field name="coefficient_zone" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Equipements" name="equipements">
+                                <group>
+                                    <group string="Commodites">
+                                        <field name="electricite"/>
+                                        <field name="eau_courante"/>
+                                        <field name="assainissement"/>
+                                        <field name="voie_acces"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Proprietes -->
+        <record id="fiscalite_propriete_search" model="ir.ui.view">
+            <field name="name">Proprietes Recherche</field>
+            <field name="model">fiscalite.propriete</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Proprietes">
+                    <field name="name"/>
+                    <field name="numero_propriete"/>
+                    <field name="contribuable_id"/>
+                    <field name="adresse"/>
+                    
+                    <filter string="Actives" name="actives" domain="[('active', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Terrains Nus" name="terrains_nus" domain="[('type_propriete', '=', 'terrain_nu')]"/>
+                    <filter string="Maisons" name="maisons" domain="[('type_propriete', '=', 'maison_individuelle')]"/>
+                    <filter string="Appartements" name="appartements" domain="[('type_propriete', '=', 'appartement')]"/>
+                    <filter string="Locaux Commerciaux" name="commerciaux" domain="[('type_propriete', '=', 'local_commercial')]"/>
+                    
+                    <separator/>
+                    <filter string="Habitation" name="habitation" domain="[('usage_principal', '=', 'habitation')]"/>
+                    <filter string="Commerce" name="commerce" domain="[('usage_principal', '=', 'commerce')]"/>
+                    <filter string="Industrie" name="industrie" domain="[('usage_principal', '=', 'industrie')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type de Propriete" name="group_type" context="{'group_by': 'type_propriete'}"/>
+                        <filter string="Usage Principal" name="group_usage" context="{'group_by': 'usage_principal'}"/>
+                        <filter string="Zone" name="group_zone" context="{'group_by': 'zone_id'}"/>
+                        <filter string="Contribuable" name="group_contribuable" context="{'group_by': 'contribuable_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Proprietes -->
+        <record id="action_fiscalite_propriete" model="ir.actions.act_window">
+            <field name="name">Proprietes</field>
+            <field name="res_model">fiscalite.propriete</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_actives': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premiere propriete !
+                </p>
+                <p>
+                    Les proprietes sont les biens immobiliers soumis aux taxes foncieres.
+                    Vous pouvez gerer leurs caracteristiques et calculer automatiquement les taxes.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

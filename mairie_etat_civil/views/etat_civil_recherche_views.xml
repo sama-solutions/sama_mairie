@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Recherches -->
+        <record id="view_etat_civil_recherche_tree" model="ir.ui.view">
+            <field name="name">etat_civil.recherche.tree</field>
+            <field name="model">etat_civil.recherche</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='terminee'" 
+                      decoration-info="state=='en_cours'" 
+                      decoration-muted="state=='sans_resultat'"
+                      decoration-warning="state=='suspendue'">
+                    <field name="name"/>
+                    <field name="demandeur_id"/>
+                    <field name="qualite_demandeur"/>
+                    <field name="usage_prevu"/>
+                    <field name="nom"/>
+                    <field name="prenoms"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="nb_resultats"/>
+                    <field name="cout_recherche"/>
+                    <field name="duree_estimee"/>
+                    <field name="agent_id"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state=='terminee'" 
+                           decoration-info="state=='en_cours'" 
+                           decoration-warning="state=='suspendue'"
+                           decoration-muted="state=='sans_resultat'"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Recherche -->
+        <record id="view_etat_civil_recherche_form" model="ir.ui.view">
+            <field name="name">etat_civil.recherche.form</field>
+            <field name="model">etat_civil.recherche</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_commencer_recherche" type="object" string="Commencer" 
+                                class="btn-primary" states="demande" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_effectuer_recherche_automatique" type="object" string="Recherche Auto" 
+                                class="btn-info" states="en_cours" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_terminer_recherche" type="object" string="Terminer" 
+                                states="en_cours" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_suspendre_recherche" type="object" string="Suspendre" 
+                                states="en_cours" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_reprendre_recherche" type="object" string="Reprendre" 
+                                states="suspendue" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <field name="state" widget="statusbar" statusbar_visible="demande,en_cours,terminee"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_voir_resultats" type="object" 
+                                    class="oe_stat_button" icon="fa-search"
+                                    attrs="{'invisible': [('nb_resultats', '=', 0)]}">
+                                <field name="nb_resultats" widget="statinfo" string="Résultats"/>
+                            </button>
+                            <button name="action_generer_rapport_recherche" type="object" 
+                                    class="oe_stat_button" icon="fa-file-text"
+                                    states="terminee,sans_resultat">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Rapport</span>
+                                </div>
+                            </button>
+                            <button name="%(action_fiscalite_paiement_form)d" type="action" 
+                                    class="oe_stat_button" icon="fa-money"
+                                    attrs="{'invisible': [('paiement_id', '=', False)]}"
+                                    context="{'default_id': paiement_id}">
+                                <field name="cout_recherche" widget="statinfo" string="Coût"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <h2>
+                                <field name="usage_prevu" widget="badge"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="demandeur_info">
+                                <field name="demandeur_id" required="1"/>
+                                <field name="qualite_demandeur" required="1"/>
+                                <field name="usage_prevu" required="1"/>
+                                <field name="date_demande" required="1"/>
+                            </group>
+                            <group name="traitement_info">
+                                <field name="agent_id" readonly="1"/>
+                                <field name="date_debut_recherche" readonly="1"/>
+                                <field name="date_fin_recherche" readonly="1"/>
+                                <field name="delai_traitement" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Critères de Recherche">
+                            <group name="personne_info">
+                                <field name="nom"/>
+                                <field name="prenoms"/>
+                                <field name="nom_pere"/>
+                                <field name="nom_mere"/>
+                            </group>
+                            <group name="lieu_date_info">
+                                <field name="lieu"/>
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                                <field name="type_acte"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Options de Recherche">
+                            <group>
+                                <field name="recherche_phonetique"/>
+                                <field name="recherche_approximative"/>
+                                <field name="inclure_mentions"/>
+                            </group>
+                            <group>
+                                <field name="periode_etendue"/>
+                                <field name="annee_debut_etendue" attrs="{'invisible': [('periode_etendue', '=', False)]}"/>
+                                <field name="annee_fin_etendue" attrs="{'invisible': [('periode_etendue', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Coût et Durée">
+                            <group>
+                                <field name="duree_estimee" readonly="1"/>
+                                <field name="duree_reelle"/>
+                                <field name="cout_recherche" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="paiement_id" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Motif de la Recherche" name="motif">
+                                <field name="motif_recherche" placeholder="Précisez le motif de la recherche..." required="1"/>
+                            </page>
+                            
+                            <page string="Résultats" name="resultats" attrs="{'invisible': [('nb_resultats', '=', 0)]}">
+                                <field name="resultat_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_acte"/>
+                                        <field name="personne_principale_id"/>
+                                        <field name="date_acte"/>
+                                        <field name="lieu_acte"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Résultats Détaillés" name="resultats_detailles" attrs="{'invisible': [('resultats_detailles', '=', False)]}">
+                                <field name="resultats_detailles" readonly="1"/>
+                            </page>
+                            
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations sur cette recherche..."/>
+                            </page>
+                            
+                            <page string="Difficultés" name="difficultes" attrs="{'invisible': [('difficultes_rencontrees', '=', False)]}">
+                                <field name="difficultes_rencontrees" placeholder="Difficultés rencontrées lors de la recherche..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Recherches -->
+        <record id="view_etat_civil_recherche_search" model="ir.ui.view">
+            <field name="name">etat_civil.recherche.search</field>
+            <field name="model">etat_civil.recherche</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Référence"/>
+                    <field name="demandeur_id" string="Demandeur"/>
+                    <field name="nom" string="Nom Recherché"/>
+                    <field name="prenoms" string="Prénoms Recherchés"/>
+                    <field name="agent_id" string="Agent"/>
+                    
+                    <filter string="Demandées" name="demande" domain="[('state', '=', 'demande')]"/>
+                    <filter string="En Cours" name="en_cours" domain="[('state', '=', 'en_cours')]"/>
+                    <filter string="Terminées" name="terminee" domain="[('state', '=', 'terminee')]"/>
+                    <filter string="Sans Résultat" name="sans_resultat" domain="[('state', '=', 'sans_resultat')]"/>
+                    <filter string="Suspendues" name="suspendue" domain="[('state', '=', 'suspendue')]"/>
+                    
+                    <separator/>
+                    <filter string="Généalogie" name="genealogie" domain="[('usage_prevu', '=', 'genealogie')]"/>
+                    <filter string="Succession" name="succession" domain="[('usage_prevu', '=', 'succession')]"/>
+                    <filter string="Nationalité" name="nationalite" domain="[('usage_prevu', '=', 'nationalite')]"/>
+                    
+                    <separator/>
+                    <filter string="Avec Résultats" name="avec_resultats" domain="[('nb_resultats', '>', 0)]"/>
+                    <filter string="Recherche Phonétique" name="phonetique" domain="[('recherche_phonetique', '=', True)]"/>
+                    <filter string="Période Étendue" name="periode_etendue" domain="[('periode_etendue', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Semaine" name="cette_semaine" 
+                            domain="[('date_demande', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_demande', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <separator/>
+                    <filter string="Mes Recherches" name="mes_recherches" domain="[('agent_id', '=', uid)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Usage Prévu" name="group_usage" context="{'group_by': 'usage_prevu'}"/>
+                        <filter string="Qualité Demandeur" name="group_qualite" context="{'group_by': 'qualite_demandeur'}"/>
+                        <filter string="Agent" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                        <filter string="Date de Demande" name="group_date" context="{'group_by': 'date_demande:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Recherches -->
+        <record id="action_etat_civil_recherche_tree" model="ir.actions.act_window">
+            <field name="name">Recherches dans les Registres</field>
+            <field name="res_model">etat_civil.recherche</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_recherche_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_recherche_search"/>
+            <field name="context">{'search_default_ce_mois': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre première recherche
+                </p>
+                <p>
+                    Les recherches permettent de retrouver des actes d'état civil 
+                    dans les registres selon différents critères.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Wizard Nouvelle Recherche -->
+        <record id="action_etat_civil_recherche_wizard" model="ir.actions.act_window">
+            <field name="name">Nouvelle Recherche</field>
+            <field name="res_model">etat_civil.recherche</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_state': 'demande'}</field>
+        </record>
+        
+    </data>
+</odoo>

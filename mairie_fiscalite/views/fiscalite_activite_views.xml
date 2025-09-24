@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Activites -->
+        <record id="fiscalite_activite_tree" model="ir.ui.view">
+            <field name="name">Activites Liste</field>
+            <field name="model">fiscalite.activite</field>
+            <field name="arch" type="xml">
+                <tree string="Activites Professionnelles" multi_edit="1">
+                    <field name="numero_activite"/>
+                    <field name="name"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_activite"/>
+                    <field name="secteur_activite"/>
+                    <field name="chiffre_affaires" widget="monetary"/>
+                    <field name="surface_locale"/>
+                    <field name="zone_id"/>
+                    <field name="statut_activite" widget="badge"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Activites -->
+        <record id="fiscalite_activite_form" model="ir.ui.view">
+            <field name="name">Activite Formulaire</field>
+            <field name="model">fiscalite.activite</field>
+            <field name="arch" type="xml">
+                <form string="Activite Professionnelle">
+                    <header>
+                        <button name="action_calculer_taxes" type="object" string="Calculer Taxes" 
+                                class="btn-primary"/>
+                        <button name="action_suspendre" type="object" string="Suspendre" 
+                                attrs="{'invisible': [('statut_activite', '!=', 'en_cours')]}"/>
+                        <button name="action_reprendre" type="object" string="Reprendre" 
+                                attrs="{'invisible': [('statut_activite', '!=', 'suspendue')]}"/>
+                        <button name="action_arreter" type="object" string="Arrêter" 
+                                attrs="{'invisible': [('statut_activite', '=', 'arretee')]}"/>
+                        <field name="statut_activite" widget="statusbar" statusbar_visible="en_cours,suspendue,arretee"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="numero_activite" readonly="1"/>
+                                <field name="name" required="1"/>
+                                <field name="contribuable_id" required="1"/>
+                                <field name="zone_id" required="1"/>
+                            </group>
+                            <group name="classification">
+                                <field name="type_activite"/>
+                                <field name="secteur_activite"/>
+                                <field name="code_activite"/>
+                                <field name="duree_activite" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Localisation" name="localisation">
+                                <group>
+                                    <group string="Adresse">
+                                        <field name="adresse_activite" nolabel="1"/>
+                                        <field name="surface_locale"/>
+                                        <field name="nombre_employes"/>
+                                    </group>
+                                    <group string="Periode">
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Donnees Financieres" name="financieres">
+                                <group>
+                                    <group string="Chiffres">
+                                        <field name="chiffre_affaires" widget="monetary"/>
+                                        <field name="benefice_annuel" widget="monetary"/>
+                                        <field name="capital_social" widget="monetary"/>
+                                        <field name="regime_fiscal"/>
+                                    </group>
+                                    <group string="Zone">
+                                        <field name="coefficient_zone" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Licences et Autorisations" name="licences">
+                                <group>
+                                    <group string="Numeros Officiels">
+                                        <field name="numero_patente"/>
+                                        <field name="numero_licence"/>
+                                        <field name="numero_rccm"/>
+                                        <field name="numero_ninea"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action Activites -->
+        <record id="action_fiscalite_activite" model="ir.actions.act_window">
+            <field name="name">Activites Professionnelles</field>
+            <field name="res_model">fiscalite.activite</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_actives': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premiere activite professionnelle !
+                </p>
+                <p>
+                    Les activites professionnelles sont soumises aux taxes professionnelles
+                    selon leur type, secteur et chiffre d'affaires.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

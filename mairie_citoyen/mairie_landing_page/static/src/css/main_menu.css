@@ -1,0 +1,484 @@
+/* ========================================= */
+/* MAIRIE CITOYEN DASHBOARD - STYLES MODERNES */
+/* ========================================= */
+
+/* --- Variables CSS --- */
+:root {
+    --primary-blue: #2C3E50;
+    --primary-green: #27AE60;
+    --municipal-blue: #3498DB;
+    --municipal-green: #1ABC9C;
+    --transferred-orange: #E67E22;
+    --transferred-purple: #9B59B6;
+    --accent-red: #E74C3C;
+    --accent-yellow: #F39C12;
+    --light-gray: #ECF0F1;
+    --dark-gray: #34495E;
+    --shadow-light: rgba(0,0,0,0.1);
+    --shadow-medium: rgba(0,0,0,0.2);
+    --shadow-dark: rgba(0,0,0,0.3);
+}
+
+/* --- Conteneur principal --- */
+.mairie-landing-page-container {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* --- En-tête moderne --- */
+.landing-page-header {
+    text-align: center;
+    margin-bottom: 40px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 8px 32px var(--shadow-light);
+}
+
+.dashboard-header h1 {
+    color: white;
+    font-size: 3em;
+    font-weight: 700;
+    margin: 0 0 10px 0;
+    text-shadow: 2px 2px 4px var(--shadow-medium);
+}
+
+.landing-page-subtitle {
+    color: rgba(255,255,255,0.9);
+    font-size: 1.2em;
+    font-weight: 300;
+    margin: 0;
+}
+
+/* --- Navigation Breadcrumb --- */
+.landing-page-breadcrumb {
+    display: flex;
+    align-items: center;
+    margin-bottom: 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 15px 25px;
+    box-shadow: 0 4px 16px var(--shadow-light);
+}
+
+.btn-back {
+    background: linear-gradient(135deg, var(--primary-blue), var(--dark-gray));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-back:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow-medium);
+    background: linear-gradient(135deg, var(--dark-gray), var(--primary-blue));
+}
+
+.breadcrumb-separator {
+    margin: 0 15px;
+    color: rgba(255,255,255,0.7);
+    font-size: 1.2em;
+}
+
+.breadcrumb-current {
+    color: white;
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+/* --- Grille principale Niveau 1 --- */
+.landing-page-grid-level1 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* --- Grille Niveau 2 --- */
+.landing-page-grid-level2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Grille Niveau 3 --- */
+.landing-page-grid-level3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* --- Cartes Niveau 1 (Grandes cartes principales) --- */
+.landing-page-card-level1 {
+    position: relative;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px var(--shadow-medium);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.dashboard-card-level1:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px var(--shadow-dark);
+}
+
+.dashboard-card-level1.municipal {
+    background: linear-gradient(135deg, var(--municipal-blue), var(--municipal-green));
+}
+
+.dashboard-card-level1.transferred {
+    background: linear-gradient(135deg, var(--transferred-orange), var(--transferred-purple));
+}
+
+/* --- Cartes Niveau 2 (Cartes moyennes) --- */
+.landing-page-card-level2 {
+    position: relative;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px var(--shadow-medium);
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dashboard-card-level2:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px var(--shadow-dark);
+}
+
+/* --- Cartes Niveau 3 (Petites cartes d'action) --- */
+.landing-page-card-level3 {
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px var(--shadow-light);
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.dashboard-card-level3:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px var(--shadow-medium);
+}
+
+/* --- Liens de cartes --- */
+.card-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+    padding: 30px;
+    box-sizing: border-box;
+    position: relative;
+}
+
+.card-link:hover {
+    color: white;
+    text-decoration: none;
+}
+
+.card-link-level1 {
+    font-size: 1.8em;
+    padding: 40px;
+}
+
+.card-link-level2 {
+    font-size: 1.4em;
+    padding: 25px;
+}
+
+.card-link-level3 {
+    font-size: 1.1em;
+    padding: 20px;
+}
+
+.card-link i {
+    margin-bottom: 15px;
+    filter: drop-shadow(2px 2px 4px var(--shadow-medium));
+}
+
+/* --- Couleurs spécialisées par compétence --- */
+
+/* COMPÉTENCES MUNICIPALES */
+
+/* État Civil */
+.etat-civil {
+    background: linear-gradient(135deg, #3498DB, #2980B9);
+}
+
+/* Police & Sécurité */
+.police-securite {
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+}
+
+/* Services Citoyens */
+.services-citoyens {
+    background: linear-gradient(135deg, #9B59B6, #8E44AD);
+}
+
+/* Gestion Interne */
+.gestion-interne {
+    background: linear-gradient(135deg, #34495E, #2C3E50);
+}
+
+/* COMPÉTENCES TRANSFÉRÉES (9 DOMAINES) */
+
+/* 1. Urbanisme */
+.urbanisme {
+    background: linear-gradient(135deg, #1ABC9C, #16A085);
+}
+
+/* 2. Environnement */
+.environnement {
+    background: linear-gradient(135deg, #27AE60, #229954);
+}
+
+/* 3. Santé & Social */
+.sante-social {
+    background: linear-gradient(135deg, #2ECC71, #27AE60);
+}
+
+/* 4. Éducation & Culture */
+.education-culture {
+    background: linear-gradient(135deg, #E67E22, #D35400);
+}
+
+/* 5. Développement Économique */
+.dev-economique {
+    background: linear-gradient(135deg, #F39C12, #E67E22);
+}
+
+/* 6. Domaines & Forêts */
+.domaines-forets {
+    background: linear-gradient(135deg, #27AE60, #1E8449);
+}
+
+/* 7. Protection Civile */
+.protection-civile {
+    background: linear-gradient(135deg, #E74C3C, #CB4335);
+}
+
+/* 8. Assainissement */
+.assainissement {
+    background: linear-gradient(135deg, #3498DB, #2E86C1);
+}
+
+/* 9. Équipements */
+.equipements {
+    background: linear-gradient(135deg, #95A5A6, #7F8C8D);
+}
+
+/* --- Bouton de configuration --- */
+.card-config-link {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: white;
+    background-color: rgba(0,0,0,0.3);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    backdrop-filter: blur(5px);
+}
+
+.card-config-link:hover {
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    text-decoration: none;
+    transform: scale(1.1);
+}
+
+/* --- Indicateurs et badges --- */
+.card-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8em;
+    font-weight: 600;
+    backdrop-filter: blur(5px);
+}
+
+/* --- Effets de survol avancés --- */
+.card-link::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s ease;
+}
+
+.dashboard-card-level1:hover .card-link::before,
+.dashboard-card-level2:hover .card-link::before,
+.dashboard-card-level3:hover .card-link::before {
+    transform: translateX(100%);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+    .dashboard-grid-level1 {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    
+    .dashboard-grid-level2 {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .mairie-dashboard-container {
+        padding: 15px;
+    }
+    
+    .dashboard-header {
+        padding: 20px;
+        margin-bottom: 30px;
+    }
+    
+    .dashboard-header h1 {
+        font-size: 2.2em;
+    }
+    
+    .dashboard-grid-level1,
+    .dashboard-grid-level2 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .dashboard-grid-level3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+    
+    .card-link-level1 {
+        font-size: 1.5em;
+        padding: 25px;
+    }
+    
+    .card-link-level2 {
+        font-size: 1.2em;
+        padding: 20px;
+    }
+    
+    .card-link-level3 {
+        font-size: 1em;
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .dashboard-header h1 {
+        font-size: 1.8em;
+    }
+    
+    .dashboard-grid-level3 {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .card-link-level1 {
+        font-size: 1.3em;
+        padding: 20px;
+    }
+    
+    .card-link-level2 {
+        font-size: 1.1em;
+        padding: 18px;
+    }
+    
+    .card-link-level3 {
+        font-size: 0.9em;
+        padding: 12px;
+    }
+    
+    .dashboard-breadcrumb {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    
+    .breadcrumb-separator {
+        display: none;
+    }
+}
+
+/* --- Animations d'entrée --- */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-card-level1,
+.dashboard-card-level2,
+.dashboard-card-level3 {
+    animation: fadeInUp 0.6s ease forwards;
+}
+
+.dashboard-card-level1:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-card-level1:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-card-level2:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-card-level2:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-card-level2:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-card-level2:nth-child(4) { animation-delay: 0.4s; }
+.dashboard-card-level2:nth-child(5) { animation-delay: 0.5s; }
+
+/* --- Styles pour les icônes --- */
+.fa-3x {
+    font-size: 3em;
+}
+
+.fa-2x {
+    font-size: 2em;
+}
+
+.fa-lg {
+    font-size: 1.33em;
+}

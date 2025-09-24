@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Formulaire Assistant Generation Avis -->
+        <record id="wizard_generation_avis_form" model="ir.ui.view">
+            <field name="name">Assistant Generation Avis</field>
+            <field name="model">fiscalite.wizard.generation.avis</field>
+            <field name="arch" type="xml">
+                <form string="Generation d'Avis d'Imposition">
+                    <header>
+                        <button name="action_previsualiser" type="object" string="Previsualiser" 
+                                class="btn-secondary" icon="fa-eye"/>
+                        <button name="action_generer_avis" type="object" string="Generer les Avis" 
+                                class="btn-primary" icon="fa-plus"/>
+                        <button name="action_fermer" type="object" string="Fermer" 
+                                class="btn-default" icon="fa-times"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <i class="fa fa-file-text-o"/> Assistant de Generation d'Avis d'Imposition
+                            </h1>
+                        </div>
+                        
+                        <notebook>
+                            <page string="Criteres de Selection" name="criteres">
+                                <group>
+                                    <group string="Type de Generation">
+                                        <field name="type_generation" widget="radio"/>
+                                        <field name="nb_contribuables_eligibles" 
+                                               attrs="{'invisible': [('type_generation', '=', 'selection')]}"/>
+                                    </group>
+                                    <group string="Configuration">
+                                        <field name="exercice_fiscal"/>
+                                        <field name="date_emission"/>
+                                        <field name="date_echeance"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Selection des Contribuables" 
+                                       attrs="{'invisible': [('type_generation', '!=', 'selection')]}">
+                                    <field name="contribuable_ids" nolabel="1" 
+                                           widget="many2many_tags"/>
+                                </group>
+                                
+                                <group string="Criteres de Filtrage" 
+                                       attrs="{'invisible': [('type_generation', '!=', 'criteres')]}">
+                                    <group>
+                                        <field name="categorie_contribuable"/>
+                                        <field name="zone_ids" widget="many2many_tags"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Types de Taxes">
+                                    <field name="type_taxe_ids" nolabel="1" 
+                                           widget="many2many_checkboxes"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Options Avancees" name="options">
+                                <group>
+                                    <group string="Generation">
+                                        <field name="generer_automatiquement"/>
+                                        <field name="envoyer_notifications"/>
+                                        <field name="mode_test"/>
+                                    </group>
+                                    <group string="Informations">
+                                        <field name="currency_id" invisible="1"/>
+                                        <div class="alert alert-info" role="alert">
+                                            <strong>Mode Test:</strong> Les avis seront crees en brouillon 
+                                            et aucune notification ne sera envoyee.
+                                        </div>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Resultats" name="resultats" 
+                                  attrs="{'invisible': [('nb_avis_generes', '=', 0)]}">
+                                <group>
+                                    <group string="Statistiques">
+                                        <field name="nb_avis_generes"/>
+                                        <field name="montant_total_genere" widget="monetary"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Message de Resultat" 
+                                       attrs="{'invisible': [('message_resultat', '=', False)]}">
+                                    <field name="message_resultat" nolabel="1" readonly="1"/>
+                                </group>
+                                
+                                <group string="Log de Generation" 
+                                       attrs="{'invisible': [('log_generation', '=', False)]}">
+                                    <field name="log_generation" nolabel="1" readonly="1" 
+                                           widget="text" height="200"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action Assistant Generation Avis -->
+        <record id="action_wizard_generation_avis" model="ir.actions.act_window">
+            <field name="name">Generer des Avis d'Imposition</field>
+            <field name="res_model">fiscalite.wizard.generation.avis</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+        
+    </data>
+</odoo>

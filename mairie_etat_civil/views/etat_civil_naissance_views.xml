@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Naissances -->
+        <record id="view_etat_civil_naissance_tree" model="ir.ui.view">
+            <field name="name">etat_civil.naissance.tree</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="arch" type="xml">
+                <tree decoration-info="sexe=='M'" decoration-danger="sexe=='F'" decoration-bf="naissance_multiple">
+                    <field name="nom_complet_enfant"/>
+                    <field name="sexe" widget="badge"/>
+                    <field name="date_naissance"/>
+                    <field name="lieu_naissance"/>
+                    <field name="pere_nom"/>
+                    <field name="mere_nom"/>
+                    <field name="declarant_id"/>
+                    <field name="qualite_declarant"/>
+                    <field name="delai_declaration"/>
+                    <field name="reconnaissance_paternelle" widget="boolean_toggle"/>
+                    <field name="naissance_multiple" widget="boolean_toggle"/>
+                    <field name="acte_id"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Naissance -->
+        <record id="view_etat_civil_naissance_form" model="ir.ui.view">
+            <field name="name">etat_civil.naissance.form</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="arch" type="xml">
+                <form>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_creer_contact_enfant" type="object" 
+                                    class="oe_stat_button" icon="fa-user-plus"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Créer Contact</span>
+                                </div>
+                            </button>
+                            <button name="action_etablir_filiation" type="object" 
+                                    class="oe_stat_button" icon="fa-users"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Établir Filiation</span>
+                                </div>
+                            </button>
+                            <button name="action_generer_extrait_naissance" type="object" 
+                                    class="oe_stat_button" icon="fa-print">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Extrait</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="nom_complet_enfant"/>
+                            </h1>
+                            <h2>
+                                <field name="sexe" widget="radio" options="{'horizontal': true}"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="enfant_info">
+                                <field name="nom_enfant" required="1"/>
+                                <field name="prenoms_enfant" required="1"/>
+                                <field name="date_naissance" required="1"/>
+                                <field name="lieu_naissance" required="1"/>
+                                <field name="nationalite_enfant"/>
+                            </group>
+                            <group name="medical_info">
+                                <field name="poids_naissance"/>
+                                <field name="taille_naissance"/>
+                                <field name="medecin_accoucheur"/>
+                                <field name="sage_femme"/>
+                                <field name="etablissement_naissance"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Parents">
+                            <group name="pere_info">
+                                <field name="pere_id"/>
+                                <field name="pere_nom" readonly="1"/>
+                                <field name="pere_profession" readonly="1"/>
+                                <field name="pere_age" readonly="1"/>
+                            </group>
+                            <group name="mere_info">
+                                <field name="mere_id" required="1"/>
+                                <field name="mere_nom" readonly="1"/>
+                                <field name="mere_profession" readonly="1"/>
+                                <field name="mere_age" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Déclaration">
+                            <group>
+                                <field name="declarant_id" required="1"/>
+                                <field name="qualite_declarant" required="1"/>
+                                <field name="delai_declaration" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="temoin1_id"/>
+                                <field name="temoin2_id"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Reconnaissance Paternelle">
+                            <group>
+                                <field name="reconnaissance_paternelle"/>
+                                <field name="date_reconnaissance" attrs="{'invisible': [('reconnaissance_paternelle', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Naissance Multiple" attrs="{'invisible': [('naissance_multiple', '=', False)]}">
+                            <group>
+                                <field name="naissance_multiple"/>
+                                <field name="rang_naissance" attrs="{'required': [('naissance_multiple', '=', True)]}"/>
+                                <field name="nb_enfants_total" attrs="{'required': [('naissance_multiple', '=', True)]}"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations particulières sur cette naissance..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Naissances -->
+        <record id="view_etat_civil_naissance_search" model="ir.ui.view">
+            <field name="name">etat_civil.naissance.search</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nom_enfant" string="Nom"/>
+                    <field name="prenoms_enfant" string="Prénoms"/>
+                    <field name="pere_nom" string="Père"/>
+                    <field name="mere_nom" string="Mère"/>
+                    <field name="lieu_naissance" string="Lieu"/>
+                    
+                    <filter string="Masculin" name="masculin" domain="[('sexe', '=', 'M')]"/>
+                    <filter string="Féminin" name="feminin" domain="[('sexe', '=', 'F')]"/>
+                    
+                    <separator/>
+                    <filter string="Naissances Multiples" name="multiples" domain="[('naissance_multiple', '=', True)]"/>
+                    <filter string="Reconnaissance Paternelle" name="reconnaissance" domain="[('reconnaissance_paternelle', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Année" name="cette_annee" 
+                            domain="[('date_naissance', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_naissance', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Sexe" name="group_sexe" context="{'group_by': 'sexe'}"/>
+                        <filter string="Lieu de Naissance" name="group_lieu" context="{'group_by': 'lieu_naissance'}"/>
+                        <filter string="Date de Naissance" name="group_date" context="{'group_by': 'date_naissance:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Naissances -->
+        <record id="action_etat_civil_naissance_tree" model="ir.actions.act_window">
+            <field name="name">Actes de Naissance</field>
+            <field name="res_model">etat_civil.naissance</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_naissance_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_naissance_search"/>
+            <field name="context">{'search_default_cette_annee': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre première naissance
+                </p>
+                <p>
+                    Les actes de naissance doivent être déclarés dans les 30 jours 
+                    suivant la naissance selon la réglementation sénégalaise.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

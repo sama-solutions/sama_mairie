@@ -1,0 +1,330 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Rapport Extrait de Naissance -->
+        <record id="action_rapport_extrait_naissance" model="ir.actions.report">
+            <field name="name">Extrait de Naissance</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_etat_civil.rapport_extrait_naissance</field>
+            <field name="report_file">mairie_etat_civil.rapport_extrait_naissance</field>
+            <field name="binding_model_id" ref="model_etat_civil_naissance"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Template Extrait de Naissance -->
+        <template id="rapport_extrait_naissance">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="naissance">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- En-tête officiel -->
+                            <div class="text-center mb-4">
+                                <h2 class="text-uppercase">République du Sénégal</h2>
+                                <p class="mb-1">Un Peuple - Un But - Une Foi</p>
+                                <hr class="my-3"/>
+                                <h3 class="text-uppercase">Mairie de <span t-field="naissance.acte_id.registre_id.commune"/></h3>
+                                <h4 class="text-uppercase text-decoration-underline">Service de l'État Civil</h4>
+                            </div>
+                            
+                            <!-- Titre du document -->
+                            <div class="text-center my-4">
+                                <h2 class="text-uppercase text-decoration-underline">
+                                    <strong>Extrait d'Acte de Naissance</strong>
+                                </h2>
+                            </div>
+                            
+                            <!-- Informations de l'acte -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <strong>Acte N° :</strong> <span t-field="naissance.acte_id.name"/>
+                                </div>
+                                <div class="col-6">
+                                    <strong>Registre :</strong> <span t-field="naissance.acte_id.registre_id.name"/>
+                                </div>
+                            </div>
+                            
+                            <!-- Corps du document -->
+                            <div class="mt-4">
+                                <p class="text-justify">
+                                    L'an <strong><span t-esc="naissance.date_naissance.year"/></strong>, 
+                                    le <strong><span t-esc="naissance.date_naissance.strftime('%d')"/></strong> 
+                                    du mois de <strong><span t-esc="naissance.date_naissance.strftime('%B')"/></strong>, 
+                                    à <strong><span t-field="naissance.lieu_naissance"/></strong>,
+                                </p>
+                                
+                                <p class="text-justify">
+                                    est né<t t-if="naissance.sexe == 'F'">e</t> 
+                                    <strong><span t-field="naissance.nom_complet_enfant"/></strong>,
+                                    de sexe <strong><t t-if="naissance.sexe == 'M'">masculin</t><t t-else="">féminin</t></strong>,
+                                </p>
+                                
+                                <t t-if="naissance.pere_id">
+                                    <p class="text-justify">
+                                        Fils/Fille de <strong><span t-field="naissance.pere_nom"/></strong>,
+                                        <t t-if="naissance.pere_profession">
+                                            <span t-field="naissance.pere_profession"/>,
+                                        </t>
+                                        âgé de <strong><span t-field="naissance.pere_age"/></strong> ans,
+                                    </p>
+                                </t>
+                                
+                                <p class="text-justify">
+                                    et de <strong><span t-field="naissance.mere_nom"/></strong>,
+                                    <t t-if="naissance.mere_profession">
+                                        <span t-field="naissance.mere_profession"/>,
+                                    </t>
+                                    âgée de <strong><span t-field="naissance.mere_age"/></strong> ans.
+                                </p>
+                                
+                                <t t-if="naissance.naissance_multiple">
+                                    <p class="text-justify">
+                                        <strong>Naissance multiple :</strong> 
+                                        <span t-field="naissance.rang_naissance"/>e enfant sur 
+                                        <span t-field="naissance.nb_enfants_total"/>.
+                                    </p>
+                                </t>
+                                
+                                <p class="text-justify">
+                                    Déclaré le <strong><span t-esc="naissance.acte_id.date_declaration.strftime('%d/%m/%Y')"/></strong>
+                                    par <strong><span t-field="naissance.declarant_id.name"/></strong>,
+                                    en qualité de <strong><span t-field="naissance.qualite_declarant"/></strong>.
+                                </p>
+                            </div>
+                            
+                            <!-- Mentions marginales -->
+                            <t t-if="naissance.acte_id.mention_ids">
+                                <div class="mt-4">
+                                    <h5 class="text-decoration-underline">Mentions marginales :</h5>
+                                    <t t-foreach="naissance.acte_id.mention_ids" t-as="mention">
+                                        <p class="small">
+                                            - <span t-field="mention.date_mention"/> : <span t-field="mention.contenu"/>
+                                        </p>
+                                    </t>
+                                </div>
+                            </t>
+                            
+                            <!-- Pied de page -->
+                            <div class="row mt-5">
+                                <div class="col-6">
+                                    <p>
+                                        <strong>Délivré le :</strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                                    </p>
+                                    <p>
+                                        <strong>Pour servir à :</strong> Toutes fins utiles
+                                    </p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p><strong>L'Officier de l'État Civil</strong></p>
+                                    <br/><br/>
+                                    <p class="text-decoration-underline">
+                                        <span t-field="naissance.acte_id.officier_id.name"/>
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Cachet et signature -->
+                            <div class="text-center mt-4">
+                                <p class="small text-muted">
+                                    Document officiel - République du Sénégal<br/>
+                                    Toute falsification est passible de sanctions pénales
+                                </p>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        
+        <!-- Rapport Copie Intégrale de Naissance -->
+        <record id="action_rapport_copie_integrale_naissance" model="ir.actions.report">
+            <field name="name">Copie Intégrale de Naissance</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_etat_civil.rapport_copie_integrale_naissance</field>
+            <field name="report_file">mairie_etat_civil.rapport_copie_integrale_naissance</field>
+            <field name="binding_model_id" ref="model_etat_civil_naissance"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Template Copie Intégrale -->
+        <template id="rapport_copie_integrale_naissance">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="naissance">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- En-tête officiel -->
+                            <div class="text-center mb-4">
+                                <h2 class="text-uppercase">République du Sénégal</h2>
+                                <p class="mb-1">Un Peuple - Un But - Une Foi</p>
+                                <hr class="my-3"/>
+                                <h3 class="text-uppercase">Mairie de <span t-field="naissance.acte_id.registre_id.commune"/></h3>
+                                <h4 class="text-uppercase text-decoration-underline">Service de l'État Civil</h4>
+                            </div>
+                            
+                            <!-- Titre du document -->
+                            <div class="text-center my-4">
+                                <h2 class="text-uppercase text-decoration-underline">
+                                    <strong>Copie Intégrale d'Acte de Naissance</strong>
+                                </h2>
+                            </div>
+                            
+                            <!-- Informations de l'acte -->
+                            <div class="row mb-3">
+                                <div class="col-4">
+                                    <strong>Acte N° :</strong> <span t-field="naissance.acte_id.name"/>
+                                </div>
+                                <div class="col-4">
+                                    <strong>Registre :</strong> <span t-field="naissance.acte_id.registre_id.name"/>
+                                </div>
+                                <div class="col-4">
+                                    <strong>Année :</strong> <span t-field="naissance.acte_id.registre_id.annee"/>
+                                </div>
+                            </div>
+                            
+                            <!-- Corps du document détaillé -->
+                            <div class="mt-4">
+                                <h5 class="text-decoration-underline">Informations de l'enfant :</h5>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td width="30%"><strong>Nom :</strong></td>
+                                        <td><span t-field="naissance.nom_enfant"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Prénoms :</strong></td>
+                                        <td><span t-field="naissance.prenoms_enfant"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sexe :</strong></td>
+                                        <td><t t-if="naissance.sexe == 'M'">Masculin</t><t t-else="">Féminin</t></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Date de naissance :</strong></td>
+                                        <td><span t-field="naissance.date_naissance" t-options="{'widget': 'date'}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Lieu de naissance :</strong></td>
+                                        <td><span t-field="naissance.lieu_naissance"/></td>
+                                    </tr>
+                                    <t t-if="naissance.poids_naissance">
+                                        <tr>
+                                            <td><strong>Poids :</strong></td>
+                                            <td><span t-field="naissance.poids_naissance"/> kg</td>
+                                        </tr>
+                                    </t>
+                                    <t t-if="naissance.taille_naissance">
+                                        <tr>
+                                            <td><strong>Taille :</strong></td>
+                                            <td><span t-field="naissance.taille_naissance"/> cm</td>
+                                        </tr>
+                                    </t>
+                                </table>
+                                
+                                <h5 class="text-decoration-underline mt-4">Filiation :</h5>
+                                <table class="table table-borderless">
+                                    <t t-if="naissance.pere_id">
+                                        <tr>
+                                            <td width="30%"><strong>Père :</strong></td>
+                                            <td><span t-field="naissance.pere_nom"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Âge du père :</strong></td>
+                                            <td><span t-field="naissance.pere_age"/> ans</td>
+                                        </tr>
+                                        <t t-if="naissance.pere_profession">
+                                            <tr>
+                                                <td><strong>Profession du père :</strong></td>
+                                                <td><span t-field="naissance.pere_profession"/></td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                    <tr>
+                                        <td><strong>Mère :</strong></td>
+                                        <td><span t-field="naissance.mere_nom"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Âge de la mère :</strong></td>
+                                        <td><span t-field="naissance.mere_age"/> ans</td>
+                                    </tr>
+                                    <t t-if="naissance.mere_profession">
+                                        <tr>
+                                            <td><strong>Profession de la mère :</strong></td>
+                                            <td><span t-field="naissance.mere_profession"/></td>
+                                        </tr>
+                                    </t>
+                                </table>
+                                
+                                <h5 class="text-decoration-underline mt-4">Déclaration :</h5>
+                                <table class="table table-borderless">
+                                    <tr>
+                                        <td width="30%"><strong>Déclarant :</strong></td>
+                                        <td><span t-field="naissance.declarant_id.name"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Qualité :</strong></td>
+                                        <td><span t-field="naissance.qualite_declarant"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Date de déclaration :</strong></td>
+                                        <td><span t-field="naissance.acte_id.date_declaration" t-options="{'widget': 'date'}"/></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Délai :</strong></td>
+                                        <td><span t-field="naissance.delai_declaration"/> jours</td>
+                                    </tr>
+                                </table>
+                                
+                                <t t-if="naissance.reconnaissance_paternelle">
+                                    <h5 class="text-decoration-underline mt-4">Reconnaissance paternelle :</h5>
+                                    <p>Reconnaissance effectuée le <span t-field="naissance.date_reconnaissance" t-options="{'widget': 'date'}"/></p>
+                                </t>
+                                
+                                <t t-if="naissance.naissance_multiple">
+                                    <h5 class="text-decoration-underline mt-4">Naissance multiple :</h5>
+                                    <p><span t-field="naissance.rang_naissance"/>e enfant sur <span t-field="naissance.nb_enfants_total"/></p>
+                                </t>
+                            </div>
+                            
+                            <!-- Mentions marginales complètes -->
+                            <t t-if="naissance.acte_id.mention_ids">
+                                <div class="mt-4">
+                                    <h5 class="text-decoration-underline">Mentions marginales :</h5>
+                                    <t t-foreach="naissance.acte_id.mention_ids" t-as="mention">
+                                        <div class="border p-2 mb-2">
+                                            <strong><span t-field="mention.type_mention"/> - <span t-field="mention.date_mention"/></strong><br/>
+                                            <span t-field="mention.contenu"/>
+                                            <t t-if="mention.agent_id">
+                                                <br/><small>Par : <span t-field="mention.agent_id.name"/></small>
+                                            </t>
+                                        </div>
+                                    </t>
+                                </div>
+                            </t>
+                            
+                            <!-- Pied de page -->
+                            <div class="row mt-5">
+                                <div class="col-6">
+                                    <p>
+                                        <strong>Délivré le :</strong> <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/>
+                                    </p>
+                                    <p>
+                                        <strong>Pour servir à :</strong> Toutes fins utiles
+                                    </p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p><strong>L'Officier de l'État Civil</strong></p>
+                                    <br/><br/>
+                                    <p class="text-decoration-underline">
+                                        <span t-field="naissance.acte_id.officier_id.name"/>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        
+    </data>
+</odoo>

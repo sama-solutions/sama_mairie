@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Kanban des dossiers (OBLIGATOIRE) -->
+        <record id="view_urbanisme_dossier_kanban" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.kanban</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false">
+                    <field name="name"/>
+                    <field name="demandeur_id"/>
+                    <field name="type_dossier"/>
+                    <field name="date_depot"/>
+                    <field name="date_limite"/>
+                    <field name="en_retard"/>
+                    <field name="jours_restants"/>
+                    <field name="priorite"/>
+                    <field name="color" invisible="1"/>
+                    <progressbar field="priorite" colors='{"normale": "success", "urgente": "warning", "tres_urgente": "danger"}'/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.en_retard.raw_value ? 'oe_kanban_color_2' : ''}">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <small class="o_kanban_record_subtitle text-muted">
+                                                <field name="type_dossier"/>
+                                            </small>
+                                        </div>
+                                        <div class="o_kanban_manage_button_section">
+                                            <a class="o_kanban_manage_toggle_button" href="#" tabindex="-1">
+                                                <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="demandeur_id"/>
+                                        <br/>
+                                        <small>
+                                            Dépôt: <field name="date_depot"/>
+                                        </small>
+                                        <t t-if="record.date_limite.raw_value">
+                                            <br/>
+                                            <small t-attf-class="#{record.en_retard.raw_value ? 'text-danger' : ''}">
+                                                Limite: <field name="date_limite"/>
+                                            </small>
+                                        </t>
+                                        <t t-if="record.jours_restants.raw_value > 0">
+                                            <br/>
+                                            <small class="text-info">
+                                                <t t-esc="record.jours_restants.value"/> jours restants
+                                            </small>
+                                        </t>
+                                        <t t-if="record.en_retard.raw_value">
+                                            <br/>
+                                            <span class="badge badge-danger">En retard</span>
+                                        </t>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <field name="priorite" widget="priority"/>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <field name="instructeur_id" widget="many2one_avatar_user"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_manage_button_section">
+                                    <a class="o_kanban_manage_button o_kanban_manage_new_button" type="edit">
+                                        <i class="fa fa-pencil" role="img" aria-label="Edit" title="Edit"/>
+                                    </a>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue Liste avec édition en masse (OBLIGATOIRE) -->
+        <record id="view_urbanisme_dossier_tree" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.tree</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <tree string="Dossiers d'Urbanisme" multi_edit="1" sample="1">
+                    <field name="name" readonly="1"/>
+                    <field name="type_dossier"/>
+                    <field name="demandeur_id"/>
+                    <field name="adresse_projet"/>
+                    <field name="date_depot"/>
+                    <field name="date_limite"/>
+                    <field name="state" decoration-success="state=='valide'" decoration-danger="state=='refuse'" decoration-warning="en_retard"/>
+                    <field name="instructeur_id"/>
+                    <field name="priorite"/>
+                    <field name="en_retard" invisible="1"/>
+                    <field name="delai_traitement" string="Délai (j)"/>
+                    <field name="nb_autorisations" string="Autorisations"/>
+                    <field name="nb_inspections" string="Inspections"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Formulaire -->
+        <record id="view_urbanisme_dossier_form" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.form</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <form string="Dossier d'Urbanisme">
+                    <header>
+                        <button name="action_soumettre" type="object" string="Soumettre" 
+                                class="btn-primary" states="draft"/>
+                        <button name="action_commencer_instruction" type="object" string="Commencer instruction" 
+                                class="btn-primary" states="soumis"/>
+                        <button name="action_valider" type="object" string="Valider" 
+                                class="btn-success" states="en_cours,consultation"/>
+                        <button name="action_refuser" type="object" string="Refuser" 
+                                class="btn-danger" states="en_cours,consultation"/>
+                        <button name="action_archiver" type="object" string="Archiver" 
+                                states="valide,refuse"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,soumis,en_cours,valide"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(action_urbanisme_autorisation)d" type="action" 
+                                    class="oe_stat_button" icon="fa-certificate"
+                                    context="{'default_dossier_id': active_id}">
+                                <field name="nb_autorisations" widget="statinfo" string="Autorisations"/>
+                            </button>
+                            <button name="%(action_urbanisme_inspection)d" type="action" 
+                                    class="oe_stat_button" icon="fa-search"
+                                    context="{'default_dossier_id': active_id}">
+                                <field name="nb_inspections" widget="statinfo" string="Inspections"/>
+                            </button>
+                        </div>
+                        
+                        <widget name="web_ribbon" title="En retard" bg_color="bg-danger" 
+                                attrs="{'invisible': [('en_retard', '=', False)]}"/>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="type_dossier"/>
+                                <field name="demandeur_id" options="{'no_create': True}"/>
+                                <field name="demandeur_phone" readonly="1"/>
+                                <field name="demandeur_email" readonly="1"/>
+                                <field name="priorite"/>
+                            </group>
+                            <group name="dates">
+                                <field name="date_depot"/>
+                                <field name="date_limite" readonly="1"/>
+                                <field name="date_decision" readonly="1"/>
+                                <field name="delai_traitement" readonly="1"/>
+                                <field name="jours_restants" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Localisation du projet">
+                            <field name="adresse_projet" colspan="2"/>
+                            <field name="parcelle_cadastrale"/>
+                            <field name="superficie"/>
+                            <field name="zone_urbanisme"/>
+                        </group>
+                        
+                        <group string="Détails techniques" attrs="{'invisible': [('type_dossier', '=', 'certificat_urbanisme')]}">
+                            <field name="nature_travaux" colspan="2"/>
+                            <field name="surface_plancher"/>
+                            <field name="hauteur_construction"/>
+                            <field name="nombre_logements"/>
+                        </group>
+                        
+                        <group string="Suivi">
+                            <field name="instructeur_id"/>
+                            <field name="observations" colspan="2"/>
+                            <field name="motif_refus" colspan="2" attrs="{'invisible': [('state', '!=', 'refuse')]}"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Pièces jointes">
+                                <field name="piece_jointe_ids" widget="many2many_binary"/>
+                            </page>
+                            <page string="Autorisations">
+                                <field name="autorisation_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_autorisation"/>
+                                        <field name="date_delivrance"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Inspections">
+                                <field name="inspection_ids" readonly="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_inspection"/>
+                                        <field name="date_prevue"/>
+                                        <field name="inspecteur_id"/>
+                                        <field name="state"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue Recherche -->
+        <record id="view_urbanisme_dossier_search" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.search</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Dossiers">
+                    <field name="name" string="Numéro"/>
+                    <field name="demandeur_id" string="Demandeur"/>
+                    <field name="adresse_projet" string="Adresse"/>
+                    <field name="parcelle_cadastrale" string="Parcelle"/>
+                    <field name="instructeur_id" string="Instructeur"/>
+                    
+                    <filter string="En cours" name="en_cours" domain="[('state', '=', 'en_cours')]"/>
+                    <filter string="En retard" name="en_retard" domain="[('en_retard', '=', True)]"/>
+                    <filter string="Validés" name="valides" domain="[('state', '=', 'valide')]"/>
+                    <filter string="Refusés" name="refuses" domain="[('state', '=', 'refuse')]"/>
+                    
+                    <separator/>
+                    <filter string="Mes dossiers" name="mes_dossiers" domain="[('instructeur_id', '=', uid)]"/>
+                    
+                    <separator/>
+                    <filter string="Certificats d'urbanisme" name="certificats" domain="[('type_dossier', '=', 'certificat_urbanisme')]"/>
+                    <filter string="Permis de construire" name="permis" domain="[('type_dossier', '=', 'permis_construire')]"/>
+                    <filter string="Autorisations de lotir" name="lotissements" domain="[('type_dossier', '=', 'autorisation_lotir')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Statut" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Type" name="group_type" context="{'group_by': 'type_dossier'}"/>
+                        <filter string="Instructeur" name="group_instructeur" context="{'group_by': 'instructeur_id'}"/>
+                        <filter string="Mois de dépôt" name="group_month" context="{'group_by': 'date_depot:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_urbanisme_dossier" model="ir.actions.act_window">
+            <field name="name">Dossiers d'Urbanisme</field>
+            <field name="res_model">urbanisme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_urbanisme_dossier_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau dossier d'urbanisme
+                </p>
+                <p>
+                    Gérez les demandes d'autorisations d'urbanisme : certificats d'urbanisme,
+                    permis de construire, autorisations de lotir, etc.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_urbanisme_dossier_en_cours" model="ir.actions.act_window">
+            <field name="name">Dossiers en cours</field>
+            <field name="res_model">urbanisme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('state', 'in', ['soumis', 'en_cours', 'consultation'])]</field>
+            <field name="context">{'search_default_en_cours': 1}</field>
+        </record>
+
+        <record id="action_urbanisme_dossier_retard" model="ir.actions.act_window">
+            <field name="name">Dossiers en retard</field>
+            <field name="res_model">urbanisme.dossier</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('en_retard', '=', True)]</field>
+            <field name="context">{'search_default_en_retard': 1}</field>
+        </record>
+
+    </data>
+</odoo>

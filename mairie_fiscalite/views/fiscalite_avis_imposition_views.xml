@@ -1,0 +1,381 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Kanban Avis d'Imposition (OBLIGATOIRE) -->
+        <record id="fiscalite_avis_imposition_kanban" model="ir.ui.view">
+            <field name="name">Avis d'Imposition Kanban</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false">
+                    <field name="name"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_taxe_id"/>
+                    <field name="date_emission"/>
+                    <field name="date_echeance"/>
+                    <field name="montant_total"/>
+                    <field name="montant_paye"/>
+                    <field name="solde_du"/>
+                    <field name="state"/>
+                    <field name="jours_retard"/>
+                    <field name="est_en_retard"/>
+                    <field name="nb_relances"/>
+                    <field name="dossier_urbanisme_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click"
+                                 t-attf-class="#{record.est_en_retard.raw_value ? 'border-danger' : ''}">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <div class="o_kanban_record_subtitle">
+                                                <field name="contribuable_id"/>
+                                            </div>
+                                        </div>
+                                        <div class="o_kanban_manage_button_section">
+                                            <a class="o_kanban_manage_toggle_button" href="#">
+                                                <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <strong><field name="type_taxe_id"/></strong>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-6">
+                                                <small class="text-muted">Emission:</small><br/>
+                                                <field name="date_emission" widget="date"/>
+                                            </div>
+                                            <div class="col-6">
+                                                <small class="text-muted">Echeance:</small><br/>
+                                                <field name="date_echeance" widget="date"
+                                                       t-attf-class="#{record.est_en_retard.raw_value ? 'text-danger' : ''}"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-12">
+                                                <strong>Montant Total: </strong>
+                                                <field name="montant_total" widget="monetary"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <t t-if="record.solde_du.raw_value &gt; 0">
+                                            <div class="row mt-1">
+                                                <div class="col-12">
+                                                    <span class="text-danger">
+                                                        <strong>Solde Dû: </strong>
+                                                        <field name="solde_du" widget="monetary"/>
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        
+                                        <t t-if="record.est_en_retard.raw_value">
+                                            <div class="row mt-1">
+                                                <div class="col-12">
+                                                    <span class="badge badge-danger">
+                                                        <i class="fa fa-clock-o"/> 
+                                                        <field name="jours_retard"/> jours de retard
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        
+                                        <t t-if="record.dossier_urbanisme_id.raw_value">
+                                            <div class="row mt-1">
+                                                <div class="col-12">
+                                                    <span class="badge badge-info">
+                                                        <i class="fa fa-building"/> Urbanisme
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                        
+                                        <t t-if="record.nb_relances.raw_value &gt; 0">
+                                            <div class="row mt-1">
+                                                <div class="col-12">
+                                                    <span class="badge badge-warning">
+                                                        <i class="fa fa-bell"/> 
+                                                        <field name="nb_relances"/> relance(s)
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <t t-if="record.montant_paye.raw_value &gt; 0">
+                                                <small class="text-success">
+                                                    Paye: <field name="montant_paye" widget="monetary"/>
+                                                </small>
+                                            </t>
+                                        </div>
+                                        <div class="oe_kanban_bottom_right">
+                                            <div class="btn-group" role="group">
+                                                <t t-if="record.state.raw_value == 'brouillon'">
+                                                    <button type="button" class="btn btn-sm btn-primary" 
+                                                            name="action_emettre" string="Emettre"/>
+                                                </t>
+                                                <t t-if="record.state.raw_value in ['emis', 'impaye'] and record.solde_du.raw_value &gt; 0">
+                                                    <button type="button" class="btn btn-sm btn-success" 
+                                                            name="action_enregistrer_paiement" string="Paiement"/>
+                                                </t>
+                                                <t t-if="record.state.raw_value in ['emis', 'impaye']">
+                                                    <button type="button" class="btn btn-sm btn-warning" 
+                                                            name="action_envoyer_relance" string="Relance"/>
+                                                </t>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_manage_button_section">
+                                    <div class="o_kanban_manage_buttons">
+                                        <button type="button" class="btn btn-sm btn-link" name="action_dupliquer">
+                                            <i class="fa fa-copy"/> Dupliquer
+                                        </button>
+                                        <t t-if="record.state.raw_value == 'impaye'">
+                                            <button type="button" class="btn btn-sm btn-link" name="action_contentieux">
+                                                <i class="fa fa-gavel"/> Contentieux
+                                            </button>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Liste Avis d'Imposition -->
+        <record id="fiscalite_avis_imposition_tree" model="ir.ui.view">
+            <field name="name">Avis d'Imposition Liste</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <tree string="Avis d'Imposition" multi_edit="1" sample="1"
+                      decoration-danger="est_en_retard"
+                      decoration-success="state == 'paye'"
+                      decoration-warning="state == 'impaye'">
+                    <field name="name"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_taxe_id"/>
+                    <field name="date_emission"/>
+                    <field name="date_echeance"/>
+                    <field name="montant_total" widget="monetary" sum="Total"/>
+                    <field name="montant_paye" widget="monetary" sum="Paye"/>
+                    <field name="solde_du" widget="monetary" sum="Solde Dû"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'paye'"
+                           decoration-warning="state in ['emis', 'impaye']"
+                           decoration-danger="state == 'contentieux'"
+                           decoration-muted="state in ['brouillon', 'annule']"/>
+                    <field name="jours_retard" optional="hide"/>
+                    <field name="est_en_retard" widget="boolean_toggle" optional="hide"/>
+                    <field name="nb_relances" optional="hide"/>
+                    <field name="dossier_urbanisme_id" optional="hide"/>
+                    <field name="annee_fiscale" optional="hide"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Avis d'Imposition -->
+        <record id="fiscalite_avis_imposition_form" model="ir.ui.view">
+            <field name="name">Avis d'Imposition Formulaire</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <form string="Avis d'Imposition">
+                    <header>
+                        <button name="action_emettre" type="object" string="Emettre" 
+                                class="btn-primary" attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
+                        <button name="action_enregistrer_paiement" type="object" string="Enregistrer Paiement" 
+                                class="btn-success" attrs="{'invisible': ['|', ('state', 'not in', ['emis', 'impaye']), ('solde_du', '&lt;=', 0)]}"/>
+                        <button name="action_envoyer_relance" type="object" string="Envoyer Relance" 
+                                class="btn-warning" attrs="{'invisible': [('state', 'not in', ['emis', 'impaye'])]}"/>
+                        <button name="action_contentieux" type="object" string="Contentieux" 
+                                class="btn-danger" attrs="{'invisible': [('state', '!=', 'impaye')]}"/>
+                        <button name="action_annuler" type="object" string="Annuler" 
+                                attrs="{'invisible': [('state', 'in', ['paye', 'contentieux'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="brouillon,emis,paye"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_voir_paiements" type="object" class="oe_stat_button" icon="fa-money"
+                                    attrs="{'invisible': [('montant_paye', '=', 0)]}">
+                                <field name="montant_paye" widget="statinfo" string="Montant Paye"/>
+                            </button>
+                            <button name="action_voir_relances" type="object" class="oe_stat_button" icon="fa-bell"
+                                    attrs="{'invisible': [('nb_relances', '=', 0)]}">
+                                <field name="nb_relances" widget="statinfo" string="Relances"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="contribuable_id" required="1"/>
+                                <field name="type_taxe_id" required="1"/>
+                                <field name="dossier_urbanisme_id" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                                <field name="annee_fiscale"/>
+                            </group>
+                            <group name="dates">
+                                <field name="date_emission" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                                <field name="date_echeance" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                                <field name="date_limite_majoration" readonly="1"/>
+                                <field name="jours_retard" readonly="1" attrs="{'invisible': [('jours_retard', '=', 0)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="montants">
+                                <field name="montant_principal" attrs="{'readonly': [('state', '!=', 'brouillon')]}"/>
+                                <field name="montant_majoration" readonly="1"/>
+                                <field name="montant_exoneration" readonly="1"/>
+                                <field name="montant_total" readonly="1" class="oe_subtotal_footer_separator"/>
+                            </group>
+                            <group name="calcul_details">
+                                <field name="base_calcul" readonly="1"/>
+                                <field name="surface_taxable" readonly="1"/>
+                                <field name="taux_applique" readonly="1"/>
+                                <field name="coefficient_zone" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="paiement_info">
+                                <field name="montant_paye" readonly="1"/>
+                                <field name="solde_du" readonly="1" 
+                                       decoration-danger="solde_du &gt; 0"
+                                       decoration-success="solde_du &lt;= 0"/>
+                            </group>
+                            <group name="suivi">
+                                <field name="date_emission_effective" readonly="1"/>
+                                <field name="user_emission_id" readonly="1"/>
+                                <field name="derniere_relance" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Paiements" name="paiements">
+                                <field name="paiement_ids">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="date_paiement"/>
+                                        <field name="montant" widget="monetary"/>
+                                        <field name="mode_paiement"/>
+                                        <field name="reference_paiement"/>
+                                        <field name="caissier_id"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Relances" name="relances">
+                                <field name="relance_ids">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="date_relance"/>
+                                        <field name="type_relance"/>
+                                        <field name="mode_envoi"/>
+                                        <field name="date_limite_reponse"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Notes" name="notes">
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes et commentaires..."/>
+                                </group>
+                                <group attrs="{'invisible': [('state', '!=', 'annule')]}">
+                                    <field name="motif_annulation" nolabel="1" placeholder="Motif d'annulation..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Avis d'Imposition -->
+        <record id="fiscalite_avis_imposition_search" model="ir.ui.view">
+            <field name="name">Avis d'Imposition Recherche</field>
+            <field name="model">fiscalite.avis.imposition</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Avis d'Imposition">
+                    <field name="name" string="Numero"/>
+                    <field name="contribuable_id" string="Contribuable"/>
+                    <field name="type_taxe_id" string="Type de Taxe"/>
+                    
+                    <filter string="Brouillons" name="brouillons" domain="[('state', '=', 'brouillon')]"/>
+                    <filter string="Emis" name="emis" domain="[('state', '=', 'emis')]"/>
+                    <filter string="Payes" name="payes" domain="[('state', '=', 'paye')]"/>
+                    <filter string="Impayes" name="impayes" domain="[('state', '=', 'impaye')]"/>
+                    <filter string="Contentieux" name="contentieux" domain="[('state', '=', 'contentieux')]"/>
+                    
+                    <separator/>
+                    <filter string="En Retard" name="en_retard" domain="[('est_en_retard', '=', True)]"/>
+                    <filter string="Avec Solde Dû" name="solde_du" domain="[('solde_du', '>', 0)]"/>
+                    <filter string="Urbanisme" name="urbanisme" domain="[('dossier_urbanisme_id', '!=', False)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Annee" name="cette_annee" 
+                            domain="[('annee_fiscale', '=', context_today().year)]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_emission', '>=', (context_today().replace(day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Cette Semaine" name="cette_semaine" 
+                            domain="[('date_emission', '>=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Etat" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Type de Taxe" name="group_type_taxe" context="{'group_by': 'type_taxe_id'}"/>
+                        <filter string="Contribuable" name="group_contribuable" context="{'group_by': 'contribuable_id'}"/>
+                        <filter string="Mois d'Emission" name="group_mois" context="{'group_by': 'date_emission:month'}"/>
+                        <filter string="Annee Fiscale" name="group_annee" context="{'group_by': 'annee_fiscale'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Avis d'Imposition -->
+        <record id="action_fiscalite_avis_imposition" model="ir.actions.act_window">
+            <field name="name">Avis d'Imposition</field>
+            <field name="res_model">fiscalite.avis.imposition</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_cette_annee': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premier avis d'imposition !
+                </p>
+                <p>
+                    Les avis d'imposition sont les documents officiels notifiant aux contribuables 
+                    le montant des taxes a payer. Vous pouvez les emettre, suivre les paiements 
+                    et gerer les relances automatiquement.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data>
+    <record id="view_services_request_tree" model="ir.ui.view">
+      <field name="name">mairie.services_citoyens.request.tree</field>
+      <field name="model">mairie.services_citoyens.request</field>
+      <field name="arch" type="xml">
+        <list multi_edit="1">
+          <field name="name"/>
+          <field name="partner_id"/>
+          <field name="type_id"/>
+          <field name="state"/>
+          <field name="create_date"/>
+        </list>
+      </field>
+    </record>
+
+    <record id="view_services_request_form" model="ir.ui.view">
+      <field name="name">mairie.services_citoyens.request.form</field>
+      <field name="model">mairie.services_citoyens.request</field>
+      <field name="arch" type="xml">
+        <form>
+          <header>
+            <button name="action_submit" type="object" string="Soumettre" class="btn-primary" invisible="state != 'draft'"/>
+            <button name="action_start" type="object" string="Démarrer" invisible="state != 'submitted'"/>
+            <button name="action_done" type="object" string="Terminer" invisible="state != 'in_progress'"/>
+            <button name="action_cancel" type="object" string="Annuler" invisible="not (state in ['draft','submitted','in_progress'])"/>
+            <field name="state" widget="statusbar"/>
+          </header>
+          <sheet>
+            <group>
+              <field name="name" readonly="1"/>
+              <field name="partner_id"/>
+              <field name="citoyen_id"/>
+              <field name="type_id"/>
+            </group>
+            <notebook>
+              <page string="Description">
+                <field name="description"/>
+              </page>
+            </notebook>
+          </sheet>
+          <div class="oe_chatter">
+            <field name="message_follower_ids"/>
+            <field name="activity_ids"/>
+            <field name="message_ids"/>
+          </div>
+        </form>
+      </field>
+    </record>
+
+    <record id="action_services_request" model="ir.actions.act_window">
+      <field name="name">Demandes citoyennes</field>
+      <field name="res_model">mairie.services_citoyens.request</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_services" name="Services Citoyens" parent="mairie_citoyen.menu_mairie_root" sequence="20"/>
+    <menuitem id="menu_services_request" name="Demandes" parent="menu_services" action="action_services_request" sequence="10"/>
+  </data>
+</odoo>

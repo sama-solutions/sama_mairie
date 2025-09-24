@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Menu Principal État Civil -->
+        <menuitem id="menu_etat_civil_root"
+                  name="État Civil"
+                  sequence="30"
+                  web_icon="mairie_etat_civil,static/description/icon.svg"
+                  groups="group_etat_civil_user"/>
+        
+        <!-- Sous-menu Dashboard -->
+        <menuitem id="menu_etat_civil_dashboard"
+                  name="Tableau de Bord"
+                  parent="menu_etat_civil_root"
+                  sequence="1"
+                  action="action_etat_civil_dashboard"
+                  groups="group_etat_civil_agent"/>
+        
+        <!-- Sous-menu Actes -->
+        <menuitem id="menu_etat_civil_actes"
+                  name="Actes d'État Civil"
+                  parent="menu_etat_civil_root"
+                  sequence="10"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_actes_all"
+                  name="Tous les Actes"
+                  parent="menu_etat_civil_actes"
+                  sequence="1"
+                  action="action_etat_civil_acte_kanban"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_actes_naissance"
+                  name="Naissances"
+                  parent="menu_etat_civil_actes"
+                  sequence="2"
+                  action="action_etat_civil_naissance_tree"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_actes_mariage"
+                  name="Mariages"
+                  parent="menu_etat_civil_actes"
+                  sequence="3"
+                  action="action_etat_civil_mariage_tree"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_actes_deces"
+                  name="Décès"
+                  parent="menu_etat_civil_actes"
+                  sequence="4"
+                  action="action_etat_civil_deces_tree"
+                  groups="group_etat_civil_user"/>
+        
+        <!-- Sous-menu Registres -->
+        <menuitem id="menu_etat_civil_registres"
+                  name="Registres"
+                  parent="menu_etat_civil_root"
+                  sequence="20"
+                  groups="group_etat_civil_agent"/>
+        
+        <menuitem id="menu_etat_civil_registres_all"
+                  name="Tous les Registres"
+                  parent="menu_etat_civil_registres"
+                  sequence="1"
+                  action="action_etat_civil_registre_kanban"
+                  groups="group_etat_civil_agent"/>
+        
+        <menuitem id="menu_etat_civil_registres_gestion"
+                  name="Gestion des Registres"
+                  parent="menu_etat_civil_registres"
+                  sequence="2"
+                  action="action_etat_civil_registre_tree"
+                  groups="group_etat_civil_officier"/>
+        
+        <!-- Sous-menu Délivrances -->
+        <menuitem id="menu_etat_civil_delivrances"
+                  name="Délivrances"
+                  parent="menu_etat_civil_root"
+                  sequence="30"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_delivrances_all"
+                  name="Toutes les Délivrances"
+                  parent="menu_etat_civil_delivrances"
+                  sequence="1"
+                  action="action_etat_civil_delivrance_kanban"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_delivrances_demandes"
+                  name="Nouvelles Demandes"
+                  parent="menu_etat_civil_delivrances"
+                  sequence="2"
+                  action="action_etat_civil_delivrance_demandes"
+                  groups="group_etat_civil_agent"/>
+        
+        <menuitem id="menu_etat_civil_delivrances_en_cours"
+                  name="En Cours de Traitement"
+                  parent="menu_etat_civil_delivrances"
+                  sequence="3"
+                  action="action_etat_civil_delivrance_en_cours"
+                  groups="group_etat_civil_agent"/>
+        
+        <!-- Sous-menu Publications -->
+        <menuitem id="menu_etat_civil_publications"
+                  name="Publications de Bans"
+                  parent="menu_etat_civil_root"
+                  sequence="40"
+                  action="action_etat_civil_publication_tree"
+                  groups="group_etat_civil_agent"/>
+        
+        <!-- Sous-menu Mentions -->
+        <menuitem id="menu_etat_civil_mentions"
+                  name="Mentions Marginales"
+                  parent="menu_etat_civil_root"
+                  sequence="50"
+                  action="action_etat_civil_mention_tree"
+                  groups="group_etat_civil_agent"/>
+        
+        <!-- Sous-menu Recherches -->
+        <menuitem id="menu_etat_civil_recherches"
+                  name="Recherches"
+                  parent="menu_etat_civil_root"
+                  sequence="60"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_recherches_all"
+                  name="Toutes les Recherches"
+                  parent="menu_etat_civil_recherches"
+                  sequence="1"
+                  action="action_etat_civil_recherche_tree"
+                  groups="group_etat_civil_user"/>
+        
+        <menuitem id="menu_etat_civil_recherches_nouvelle"
+                  name="Nouvelle Recherche"
+                  parent="menu_etat_civil_recherches"
+                  sequence="2"
+                  action="action_etat_civil_recherche_wizard"
+                  groups="group_etat_civil_user"/>
+        
+        <!-- Sous-menu Statistiques -->
+        <menuitem id="menu_etat_civil_statistiques"
+                  name="Statistiques"
+                  parent="menu_etat_civil_root"
+                  sequence="70"
+                  groups="group_etat_civil_officier"/>
+        
+        <menuitem id="menu_etat_civil_statistiques_all"
+                  name="Toutes les Statistiques"
+                  parent="menu_etat_civil_statistiques"
+                  sequence="1"
+                  action="action_etat_civil_statistique_tree"
+                  groups="group_etat_civil_officier"/>
+        
+        <menuitem id="menu_etat_civil_analyses"
+                  name="Analyses Démographiques"
+                  parent="menu_etat_civil_statistiques"
+                  action="action_etat_civil_statistique_dashboard"
+                  sequence="20"/>
+        
+        <menuitem id="menu_etat_civil_generer_stats"
+                  name="Générer Statistiques"
+                  parent="menu_etat_civil_statistiques"
+                  action="action_wizard_statistiques"
+                  sequence="30"/>
+        
+        <!-- Sous-menu Assistants -->
+        <menuitem id="menu_etat_civil_assistants"
+                  name="Assistants"
+                  parent="menu_etat_civil_root"
+                  sequence="85"
+                  groups="mairie_etat_civil.group_etat_civil_agent"/>
+        
+        <menuitem id="menu_etat_civil_assistant_creation"
+                  name="Création d'Acte"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_creation_acte"
+                  sequence="10"/>
+        
+        <menuitem id="menu_etat_civil_delivrance_rapide"
+                  name="Délivrance Rapide"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_delivrance_rapide"
+                  sequence="20"/>
+        
+        <menuitem id="menu_etat_civil_recherche_avancee"
+                  name="Recherche Avancée"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_recherche_avancee"
+                  sequence="30"/>
+        
+        <menuitem id="menu_etat_civil_import_registre"
+                  name="Import de Registre"
+                  parent="menu_etat_civil_assistants"
+                  action="action_wizard_import_registre"
+                  sequence="40"
+                  groups="mairie_etat_civil.group_etat_civil_manager"/>
+        
+        <!-- Sous-menu Configuration -->
+        <menuitem id="menu_etat_civil_configuration"
+                  name="Configuration"
+                  parent="menu_etat_civil_root"
+                  sequence="90"
+                  groups="mairie_etat_civil.group_etat_civil_manager"/>
+        
+        <menuitem id="menu_etat_civil_config_sequences"
+                  name="Séquences"
+                  parent="menu_etat_civil_configuration"
+                  sequence="1"
+                  action="base.ir_sequence_form"
+                  groups="group_etat_civil_manager"/>
+        
+        <menuitem id="menu_etat_civil_config_users"
+                  name="Utilisateurs"
+                  parent="menu_etat_civil_configuration"
+                  sequence="2"
+                  action="base.action_res_users"
+                  groups="group_etat_civil_manager"/>
+        
+    </data>
+</odoo>

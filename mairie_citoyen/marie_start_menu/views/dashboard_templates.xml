@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ========================================= -->
+    <!-- TEMPLATE PRINCIPAL DU TABLEAU DE BORD    -->
+    <!-- ========================================= -->
+    <template id="main_dashboard_template" name="INASANI Main Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <h1><i class="fa fa-tachometer-alt"/> Tableau de Bord INASANI</h1>
+                </div>
+                <div class="dashboard-grid">
+                    
+                    <!-- Carte Composite pour AMM -->
+                    <div class="dashboard-card amm">
+                        <a href="/inasani/dashboard/amm" class="card-main-link">
+                            <i class="fa fa-folder-open fa-3x"/>
+                            <span>AMM<br/>(Autorisations)</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Médicaments -->
+                    <div class="dashboard-card medicaments">
+                        <a href="/inasani/dashboard/medicaments" class="card-main-link">
+                            <i class="fa fa-pills fa-3x"/>
+                            <span>Médicaments</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.action_dci'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Pharmacovigilance -->
+                    <div class="dashboard-card pharmacovigilance">
+                        <a href="/inasani/dashboard/pv" class="card-main-link">
+                            <i class="fa fa-shield-alt fa-3x"/>
+                            <span>Pharmacovigilance</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Laboratoires -->
+                    <div class="dashboard-card laboratoires">
+                        <a t-att-data-action-xmlid="'inasani_base.action_laboratories'" class="card-main-link">
+                            <i class="fa fa-flask fa-3x"/>
+                            <span>Laboratoires</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.action_laboratories_config'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Inspections -->
+                    <div class="dashboard-card inspections">
+                        <a t-att-data-action-xmlid="'inasani_base.action_inspections'" class="card-main-link">
+                            <i class="fa fa-search fa-3x"/>
+                            <span>Inspections</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.action_inspections_config'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Importations -->
+                    <div class="dashboard-card importations">
+                        <a t-att-data-action-xmlid="'inasani_base.action_imports'" class="card-main-link">
+                            <i class="fa fa-shipping-fast fa-3x"/>
+                            <span>Importations</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.action_imports_config'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Rapports -->
+                    <div class="dashboard-card rapports">
+                        <a t-att-data-action-xmlid="'inasani_base.action_reports'" class="card-main-link">
+                            <i class="fa fa-chart-bar fa-3x"/>
+                            <span>Rapports &amp;<br/>Statistiques</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.action_reports_config'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Utilisateurs -->
+                    <div class="dashboard-card utilisateurs">
+                        <a t-att-data-action-xmlid="'base.action_res_users'" class="card-main-link">
+                            <i class="fa fa-users fa-3x"/>
+                            <span>Utilisateurs &amp;<br/>Permissions</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'base.action_res_groups'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour RAMA -->
+                    <div class="dashboard-card rama">
+                        <a href="/inasani/dashboard/rama" class="card-main-link">
+                            <i class="fa fa-medkit fa-3x"/>
+                            <span>RAMA<br/>(Registre National)</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                    <!-- Carte Composite pour Configuration -->
+                    <div class="dashboard-card configuration">
+                        <a href="/inasani/dashboard/config" class="card-main-link">
+                            <i class="fa fa-cogs fa-3x"/>
+                            <span>Configuration<br/>Générale</span>
+                        </a>
+                        <a t-att-data-action-xmlid="'inasani_base.menu_inasani_config'" class="card-config-link o_kanban_manage_toggle_button">
+                            <i class="fa fa-cog"/>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SOUS-MENU AMM                   -->
+    <!-- ========================================= -->
+    <template id="amm_dashboard_template" name="AMM Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <a href="/inasani/dashboard" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"/> Retour
+                    </a>
+                    <h1><i class="fa fa-folder-open"/> Autorisations de Mise sur le Marché (AMM)</h1>
+                </div>
+                <div class="submenu-grid">
+                    
+                    <!-- Toutes les Demandes -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #3498DB, #2980B9);">
+                        <i class="fa fa-list-alt fa-3x"/>
+                        <span>Toutes les<br/>Demandes</span>
+                    </a>
+
+                    <!-- Mes Demandes -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request_my'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #1ABC9C, #16A085);">
+                        <i class="fa fa-user-edit fa-3x"/>
+                        <span>Mes<br/>Demandes</span>
+                    </a>
+
+                    <!-- Demandes en Attente -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request_pending'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #F39C12, #E67E22);">
+                        <i class="fa fa-clock fa-3x"/>
+                        <span>Demandes<br/>en Attente</span>
+                    </a>
+
+                    <!-- Mes Assignations -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request_assignments'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">
+                        <i class="fa fa-tasks fa-3x"/>
+                        <span>Mes<br/>Assignations</span>
+                    </a>
+
+                    <!-- Demandes en Retard -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request_overdue'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <i class="fa fa-exclamation-triangle fa-3x"/>
+                        <span>Demandes<br/>en Retard</span>
+                    </a>
+
+                    <!-- Nouvelle Demande -->
+                    <a t-att-data-action-xmlid="'inasani_amm_core.action_amm_request'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <i class="fa fa-plus-circle fa-3x"/>
+                        <span>Nouvelle<br/>Demande</span>
+                    </a>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SOUS-MENU PHARMACOVIGILANCE     -->
+    <!-- ========================================= -->
+    <template id="pv_dashboard_template" name="Pharmacovigilance Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <a href="/inasani/dashboard" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"/> Retour
+                    </a>
+                    <h1><i class="fa fa-shield-alt"/> Pharmacovigilance</h1>
+                </div>
+                <div class="submenu-grid">
+                    
+                    <!-- Tous les Rapports ADR -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #3498DB, #2980B9);">
+                        <i class="fa fa-file-medical fa-3x"/>
+                        <span>Tous les<br/>Rapports ADR</span>
+                    </a>
+
+                    <!-- Mes Rapports -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report_my'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #1ABC9C, #16A085);">
+                        <i class="fa fa-user-md fa-3x"/>
+                        <span>Mes<br/>Rapports</span>
+                    </a>
+
+                    <!-- En Attente d'Investigation -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report_pending'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #F39C12, #E67E22);">
+                        <i class="fa fa-search-plus fa-3x"/>
+                        <span>En Attente<br/>d'Investigation</span>
+                    </a>
+
+                    <!-- ADR Graves -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report_serious'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <i class="fa fa-exclamation-circle fa-3x"/>
+                        <span>ADR<br/>Graves</span>
+                    </a>
+
+                    <!-- Rapports Récents -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report_recent'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">
+                        <i class="fa fa-clock fa-3x"/>
+                        <span>Rapports<br/>Récents</span>
+                    </a>
+
+                    <!-- Nouveau Rapport -->
+                    <a t-att-data-action-xmlid="'inasani_pv_core.action_adr_report'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <i class="fa fa-plus-circle fa-3x"/>
+                        <span>Nouveau<br/>Rapport</span>
+                    </a>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SOUS-MENU MEDICAMENTS           -->
+    <!-- ========================================= -->
+    <template id="medicaments_dashboard_template" name="Médicaments Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <a href="/inasani/dashboard" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"/> Retour
+                    </a>
+                    <h1><i class="fa fa-pills"/> Médicaments</h1>
+                </div>
+                <div class="submenu-grid">
+                    
+                    <!-- DCI (Principes Actifs) -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_dci'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #3498DB, #2980B9);">
+                        <i class="fa fa-atom fa-3x"/>
+                        <span>DCI<br/>(Principes Actifs)</span>
+                    </a>
+
+                    <!-- Formes Pharmaceutiques -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_formes_pharmaceutiques'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #1ABC9C, #16A085);">
+                        <i class="fa fa-capsules fa-3x"/>
+                        <span>Formes<br/>Pharmaceutiques</span>
+                    </a>
+
+                    <!-- Catalogue des Médicaments -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_medicaments_catalog'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">
+                        <i class="fa fa-book-medical fa-3x"/>
+                        <span>Catalogue des<br/>Médicaments</span>
+                    </a>
+
+                    <!-- Médicaments Autorisés -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_medicaments_authorized'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <i class="fa fa-check-circle fa-3x"/>
+                        <span>Médicaments<br/>Autorisés</span>
+                    </a>
+
+                    <!-- Médicaments Suspendus -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_medicaments_suspended'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <i class="fa fa-ban fa-3x"/>
+                        <span>Médicaments<br/>Suspendus</span>
+                    </a>
+
+                    <!-- Recherche Avancée -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_medicaments_search'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #F39C12, #E67E22);">
+                        <i class="fa fa-search fa-3x"/>
+                        <span>Recherche<br/>Avancée</span>
+                    </a>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SOUS-MENU RAMA                  -->
+    <!-- ========================================= -->
+    <template id="rama_dashboard_template" name="RAMA Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <a href="/inasani/dashboard" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"/> Retour
+                    </a>
+                    <h1><i class="fa fa-medkit"/> RAMA - Registre National du Médicament</h1>
+                </div>
+                <div class="submenu-grid">
+                    
+                    <!-- Tous les Médicaments -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #3498DB, #2980B9);">
+                        <i class="fa fa-list-alt fa-3x"/>
+                        <span>Tous les<br/>Médicaments</span>
+                    </a>
+
+                    <!-- Mes Médicaments -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament_my'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #1ABC9C, #16A085);">
+                        <i class="fa fa-user-edit fa-3x"/>
+                        <span>Mes<br/>Médicaments</span>
+                    </a>
+
+                    <!-- Médicaments Brouillons -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament_draft'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #F39C12, #E67E22);">
+                        <i class="fa fa-edit fa-3x"/>
+                        <span>Médicaments<br/>Brouillons</span>
+                    </a>
+
+                    <!-- Médicaments Soumis -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament_submitted'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">
+                        <i class="fa fa-paper-plane fa-3x"/>
+                        <span>Médicaments<br/>Soumis</span>
+                    </a>
+
+                    <!-- Médicaments Validés -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament_validated'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <i class="fa fa-check-circle fa-3x"/>
+                        <span>Médicaments<br/>Validés</span>
+                    </a>
+
+                    <!-- Registre Public -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_medicament_published'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <i class="fa fa-globe fa-3x"/>
+                        <span>Registre<br/>Public</span>
+                    </a>
+
+                    <!-- Documents RAMA -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_document'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #34495E, #2C3E50);">
+                        <i class="fa fa-file-medical fa-3x"/>
+                        <span>Documents<br/>RAMA</span>
+                    </a>
+
+                    <!-- Historique des Prix -->
+                    <a t-att-data-action-xmlid="'inasani_rama.action_rama_prix_historique'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #8E44AD, #7D3C98);">
+                        <i class="fa fa-chart-line fa-3x"/>
+                        <span>Historique<br/>des Prix</span>
+                    </a>
+
+                    <!-- Accès Public RAMA -->
+                    <a href="/rama/registre" target="_blank" class="dashboard-icon-link" style="background: linear-gradient(135deg, #16A085, #138D75);">
+                        <i class="fa fa-external-link-alt fa-3x"/>
+                        <span>Site Public<br/>RAMA</span>
+                    </a>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <!-- ========================================= -->
+    <!-- TEMPLATE SOUS-MENU CONFIGURATION         -->
+    <!-- ========================================= -->
+    <template id="config_dashboard_template" name="Configuration Dashboard">
+        <t t-call="web.layout">
+            <t t-set="head_website">
+                <link rel="stylesheet" type="text/css" href="/inasani_dashboard/static/src/css/dashboard.css"/>
+            </t>
+            <div class="inasani-dashboard-container">
+                <div class="dashboard-header">
+                    <a href="/inasani/dashboard" class="btn btn-secondary">
+                        <i class="fa fa-arrow-left"/> Retour
+                    </a>
+                    <h1><i class="fa fa-cogs"/> Configuration Générale</h1>
+                </div>
+                <div class="submenu-grid">
+                    
+                    <!-- DCI (Principes Actifs) -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_dci'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #3498DB, #2980B9);">
+                        <i class="fa fa-atom fa-3x"/>
+                        <span>DCI<br/>(Principes Actifs)</span>
+                    </a>
+
+                    <!-- Formes Pharmaceutiques -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_formes_pharmaceutiques'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #1ABC9C, #16A085);">
+                        <i class="fa fa-capsules fa-3x"/>
+                        <span>Formes<br/>Pharmaceutiques</span>
+                    </a>
+
+                    <!-- Types de Documents -->
+                    <a t-att-data-action-xmlid="'inasani_base.action_types_documents'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #9B59B6, #8E44AD);">
+                        <i class="fa fa-file-alt fa-3x"/>
+                        <span>Types de<br/>Documents</span>
+                    </a>
+
+                    <!-- Utilisateurs -->
+                    <a t-att-data-action-xmlid="'base.action_res_users'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #E74C3C, #C0392B);">
+                        <i class="fa fa-users fa-3x"/>
+                        <span>Utilisateurs</span>
+                    </a>
+
+                    <!-- Groupes et Permissions -->
+                    <a t-att-data-action-xmlid="'base.action_res_groups'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #F39C12, #E67E22);">
+                        <i class="fa fa-shield-alt fa-3x"/>
+                        <span>Groupes et<br/>Permissions</span>
+                    </a>
+
+                    <!-- Paramètres Système -->
+                    <a t-att-data-action-xmlid="'base.action_ir_config_parameter'" class="dashboard-icon-link" style="background: linear-gradient(135deg, #2ECC71, #27AE60);">
+                        <i class="fa fa-sliders-h fa-3x"/>
+                        <span>Paramètres<br/>Système</span>
+                    </a>
+
+                </div>
+            </div>
+        </t>
+    </template>
+
+</odoo>

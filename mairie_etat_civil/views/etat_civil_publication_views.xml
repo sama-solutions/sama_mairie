@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Publications -->
+        <record id="view_etat_civil_publication_tree" model="ir.ui.view">
+            <field name="name">etat_civil.publication.tree</field>
+            <field name="model">etat_civil.publication</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='publiee'" 
+                      decoration-info="state=='programmee'" 
+                      decoration-danger="opposition_date">
+                    <field name="numero_publication"/>
+                    <field name="mariage_id"/>
+                    <field name="date_publication"/>
+                    <field name="lieu_publication"/>
+                    <field name="duree_affichage"/>
+                    <field name="date_retrait"/>
+                    <field name="opposition_date"/>
+                    <field name="opposition_motif"/>
+                    <field name="agent_publication_id"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state=='publiee'" 
+                           decoration-info="state=='programmee'"
+                           decoration-warning="state=='retiree'"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Publication -->
+        <record id="view_etat_civil_publication_form" model="ir.ui.view">
+            <field name="name">etat_civil.publication.form</field>
+            <field name="model">etat_civil.publication</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_publier" type="object" string="Publier" 
+                                class="btn-primary" states="programmee" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_retirer" type="object" string="Retirer" 
+                                states="publiee" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_enregistrer_opposition" type="object" string="Enregistrer Opposition" 
+                                states="publiee" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <field name="state" widget="statusbar" statusbar_visible="programmee,publiee,retiree"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_imprimer_publication" type="object" 
+                                    class="oe_stat_button" icon="fa-print"
+                                    states="publiee">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Imprimer</span>
+                                </div>
+                            </button>
+                            <button name="action_generer_contenu" type="object" 
+                                    class="oe_stat_button" icon="fa-magic"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Générer</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                Publication n° <field name="numero_publication" readonly="1"/>
+                            </h1>
+                            <h2>
+                                <field name="mariage_id" readonly="1"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="mariage_id" required="1"/>
+                                <field name="numero_publication" required="1"/>
+                                <field name="date_publication" required="1"/>
+                                <field name="lieu_publication" required="1"/>
+                            </group>
+                            <group name="duree_info">
+                                <field name="duree_affichage" required="1"/>
+                                <field name="date_retrait" readonly="1"/>
+                                <field name="agent_publication_id"/>
+                                <field name="agent_retrait_id" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Opposition" attrs="{'invisible': [('opposition_date', '=', False)]}">
+                            <group>
+                                <field name="opposition_date"/>
+                                <field name="opposition_motif"/>
+                            </group>
+                            <group>
+                                <field name="opposant_nom"/>
+                                <field name="opposant_qualite"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Contenu de la Publication" name="contenu">
+                                <field name="contenu_publication" placeholder="Contenu de la publication de bans..." required="1"/>
+                            </page>
+                            
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations sur cette publication..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Publications -->
+        <record id="view_etat_civil_publication_search" model="ir.ui.view">
+            <field name="name">etat_civil.publication.search</field>
+            <field name="model">etat_civil.publication</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="numero_publication" string="Numéro"/>
+                    <field name="mariage_id" string="Mariage"/>
+                    <field name="lieu_publication" string="Lieu"/>
+                    <field name="agent_publication_id" string="Agent"/>
+                    
+                    <filter string="Programmées" name="programmee" domain="[('state', '=', 'programmee')]"/>
+                    <filter string="Publiées" name="publiee" domain="[('state', '=', 'publiee')]"/>
+                    <filter string="Retirées" name="retiree" domain="[('state', '=', 'retiree')]"/>
+                    
+                    <separator/>
+                    <filter string="Avec Opposition" name="avec_opposition" domain="[('opposition_date', '!=', False)]"/>
+                    <filter string="Sans Opposition" name="sans_opposition" domain="[('opposition_date', '=', False)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Semaine" name="cette_semaine" 
+                            domain="[('date_publication', '&gt;=', (context_today() - datetime.timedelta(days=7)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_publication', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <separator/>
+                    <filter string="Mes Publications" name="mes_publications" domain="[('agent_publication_id', '=', uid)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Lieu de Publication" name="group_lieu" context="{'group_by': 'lieu_publication'}"/>
+                        <filter string="Agent" name="group_agent" context="{'group_by': 'agent_publication_id'}"/>
+                        <filter string="Date de Publication" name="group_date" context="{'group_by': 'date_publication:week'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Vue Kanban Publications -->
+        <record id="view_etat_civil_publication_kanban" model="ir.ui.view">
+            <field name="name">etat_civil.publication.kanban</field>
+            <field name="model">etat_civil.publication</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column">
+                    <field name="numero_publication"/>
+                    <field name="mariage_id"/>
+                    <field name="date_publication"/>
+                    <field name="lieu_publication"/>
+                    <field name="state"/>
+                    <field name="opposition_date"/>
+                    <field name="duree_affichage"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.opposition_date.raw_value ? 'oe_kanban_card_danger' : ''}">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                Publication n° <field name="numero_publication"/>
+                                            </strong>
+                                            <br/>
+                                            <span class="o_kanban_record_subtitle text-muted">
+                                                <field name="mariage_id"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <span class="fa fa-calendar"/> <field name="date_publication"/>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-12">
+                                                <span class="fa fa-map-marker"/> <field name="lieu_publication"/>
+                                            </div>
+                                        </div>
+                                        <t t-if="record.opposition_date.raw_value">
+                                            <div class="row mt-2">
+                                                <div class="col-12">
+                                                    <span class="badge badge-danger">
+                                                        <i class="fa fa-exclamation-triangle"/> Opposition
+                                                    </span>
+                                                </div>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Action Publications -->
+        <record id="action_etat_civil_publication_tree" model="ir.actions.act_window">
+            <field name="name">Publications de Bans</field>
+            <field name="res_model">etat_civil.publication</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="view_id" ref="view_etat_civil_publication_kanban"/>
+            <field name="search_view_id" ref="view_etat_civil_publication_search"/>
+            <field name="context">{'search_default_cette_semaine': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre première publication de bans
+                </p>
+                <p>
+                    Les publications de bans sont obligatoires avant tout mariage. 
+                    Trois publications espacées d'une semaine sont requises.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

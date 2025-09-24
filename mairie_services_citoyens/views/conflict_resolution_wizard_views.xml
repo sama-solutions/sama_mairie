@@ -1,0 +1,404 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Task 44: Vues pour l'assistant de résolution de conflits
+    Interface utilisateur pour résoudre manuellement les conflits
+    - Assistant interactif de résolution
+    - Comparaison visuelle des données
+    - Outils de fusion et validation
+    -->
+
+    <!-- ========== ASSISTANT PRINCIPAL DE RÉSOLUTION ========== -->
+
+    <!-- Vue Form de l'Assistant de Résolution -->
+    <record id="view_conflict_resolution_wizard_form" model="ir.ui.view">
+        <field name="name">conflict.resolution.wizard.form</field>
+        <field name="model">conflict.resolution.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Assistant de Résolution de Conflit">
+                <header>
+                    <button name="action_validate_resolution" type="object" string="Valider" class="btn-secondary" attrs="{'invisible': [('is_valid', '=', True)]}"/>
+                    <button name="action_apply_resolution" type="object" string="Appliquer la Résolution" class="btn-primary" attrs="{'invisible': [('is_valid', '=', False)]}"/>
+                    <button name="action_escalate" type="object" string="Escalader" class="btn-secondary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_analyze_conflict" type="object" class="oe_stat_button" icon="fa-search">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Analyser</span>
+                            </div>
+                        </button>
+                        <button name="action_auto_merge" type="object" class="oe_stat_button" icon="fa-magic">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Fusion Auto</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>Résolution de Conflit</h1>
+                        <h2><field name="conflict_id"/></h2>
+                    </div>
+
+                    <group>
+                        <group name="conflict_info" string="Informations du Conflit">
+                            <field name="task_id" readonly="1"/>
+                            <field name="conflict_type" readonly="1"/>
+                        </group>
+                        <group name="validation" string="Validation">
+                            <field name="is_valid" widget="boolean_toggle"/>
+                            <field name="validation_errors" attrs="{'invisible': [('validation_errors', '=', False)]}" widget="text"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Comparaison des Données" name="comparison">
+                            <group>
+                                <group name="source_data" string="Données Source">
+                                    <field name="source_data_display" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                    <button name="action_copy_source" type="object" string="Copier vers Personnalisées" class="btn-link"/>
+                                </group>
+                                <group name="target_data" string="Données Cible">
+                                    <field name="target_data_display" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                                    <button name="action_copy_target" type="object" string="Copier vers Personnalisées" class="btn-link"/>
+                                </group>
+                            </group>
+                            
+                            <group name="conflict_details" string="Détails du Conflit">
+                                <field name="conflict_details_display" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Stratégie de Résolution" name="resolution">
+                            <group>
+                                <field name="resolution_strategy" widget="radio"/>
+                            </group>
+
+                            <group name="manual_merge" string="Fusion Manuelle" attrs="{'invisible': [('resolution_strategy', '!=', 'manual_merge')]}">
+                                <field name="merged_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+
+                            <group name="custom_data_group" string="Données Personnalisées" attrs="{'invisible': [('resolution_strategy', '!=', 'custom_data')]}">
+                                <field name="custom_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+
+                            <group name="notes" string="Notes de Résolution">
+                                <field name="resolution_notes" nolabel="1"/>
+                            </group>
+                        </page>
+
+                        <page string="Aperçu du Résultat" name="preview">
+                            <group name="preview_group" string="Données Après Résolution">
+                                <field name="preview_data" widget="ace" options="{'mode': 'json'}" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== ASSISTANT DE COMPARAISON DÉTAILLÉE ========== -->
+
+    <!-- Vue Form de l'Assistant de Comparaison -->
+    <record id="view_conflict_comparison_wizard_form" model="ir.ui.view">
+        <field name="name">conflict.comparison.wizard.form</field>
+        <field name="model">conflict.comparison.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Comparaison Détaillée des Conflits">
+                <header>
+                    <button string="Fermer" class="btn-primary" special="cancel"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Comparaison Champ par Champ</h1>
+                        <h2><field name="task_id" readonly="1"/></h2>
+                    </div>
+
+                    <field name="field_comparisons" nolabel="1">
+                        <tree string="Comparaisons de Champs" decoration-danger="has_conflict==True" decoration-success="has_conflict==False" editable="bottom">
+                            <field name="field_name"/>
+                            <field name="source_value"/>
+                            <field name="target_value"/>
+                            <field name="has_conflict" widget="boolean_toggle"/>
+                            <field name="recommended_action"/>
+                            <field name="selected_value"/>
+                            <field name="custom_value" attrs="{'invisible': [('selected_value', '!=', 'custom')]}"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== ACTIONS POUR LES ASSISTANTS ========== -->
+
+    <!-- Action pour l'Assistant de Résolution -->
+    <record id="action_conflict_resolution_wizard" model="ir.actions.act_window">
+        <field name="name">Résoudre le Conflit</field>
+        <field name="res_model">conflict.resolution.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_conflict_resolution_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_task_id': active_id}</field>
+    </record>
+
+    <!-- Action pour l'Assistant de Comparaison -->
+    <record id="action_conflict_comparison_wizard" model="ir.actions.act_window">
+        <field name="name">Comparaison Détaillée</field>
+        <field name="res_model">conflict.comparison.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_conflict_comparison_wizard_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_task_id': active_id}</field>
+    </record>
+
+    <!-- ========== VUES AMÉLIORÉES POUR LES TÂCHES DE RÉSOLUTION ========== -->
+
+    <!-- Vue Form Améliorée des Tâches avec Boutons d'Assistant -->
+    <record id="view_conflict_resolution_task_form_enhanced" model="ir.ui.view">
+        <field name="name">conflict.resolution.task.form.enhanced</field>
+        <field name="model">conflict.resolution.task</field>
+        <field name="inherit_id" ref="view_conflict_resolution_task_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="%(action_conflict_resolution_wizard)d" type="action" class="oe_stat_button" icon="fa-cogs">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Assistant de Résolution</span>
+                    </div>
+                </button>
+                <button name="%(action_conflict_comparison_wizard)d" type="action" class="oe_stat_button" icon="fa-columns">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_text">Comparaison Détaillée</span>
+                    </div>
+                </button>
+            </div>
+        </field>
+    </record>
+
+    <!-- ========== VUES SPÉCIALISÉES POUR TYPES DE CONFLITS ========== -->
+
+    <!-- Vue pour Conflits de Données -->
+    <record id="view_data_mismatch_resolution" model="ir.ui.view">
+        <field name="name">data.mismatch.resolution</field>
+        <field name="model">conflict.resolution.wizard</field>
+        <field name="inherit_id" ref="view_conflict_resolution_wizard_form"/>
+        <field name="arch" type="xml">
+            <page name="comparison" position="after">
+                <page string="Analyse des Différences" name="data_analysis" attrs="{'invisible': [('conflict_type', '!=', 'data_mismatch')]}">
+                    <group string="Champs en Conflit">
+                        <div class="o_conflict_analysis">
+                            <p>Les champs suivants présentent des différences entre la source et la cible :</p>
+                            <ul class="o_conflict_fields">
+                                <li>Analysez chaque champ individuellement</li>
+                                <li>Utilisez la fusion automatique pour une première approche</li>
+                                <li>Vérifiez la cohérence des données avant validation</li>
+                            </ul>
+                        </div>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- Vue pour Conflits de Clé Dupliquée -->
+    <record id="view_duplicate_key_resolution" model="ir.ui.view">
+        <field name="name">duplicate.key.resolution</field>
+        <field name="model">conflict.resolution.wizard</field>
+        <field name="inherit_id" ref="view_conflict_resolution_wizard_form"/>
+        <field name="arch" type="xml">
+            <page name="comparison" position="after">
+                <page string="Gestion des Doublons" name="duplicate_analysis" attrs="{'invisible': [('conflict_type', '!=', 'duplicate_key')]}">
+                    <group string="Attention : Clé Dupliquée">
+                        <div class="alert alert-warning">
+                            <p><strong>⚠️ Conflit de Clé Unique Détecté</strong></p>
+                            <p>Ce conflit implique des champs qui doivent être uniques dans le système.</p>
+                            <p><strong>Actions recommandées :</strong></p>
+                            <ul>
+                                <li>Vérifiez s'il s'agit du même enregistrement (fusion)</li>
+                                <li>Ou si ce sont des enregistrements distincts (modification des clés)</li>
+                                <li>Consultez un superviseur si nécessaire</li>
+                            </ul>
+                        </div>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- Vue pour Conflits d'Intégrité Référentielle -->
+    <record id="view_referential_integrity_resolution" model="ir.ui.view">
+        <field name="name">referential.integrity.resolution</field>
+        <field name="model">conflict.resolution.wizard</field>
+        <field name="inherit_id" ref="view_conflict_resolution_wizard_form"/>
+        <field name="arch" type="xml">
+            <page name="comparison" position="after">
+                <page string="Intégrité Référentielle" name="integrity_analysis" attrs="{'invisible': [('conflict_type', '!=', 'referential_integrity')]}">
+                    <group string="Vérification des Références">
+                        <div class="alert alert-danger">
+                            <p><strong>🔗 Conflit d'Intégrité Référentielle</strong></p>
+                            <p>Ce conflit implique des références vers d'autres enregistrements qui peuvent ne pas exister.</p>
+                            <p><strong>Vérifications nécessaires :</strong></p>
+                            <ul>
+                                <li>Vérifiez que toutes les références existent</li>
+                                <li>Créez les enregistrements manquants si nécessaire</li>
+                                <li>Ou supprimez les références invalides</li>
+                            </ul>
+                        </div>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <!-- ========== STYLES CSS POUR LES ASSISTANTS ========== -->
+
+    <template id="conflict_resolution_styles">
+        <style>
+            .o_conflict_analysis {
+                padding: 15px;
+                background-color: #f8f9fa;
+                border-radius: 5px;
+                margin: 10px 0;
+            }
+            
+            .o_conflict_fields {
+                margin: 10px 0;
+                padding-left: 20px;
+            }
+            
+            .o_conflict_fields li {
+                margin: 5px 0;
+                color: #495057;
+            }
+            
+            .alert {
+                padding: 15px;
+                margin-bottom: 20px;
+                border: 1px solid transparent;
+                border-radius: 4px;
+            }
+            
+            .alert-warning {
+                color: #856404;
+                background-color: #fff3cd;
+                border-color: #ffeaa7;
+            }
+            
+            .alert-danger {
+                color: #721c24;
+                background-color: #f8d7da;
+                border-color: #f5c6cb;
+            }
+            
+            .o_field_widget.ace {
+                min-height: 200px;
+            }
+            
+            .btn-link {
+                padding: 2px 5px;
+                font-size: 12px;
+            }
+            
+            .o_stat_button {
+                margin: 2px;
+            }
+            
+            .o_wizard_header {
+                background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                color: white;
+                padding: 20px;
+                border-radius: 8px 8px 0 0;
+                margin-bottom: 20px;
+            }
+            
+            .o_wizard_step {
+                display: flex;
+                align-items: center;
+                margin-bottom: 10px;
+            }
+            
+            .o_step_number {
+                background: #007bff;
+                color: white;
+                border-radius: 50%;
+                width: 30px;
+                height: 30px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-right: 10px;
+                font-weight: bold;
+            }
+            
+            .o_step_title {
+                font-weight: 600;
+                color: #495057;
+            }
+            
+            .o_comparison_table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 15px 0;
+            }
+            
+            .o_comparison_table th,
+            .o_comparison_table td {
+                border: 1px solid #dee2e6;
+                padding: 8px 12px;
+                text-align: left;
+            }
+            
+            .o_comparison_table th {
+                background-color: #f8f9fa;
+                font-weight: 600;
+            }
+            
+            .o_conflict_row {
+                background-color: #fff5f5;
+            }
+            
+            .o_no_conflict_row {
+                background-color: #f0fff4;
+            }
+        </style>
+    </template>
+
+    <!-- ========== MENUS POUR LES OUTILS DE RÉSOLUTION ========== -->
+
+    <!-- Menu pour les Outils de Résolution -->
+    <menuitem id="menu_conflict_resolution_tools" name="Outils de Résolution" parent="menu_conflict_resolution" sequence="40"/>
+
+    <!-- ========== RAPPORTS ET STATISTIQUES ========== -->
+
+    <!-- Action pour Statistiques de Résolution -->
+    <record id="action_conflict_resolution_stats" model="ir.actions.server">
+        <field name="name">Statistiques de Résolution</field>
+        <field name="model_id" ref="model_conflict_resolution_task"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Générer des statistiques de résolution
+            stats = env['conflict.resolution.task'].get_resolution_statistics()
+            
+            message = f"""
+Statistiques de Résolution de Conflits:
+
+📊 Tâches Totales: {stats['total_tasks']}
+✅ Tâches Résolues: {stats['resolved_tasks']}
+⏳ Tâches en Attente: {stats['pending_tasks']}
+⚠️ Tâches en Retard: {stats['overdue_tasks']}
+
+📈 Taux de Résolution: {stats['resolution_rate']:.1f}%
+⏱️ Temps Moyen de Résolution: {stats['avg_resolution_time_hours']:.1f} heures
+            """
+            
+            raise UserError(message)
+        </field>
+    </record>
+
+    <menuitem id="menu_conflict_stats" name="Statistiques" parent="menu_conflict_resolution_tools" action="action_conflict_resolution_stats" sequence="10"/>
+
+</odoo>

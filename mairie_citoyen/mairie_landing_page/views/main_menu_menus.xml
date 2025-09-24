@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- ========================================= -->
+        <!-- ACTION CLIENT POUR LE MENU INTERNE      -->
+        <!-- ========================================= -->
+        
+        <!-- Définir l'action client pour la landing interne -->
+        <record id="action_mairie_landing_page" model="ir.actions.act_url">
+            <field name="name">Mairie – Landing</field>
+            <field name="type">ir.actions.act_url</field>
+            <field name="url">/mairie/landing</field>
+            <field name="target">self</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- MENU PRINCIPAL MAIRIE CITOYEN             -->
+        <!-- ========================================= -->
+        
+        <!-- Menu racine Mairie Citoyen -->
+        <menuitem id="menu_mairie_citoyen_root" 
+                  name="Mairie Citoyen" 
+                  action="action_mairie_dashboard" 
+                  sequence="1"
+                  groups="base.group_user"/>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS POUR LES COMPÉTENCES MUNICIPALES -->
+        <!-- ========================================= -->
+        
+        <!-- État Civil & Population -->
+        <record id="action_etat_civil_config" model="ir.actions.act_window">
+            <field name="name">Configuration État Civil</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('is_company', '=', False)]</field>
+            <field name="context">{'search_default_etat_civil': 1}</field>
+        </record>
+
+        <!-- Police & Sécurité -->
+        <record id="action_police_config" model="ir.actions.act_window">
+            <field name="name">Configuration Police</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="domain">[('is_company', '=', True)]</field>
+            <field name="context">{'search_default_police': 1}</field>
+        </record>
+
+        <!-- Services aux Citoyens -->
+        <record id="action_services_config" model="ir.actions.act_window">
+            <field name="name">Configuration Services Citoyens</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_services': 1}</field>
+        </record>
+
+        <!-- Gestion Interne -->
+        <record id="action_gestion_config" model="ir.actions.act_window">
+            <field name="name">Configuration Gestion Interne</field>
+            <field name="res_model">res.users</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS POUR LES COMPÉTENCES TRANSFÉRÉES -->
+        <!-- ========================================= -->
+        
+        <!-- 1. Urbanisme -->
+        <record id="action_urbanisme_config" model="ir.actions.act_window">
+            <field name="name">Configuration Urbanisme</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_urbanisme': 1}</field>
+        </record>
+
+        <!-- 2. Environnement -->
+        <record id="action_environnement_config" model="ir.actions.act_window">
+            <field name="name">Configuration Environnement</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_environnement': 1}</field>
+        </record>
+
+        <!-- 3. Santé & Social -->
+        <record id="action_sante_config" model="ir.actions.act_window">
+            <field name="name">Configuration Santé &amp; Social</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_sante': 1}</field>
+        </record>
+
+        <!-- 4. Éducation & Culture -->
+        <record id="action_education_config" model="ir.actions.act_window">
+            <field name="name">Configuration Éducation &amp; Culture</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_education': 1}</field>
+        </record>
+
+        <!-- 5. Développement Économique -->
+        <record id="action_dev_eco_config" model="ir.actions.act_window">
+            <field name="name">Configuration Développement Économique</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_dev_eco': 1}</field>
+        </record>
+
+        <!-- 6. Domaines & Forêts -->
+        <record id="action_domaines_config" model="ir.actions.act_window">
+            <field name="name">Configuration Domaines &amp; Forêts</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_domaines': 1}</field>
+        </record>
+
+        <!-- 7. Protection Civile -->
+        <record id="action_protection_config" model="ir.actions.act_window">
+            <field name="name">Configuration Protection Civile</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_protection': 1}</field>
+        </record>
+
+        <!-- 8. Assainissement -->
+        <record id="action_assainissement_config" model="ir.actions.act_window">
+            <field name="name">Configuration Assainissement</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_assainissement': 1}</field>
+        </record>
+
+        <!-- 9. Équipements -->
+        <record id="action_equipements_config" model="ir.actions.act_window">
+            <field name="name">Configuration Équipements</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_equipements': 1}</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- ACTIONS GÉNÉRIQUES POUR LES MODULES      -->
+        <!-- ========================================= -->
+        
+        <!-- Actions de fallback pour les modules non encore développés -->
+        <record id="action_module_en_developpement" model="ir.actions.act_window">
+            <field name="name">Module en Développement</field>
+            <field name="res_model">res.partner</field>
+            <field name="view_mode">list,form</field>
+            <field name="context">{'search_default_module_dev': 1}</field>
+        </record>
+
+        <!-- Action pour les rapports et statistiques -->
+        <record id="action_rapports_statistiques" model="ir.actions.act_window">
+            <field name="name">Rapports et Statistiques</field>
+            <field name="res_model">ir.actions.report</field>
+            <field name="view_mode">list,form</field>
+        </record>
+
+    </data>
+</odoo>

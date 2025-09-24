@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Types de Taxes -->
+        <record id="fiscalite_type_taxe_tree" model="ir.ui.view">
+            <field name="name">Types de Taxes Liste</field>
+            <field name="model">fiscalite.type.taxe</field>
+            <field name="arch" type="xml">
+                <tree string="Types de Taxes" multi_edit="1">
+                    <field name="sequence" widget="handle"/>
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="categorie" widget="badge"/>
+                    <field name="mode_calcul"/>
+                    <field name="integration_urbanisme" widget="boolean_toggle"/>
+                    <field name="periodicite"/>
+                    <field name="nb_avis_emis"/>
+                    <field name="montant_total_emis" widget="monetary"/>
+                    <field name="taux_recouvrement" widget="percentage"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Types de Taxes -->
+        <record id="fiscalite_type_taxe_form" model="ir.ui.view">
+            <field name="name">Type de Taxe Formulaire</field>
+            <field name="model">fiscalite.type.taxe</field>
+            <field name="arch" type="xml">
+                <form string="Type de Taxe">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_voir_avis_imposition" type="object" class="oe_stat_button" icon="fa-file-text">
+                                <field name="nb_avis_emis" widget="statinfo" string="Avis Emis"/>
+                            </button>
+                            <button name="action_voir_baremes" type="object" class="oe_stat_button" icon="fa-list">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_value">
+                                        <field name="bareme_ids" widget="statinfo" string="Baremes"/>
+                                    </span>
+                                </div>
+                            </button>
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la taxe..."/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="code"/>
+                                <field name="sequence"/>
+                                <field name="categorie"/>
+                                <field name="mode_calcul"/>
+                            </group>
+                            <group name="statistiques">
+                                <field name="montant_total_emis" widget="monetary"/>
+                                <field name="montant_total_recouvre" widget="monetary"/>
+                                <field name="taux_recouvrement" widget="percentage"/>
+                                <field name="bareme_actuel_id"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <field name="description" nolabel="1" placeholder="Description de la taxe..."/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Configuration" name="configuration">
+                                <group>
+                                    <group string="Periodicite">
+                                        <field name="periodicite"/>
+                                        <field name="jour_echeance"/>
+                                        <field name="mois_echeance" attrs="{'invisible': [('periodicite', '=', 'unique')]}"/>
+                                    </group>
+                                    <group string="Calcul">
+                                        <field name="formule_calcul" attrs="{'invisible': [('mode_calcul', '!=', 'formule')]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Integration Urbanisme" name="urbanisme">
+                                <group>
+                                    <group>
+                                        <field name="integration_urbanisme"/>
+                                        <field name="type_dossier_urbanisme" 
+                                               attrs="{'invisible': [('integration_urbanisme', '=', False)],
+                                                       'required': [('integration_urbanisme', '=', True)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Majorations" name="majorations">
+                                <group>
+                                    <group string="Configuration des Majorations">
+                                        <field name="majoration_active"/>
+                                        <field name="taux_majoration_1" attrs="{'invisible': [('majoration_active', '=', False)]}"/>
+                                        <field name="delai_majoration_1" attrs="{'invisible': [('majoration_active', '=', False)]}"/>
+                                        <field name="taux_majoration_2" attrs="{'invisible': [('majoration_active', '=', False)]}"/>
+                                        <field name="delai_majoration_2" attrs="{'invisible': [('majoration_active', '=', False)]}"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Baremes" name="baremes">
+                                <field name="bareme_ids">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="montant_fixe" widget="monetary"/>
+                                        <field name="taux_pourcentage"/>
+                                        <field name="montant_par_m2" widget="monetary"/>
+                                        <field name="active" widget="boolean_toggle"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Historique" name="historique">
+                                <field name="avis_imposition_ids" readonly="1">
+                                    <tree limit="20">
+                                        <field name="name"/>
+                                        <field name="contribuable_id"/>
+                                        <field name="date_emission"/>
+                                        <field name="montant_total" widget="monetary"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Types de Taxes -->
+        <record id="fiscalite_type_taxe_search" model="ir.ui.view">
+            <field name="name">Types de Taxes Recherche</field>
+            <field name="model">fiscalite.type.taxe</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Types de Taxes">
+                    <field name="name"/>
+                    <field name="code"/>
+                    
+                    <filter string="Actives" name="actives" domain="[('active', '=', True)]"/>
+                    <filter string="Integration Urbanisme" name="urbanisme" domain="[('integration_urbanisme', '=', True)]"/>
+                    <filter string="Avec Majorations" name="majorations" domain="[('majoration_active', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Foncieres" name="foncieres" domain="[('categorie', '=', 'fonciere')]"/>
+                    <filter string="Urbanisme" name="cat_urbanisme" domain="[('categorie', '=', 'urbanisme')]"/>
+                    <filter string="Professionnelles" name="professionnelles" domain="[('categorie', '=', 'professionnelle')]"/>
+                    <filter string="Services" name="services" domain="[('categorie', '=', 'service')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Categorie" name="group_categorie" context="{'group_by': 'categorie'}"/>
+                        <filter string="Mode de Calcul" name="group_mode" context="{'group_by': 'mode_calcul'}"/>
+                        <filter string="Periodicite" name="group_periodicite" context="{'group_by': 'periodicite'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Types de Taxes -->
+        <record id="action_fiscalite_type_taxe" model="ir.actions.act_window">
+            <field name="name">Types de Taxes</field>
+            <field name="res_model">fiscalite.type.taxe</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_actives': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premier type de taxe !
+                </p>
+                <p>
+                    Les types de taxes definissent les differentes categories d'impots municipaux :
+                    taxes foncieres, d'urbanisme, professionnelles, etc.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

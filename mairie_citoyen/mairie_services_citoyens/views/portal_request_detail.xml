@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_request_detail">
+    <t t-call="portal.portal_layout">
+      <div class="o_portal_my_home">
+        <h1>Détail de la demande</h1>
+        <div class="card">
+          <div class="card-body">
+            <div><strong>Référence:</strong> <t t-esc="request.name"/></div>
+            <div><strong>Type:</strong> <t t-esc="request.type_id.name"/></div>
+            <div><strong>Citoyen:</strong> <t t-esc="request.citoyen_id.name or '-'"/></div>
+            <div><strong>Statut:</strong> <span class="badge badge-info"><t t-esc="request.state"/></span></div>
+            <div class="mt-3">
+              <strong>Description:</strong>
+              <div class="border p-2"><t t-esc="request.description or '-'"/></div>
+            </div>
+          </div>
+        </div>
+        <h3 class="mt-4">Activités récentes</h3>
+        <t t-if="not messages">
+          <div class="text-muted">Aucune activité.</div>
+        </t>
+        <ul class="list-group" t-if="messages">
+          <li class="list-group-item" t-foreach="messages" t-as="m">
+            <div class="small text-muted"><t t-esc="m.date"/></div>
+            <div t-esc="m.body"/>
+          </li>
+        </ul>
+        <a href="/my/requests" class="btn btn-secondary mt-3">Retour</a>
+      </div>
+    </t>
+  </template>
+</odoo>

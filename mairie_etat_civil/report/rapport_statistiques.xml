@@ -1,0 +1,374 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Rapport Statistiques Démographiques -->
+        <record id="action_rapport_statistiques" model="ir.actions.report">
+            <field name="name">Rapport de Statistiques Démographiques</field>
+            <field name="model">etat_civil.statistique</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_etat_civil.rapport_statistiques_demographiques</field>
+            <field name="report_file">mairie_etat_civil.rapport_statistiques_demographiques</field>
+            <field name="binding_model_id" ref="model_etat_civil_statistique"/>
+            <field name="binding_type">report</field>
+        </record>
+        
+        <!-- Template Rapport Statistiques -->
+        <template id="rapport_statistiques_demographiques">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="stat">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- En-tête officiel -->
+                            <div class="text-center mb-4">
+                                <h2 class="text-uppercase">République du Sénégal</h2>
+                                <p class="mb-1">Un Peuple - Un But - Une Foi</p>
+                                <hr class="my-3"/>
+                                <h3 class="text-uppercase">Mairie de [Nom de la Commune]</h3>
+                                <h4 class="text-uppercase text-decoration-underline">Service de l'État Civil</h4>
+                            </div>
+                            
+                            <!-- Titre du rapport -->
+                            <div class="text-center my-4">
+                                <h2 class="text-uppercase text-decoration-underline">
+                                    <strong>Rapport de Statistiques Démographiques</strong>
+                                </h2>
+                                <h4><span t-field="stat.name"/></h4>
+                                <p>Période du <span t-field="stat.date_debut" t-options="{'widget': 'date'}"/> 
+                                   au <span t-field="stat.date_fin" t-options="{'widget': 'date'}"/></p>
+                            </div>
+                            
+                            <!-- Résumé exécutif -->
+                            <div class="mt-4">
+                                <h4 class="text-decoration-underline">Résumé Exécutif</h4>
+                                <div class="row">
+                                    <div class="col-3 text-center">
+                                        <div class="border p-3">
+                                            <h2 class="text-success"><span t-field="stat.nb_naissances"/></h2>
+                                            <p><strong>Naissances</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-3 text-center">
+                                        <div class="border p-3">
+                                            <h2 class="text-info"><span t-field="stat.nb_mariages"/></h2>
+                                            <p><strong>Mariages</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-3 text-center">
+                                        <div class="border p-3">
+                                            <h2 class="text-warning"><span t-field="stat.nb_deces"/></h2>
+                                            <p><strong>Décès</strong></p>
+                                        </div>
+                                    </div>
+                                    <div class="col-3 text-center">
+                                        <div class="border p-3">
+                                            <h2 class="text-primary"><span t-field="stat.solde_naturel"/></h2>
+                                            <p><strong>Solde Naturel</strong></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Détail des naissances -->
+                            <t t-if="stat.inclure_naissances">
+                                <div class="mt-4">
+                                    <h4 class="text-decoration-underline">Naissances</h4>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr class="table-light">
+                                                        <th>Indicateur</th>
+                                                        <th class="text-center">Valeur</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Total des naissances</td>
+                                                        <td class="text-center"><span t-field="stat.nb_naissances"/></td>
+                                                    </tr>
+                                                    <t t-if="stat.detail_par_sexe">
+                                                        <tr>
+                                                            <td>Naissances masculines</td>
+                                                            <td class="text-center"><span t-field="stat.nb_naissances_masculines"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Naissances féminines</td>
+                                                            <td class="text-center"><span t-field="stat.nb_naissances_feminines"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Ratio de masculinité</td>
+                                                            <td class="text-center"><span t-field="stat.ratio_masculinite"/>%</td>
+                                                        </tr>
+                                                    </t>
+                                                    <tr>
+                                                        <td>Naissances multiples</td>
+                                                        <td class="text-center"><span t-field="stat.nb_naissances_multiples"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Délai moyen de déclaration</td>
+                                                        <td class="text-center"><span t-field="stat.delai_moyen_declaration"/> jours</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-6">
+                                            <t t-if="stat.detail_par_lieu">
+                                                <h6>Répartition par lieu de naissance</h6>
+                                                <!-- Ici on pourrait ajouter un graphique ou tableau détaillé -->
+                                                <p class="text-muted">Détail disponible dans les données annexes</p>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            
+                            <!-- Détail des mariages -->
+                            <t t-if="stat.inclure_mariages">
+                                <div class="mt-4">
+                                    <h4 class="text-decoration-underline">Mariages</h4>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr class="table-light">
+                                                        <th>Indicateur</th>
+                                                        <th class="text-center">Valeur</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Total des mariages</td>
+                                                        <td class="text-center"><span t-field="stat.nb_mariages"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Âge moyen des époux</td>
+                                                        <td class="text-center"><span t-field="stat.age_moyen_epoux"/> ans</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Âge moyen des épouses</td>
+                                                        <td class="text-center"><span t-field="stat.age_moyen_epouse"/> ans</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Mariages avec contrat</td>
+                                                        <td class="text-center"><span t-field="stat.nb_mariages_avec_contrat"/></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-6">
+                                            <h6>Répartition par régime matrimonial</h6>
+                                            <table class="table table-sm">
+                                                <tr>
+                                                    <td>Communauté de biens</td>
+                                                    <td class="text-center"><span t-field="stat.nb_regime_communaute"/></td>
+                                                </tr>
+                                                <tr>
+                                                    <td>Séparation de biens</td>
+                                                    <td class="text-center"><span t-field="stat.nb_regime_separation"/></td>
+                                                </tr>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            
+                            <!-- Détail des décès -->
+                            <t t-if="stat.inclure_deces">
+                                <div class="mt-4">
+                                    <h4 class="text-decoration-underline">Décès</h4>
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <table class="table table-bordered">
+                                                <thead>
+                                                    <tr class="table-light">
+                                                        <th>Indicateur</th>
+                                                        <th class="text-center">Valeur</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>Total des décès</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces"/></td>
+                                                    </tr>
+                                                    <t t-if="stat.detail_par_sexe">
+                                                        <tr>
+                                                            <td>Décès masculins</td>
+                                                            <td class="text-center"><span t-field="stat.nb_deces_masculins"/></td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Décès féminins</td>
+                                                            <td class="text-center"><span t-field="stat.nb_deces_feminins"/></td>
+                                                        </tr>
+                                                    </t>
+                                                    <tr>
+                                                        <td>Âge moyen au décès</td>
+                                                        <td class="text-center"><span t-field="stat.age_moyen_deces"/> ans</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Décès de causes naturelles</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_naturels"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>Morts violentes</td>
+                                                        <td class="text-center"><span t-field="stat.nb_morts_violentes"/></td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                        <div class="col-6">
+                                            <t t-if="stat.detail_par_age">
+                                                <h6>Répartition par tranche d'âge</h6>
+                                                <table class="table table-sm">
+                                                    <tr>
+                                                        <td>0-1 an</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_0_1_an"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>1-5 ans</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_1_5_ans"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>5-15 ans</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_5_15_ans"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>15-60 ans</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_15_60_ans"/></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>60+ ans</td>
+                                                        <td class="text-center"><span t-field="stat.nb_deces_60_plus_ans"/></td>
+                                                    </tr>
+                                                </table>
+                                            </t>
+                                        </div>
+                                    </div>
+                                </div>
+                            </t>
+                            
+                            <!-- Évolution mensuelle -->
+                            <t t-if="stat.detail_par_mois">
+                                <div class="mt-4">
+                                    <h4 class="text-decoration-underline">Évolution Mensuelle</h4>
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr class="table-light">
+                                                <th>Mois</th>
+                                                <th class="text-center">Naissances</th>
+                                                <th class="text-center">Mariages</th>
+                                                <th class="text-center">Décès</th>
+                                                <th class="text-center">Solde</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <!-- Ici on pourrait itérer sur les données mensuelles -->
+                                            <tr>
+                                                <td colspan="5" class="text-center text-muted">
+                                                    Données détaillées disponibles dans le système
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                            
+                            <!-- Comparaison avec période précédente -->
+                            <t t-if="stat.comparer_periode_precedente">
+                                <div class="mt-4">
+                                    <h4 class="text-decoration-underline">Comparaison avec la Période Précédente</h4>
+                                    <table class="table table-bordered">
+                                        <thead>
+                                            <tr class="table-light">
+                                                <th>Indicateur</th>
+                                                <th class="text-center">Période Actuelle</th>
+                                                <th class="text-center">Période Précédente</th>
+                                                <th class="text-center">Évolution</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Naissances</td>
+                                                <td class="text-center"><span t-field="stat.nb_naissances"/></td>
+                                                <td class="text-center"><span t-field="stat.nb_naissances_precedent"/></td>
+                                                <td class="text-center">
+                                                    <span t-field="stat.evolution_naissances"/>%
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Mariages</td>
+                                                <td class="text-center"><span t-field="stat.nb_mariages"/></td>
+                                                <td class="text-center"><span t-field="stat.nb_mariages_precedent"/></td>
+                                                <td class="text-center">
+                                                    <span t-field="stat.evolution_mariages"/>%
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Décès</td>
+                                                <td class="text-center"><span t-field="stat.nb_deces"/></td>
+                                                <td class="text-center"><span t-field="stat.nb_deces_precedent"/></td>
+                                                <td class="text-center">
+                                                    <span t-field="stat.evolution_deces"/>%
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+                            
+                            <!-- Observations et recommandations -->
+                            <div class="mt-4">
+                                <h4 class="text-decoration-underline">Observations</h4>
+                                <t t-if="stat.observations">
+                                    <p t-field="stat.observations"/>
+                                </t>
+                                <t t-else="">
+                                    <ul>
+                                        <li>Le solde naturel de la population est de <strong><span t-field="stat.solde_naturel"/></strong> personnes.</li>
+                                        <t t-if="stat.nb_naissances > stat.nb_deces">
+                                            <li>La population présente une croissance naturelle positive.</li>
+                                        </t>
+                                        <t t-if="stat.delai_moyen_declaration > 15">
+                                            <li>Le délai moyen de déclaration des naissances (<span t-field="stat.delai_moyen_declaration"/> jours) 
+                                                dépasse les recommandations. Une sensibilisation est nécessaire.</li>
+                                        </t>
+                                    </ul>
+                                </t>
+                            </div>
+                            
+                            <!-- Pied de page -->
+                            <div class="row mt-5">
+                                <div class="col-6">
+                                    <p>
+                                        <strong>Rapport généré le :</strong> 
+                                        <span t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y à %H:%M')"/>
+                                    </p>
+                                    <p>
+                                        <strong>Période d'analyse :</strong> 
+                                        <span t-field="stat.type_periode"/>
+                                    </p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p><strong>L'Officier de l'État Civil</strong></p>
+                                    <br/><br/>
+                                    <p class="text-decoration-underline">
+                                        [Nom et signature]
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <!-- Note de confidentialité -->
+                            <div class="text-center mt-4">
+                                <p class="small text-muted">
+                                    Document officiel - République du Sénégal<br/>
+                                    Statistiques établies conformément aux dispositions légales en vigueur
+                                </p>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+        
+    </data>
+</odoo>

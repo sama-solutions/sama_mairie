@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Formulaire Assistant Export Donnees -->
+        <record id="wizard_export_donnees_form" model="ir.ui.view">
+            <field name="name">Assistant Export Donnees</field>
+            <field name="model">fiscalite.wizard.export.donnees</field>
+            <field name="arch" type="xml">
+                <form string="Export de Donnees Fiscales">
+                    <header>
+                        <button name="action_exporter" type="object" string="Lancer Export" 
+                                class="btn-primary" icon="fa-download"/>
+                        <button name="action_telecharger" type="object" string="Telecharger" 
+                                class="btn-success" icon="fa-file-o"
+                                attrs="{'invisible': [('fichier_export', '=', False)]}"/>
+                        <button name="action_fermer" type="object" string="Fermer" 
+                                class="btn-default" icon="fa-times"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <i class="fa fa-download"/> Assistant d'Export de Donnees
+                            </h1>
+                        </div>
+                        
+                        <notebook>
+                            <page string="Configuration Export" name="configuration">
+                                <group>
+                                    <group string="Type et Format">
+                                        <field name="type_export"/>
+                                        <field name="format_export"/>
+                                    </group>
+                                    <group string="Periode" 
+                                           attrs="{'invisible': [('type_export', '=', 'contribuables')]}">
+                                        <field name="utiliser_periode"/>
+                                        <field name="date_debut" 
+                                               attrs="{'invisible': [('utiliser_periode', '=', False)]}"/>
+                                        <field name="date_fin" 
+                                               attrs="{'invisible': [('utiliser_periode', '=', False)]}"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Filtres">
+                                    <group>
+                                        <field name="categorie_contribuable" 
+                                               attrs="{'invisible': [('type_export', 'not in', ['contribuables', 'avis_imposition'])]}"/>
+                                        <field name="zone_ids" widget="many2many_tags"
+                                               attrs="{'invisible': [('type_export', 'not in', ['contribuables', 'avis_imposition'])]}"/>
+                                    </group>
+                                    <group>
+                                        <field name="type_taxe_ids" widget="many2many_tags"
+                                               attrs="{'invisible': [('type_export', 'not in', ['avis_imposition', 'paiements', 'statistiques'])]}"/>
+                                        <field name="state_avis" 
+                                               attrs="{'invisible': [('type_export', '!=', 'avis_imposition')]}"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Options">
+                                    <group>
+                                        <field name="inclure_details"/>
+                                        <field name="inclure_totaux"/>
+                                    </group>
+                                    <group>
+                                        <field name="grouper_par_zone"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Resultats" name="resultats" 
+                                  attrs="{'invisible': [('fichier_export', '=', False)]}">
+                                <group>
+                                    <group string="Fichier Genere">
+                                        <field name="nom_fichier"/>
+                                        <field name="nb_enregistrements"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Message de Resultat" 
+                                       attrs="{'invisible': [('message_resultat', '=', False)]}">
+                                    <field name="message_resultat" nolabel="1" readonly="1"/>
+                                </group>
+                                
+                                <div class="alert alert-success" role="alert" 
+                                     attrs="{'invisible': [('fichier_export', '=', False)]}">
+                                    <strong>Export termine !</strong> 
+                                    Cliquez sur "Telecharger" pour recuperer le fichier.
+                                </div>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action Assistant Export Donnees -->
+        <record id="action_wizard_export_donnees" model="ir.actions.act_window">
+            <field name="name">Exporter des Donnees</field>
+            <field name="res_model">fiscalite.wizard.export.donnees</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+        
+    </data>
+</odoo>

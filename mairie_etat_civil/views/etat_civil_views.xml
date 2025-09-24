@@ -1,0 +1,227 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ========================================= -->
+        <!-- VUES POUR ACTES D'ÉTAT CIVIL             -->
+        <!-- ========================================= -->
+
+        <!-- Vue Liste -->
+        <record id="view_etat_civil_acte_tree" model="ir.ui.view">
+            <field name="name">mairie.etat_civil.acte.tree</field>
+            <field name="model">mairie.etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <tree string="Actes d'État Civil" multi_edit="1" sticky_header="1">
+                    <field name="name"/>
+                    <field name="type_acte"/>
+                    <field name="date_acte"/>
+                    <field name="nom_complet"/>
+                    <field name="lieu_evenement"/>
+                    <field name="officier_etat_civil"/>
+                    <field name="state" widget="badge" 
+                           decoration-info="state == 'draft'"
+                           decoration-warning="state == 'confirmed'"
+                           decoration-success="state == 'registered'"
+                           decoration-muted="state == 'archived'"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Formulaire -->
+        <record id="view_etat_civil_acte_form" model="ir.ui.view">
+            <field name="name">mairie.etat_civil.acte.form</field>
+            <field name="model">mairie.etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <form string="Acte d'État Civil">
+                    <header>
+                        <button name="action_confirm" type="object" string="Confirmer" 
+                                class="btn-primary" states="draft"/>
+                        <button name="action_register" type="object" string="Enregistrer" 
+                                class="btn-primary" states="confirmed"/>
+                        <button name="action_archive" type="object" string="Archiver" 
+                                class="btn-secondary" states="registered"/>
+                        <button name="action_reset_to_draft" type="object" string="Remettre en brouillon" 
+                                class="btn-secondary" states="confirmed,registered"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,registered,archived"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="acte_info">
+                                <field name="type_acte" required="1"/>
+                                <field name="date_acte" required="1"/>
+                                <field name="date_evenement" required="1"/>
+                                <field name="lieu_evenement" required="1"/>
+                                <field name="citoyen_id"/>
+                            </group>
+                            <group name="registre_info">
+                                <field name="registre_numero"/>
+                                <field name="page_numero"/>
+                                <field name="officier_etat_civil"/>
+                                <field name="age_evenement" readonly="1"/>
+                            </group>
+                        </group>
+
+                        <notebook>
+                            <page string="Personne Concernée" name="personne">
+                                <group>
+                                    <group>
+                                        <field name="nom_personne" required="1"/>
+                                        <field name="prenom_personne" required="1"/>
+                                        <field name="sexe"/>
+                                    </group>
+                                    <group>
+                                        <field name="nom_complet" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Parents" name="parents" attrs="{'invisible': [('type_acte', 'not in', ['naissance', 'reconnaissance'])]}">
+                                <group>
+                                    <group string="Père">
+                                        <field name="nom_pere"/>
+                                        <field name="prenom_pere"/>
+                                        <field name="profession_pere"/>
+                                    </group>
+                                    <group string="Mère">
+                                        <field name="nom_mere"/>
+                                        <field name="prenom_mere"/>
+                                        <field name="profession_mere"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Conjoint" name="conjoint" attrs="{'invisible': [('type_acte', '!=', 'mariage')]}">
+                                <group>
+                                    <field name="nom_conjoint"/>
+                                    <field name="prenom_conjoint"/>
+                                </group>
+                            </page>
+
+                            <page string="Témoins" name="temoins">
+                                <group>
+                                    <group string="Témoin 1">
+                                        <field name="temoin1_nom"/>
+                                        <field name="temoin1_prenom"/>
+                                        <field name="temoin1_profession"/>
+                                    </group>
+                                    <group string="Témoin 2">
+                                        <field name="temoin2_nom"/>
+                                        <field name="temoin2_prenom"/>
+                                        <field name="temoin2_profession"/>
+                                    </group>
+                                </group>
+                            </page>
+
+                            <page string="Observations" name="observations">
+                                <field name="observations" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue Kanban -->
+        <record id="view_etat_civil_acte_kanban" model="ir.ui.view">
+            <field name="name">mairie.etat_civil.acte.kanban</field>
+            <field name="model">mairie.etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="type_acte" class="o_kanban_small_column">
+                    <field name="name"/>
+                    <field name="type_acte"/>
+                    <field name="nom_complet"/>
+                    <field name="date_acte"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                        </div>
+                                        <span class="badge badge-pill" t-attf-class="badge-#{record.state.raw_value == 'draft' ? 'secondary' : record.state.raw_value == 'confirmed' ? 'warning' : record.state.raw_value == 'registered' ? 'success' : 'dark'}">
+                                            <field name="state"/>
+                                        </span>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="nom_complet"/>
+                                        <br/>
+                                        <i class="fa fa-calendar"/> <field name="date_acte"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue Recherche -->
+        <record id="view_etat_civil_acte_search" model="ir.ui.view">
+            <field name="name">mairie.etat_civil.acte.search</field>
+            <field name="model">mairie.etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Actes">
+                    <field name="name" string="Numéro d'acte"/>
+                    <field name="nom_personne" string="Nom"/>
+                    <field name="prenom_personne" string="Prénom"/>
+                    <field name="nom_complet" string="Nom complet"/>
+                    <field name="lieu_evenement" string="Lieu"/>
+                    
+                    <filter string="Brouillons" name="draft" domain="[('state', '=', 'draft')]"/>
+                    <filter string="Confirmés" name="confirmed" domain="[('state', '=', 'confirmed')]"/>
+                    <filter string="Enregistrés" name="registered" domain="[('state', '=', 'registered')]"/>
+                    
+                    <separator/>
+                    <filter string="Naissances" name="naissance" domain="[('type_acte', '=', 'naissance')]"/>
+                    <filter string="Mariages" name="mariage" domain="[('type_acte', '=', 'mariage')]"/>
+                    <filter string="Décès" name="deces" domain="[('type_acte', '=', 'deces')]"/>
+                    
+                    <separator/>
+                    <filter string="Cette année" name="this_year" 
+                            domain="[('date_acte', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    <filter string="Ce mois" name="this_month" 
+                            domain="[('date_acte', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type d'acte" name="group_type" context="{'group_by': 'type_acte'}"/>
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Mois" name="group_month" context="{'group_by': 'date_acte:month'}"/>
+                        <filter string="Officier" name="group_officier" context="{'group_by': 'officier_etat_civil'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Action principale -->
+        <record id="action_etat_civil_acte" model="ir.actions.act_window">
+            <field name="name">Actes d'État Civil</field>
+            <field name="res_model">mairie.etat_civil.acte</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="search_view_id" ref="view_etat_civil_acte_search"/>
+            <field name="context">{'search_default_this_year': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouvel acte d'état civil
+                </p>
+                <p>
+                    Gérez les actes de naissance, mariage, décès et autres actes d'état civil.
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

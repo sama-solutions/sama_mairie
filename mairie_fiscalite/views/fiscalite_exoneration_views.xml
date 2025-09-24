@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Exonerations -->
+        <record id="fiscalite_exoneration_tree" model="ir.ui.view">
+            <field name="name">Exonerations Liste</field>
+            <field name="model">fiscalite.exoneration</field>
+            <field name="arch" type="xml">
+                <tree string="Exonerations" multi_edit="1"
+                      decoration-success="est_valide"
+                      decoration-warning="state == 'en_cours'"
+                      decoration-muted="state in ['expiree', 'annulee']">
+                    <field name="numero_exoneration"/>
+                    <field name="name"/>
+                    <field name="contribuable_id"/>
+                    <field name="type_exoneration"/>
+                    <field name="motif_exoneration"/>
+                    <field name="pourcentage_exoneration"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="montant_total_exonere" widget="monetary"/>
+                    <field name="est_valide" widget="boolean_toggle"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state == 'validee'"
+                           decoration-warning="state in ['brouillon', 'en_cours']"
+                           decoration-muted="state in ['expiree', 'annulee']"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Exonerations -->
+        <record id="fiscalite_exoneration_form" model="ir.ui.view">
+            <field name="name">Exoneration Formulaire</field>
+            <field name="model">fiscalite.exoneration</field>
+            <field name="arch" type="xml">
+                <form string="Exoneration">
+                    <header>
+                        <button name="action_valider" type="object" string="Valider" 
+                                class="btn-primary" attrs="{'invisible': [('state', '!=', 'brouillon')]}"/>
+                        <button name="action_renouveler" type="object" string="Renouveler" 
+                                class="btn-info" attrs="{'invisible': [('state', '!=', 'expiree')]}"/>
+                        <button name="action_annuler" type="object" string="Annuler" 
+                                attrs="{'invisible': [('state', 'in', ['annulee', 'expiree'])]}"/>
+                        <field name="state" widget="statusbar" statusbar_visible="brouillon,validee,expiree"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <field name="display_name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="numero_exoneration" readonly="1"/>
+                                <field name="name" required="1"/>
+                                <field name="contribuable_id" required="1"/>
+                                <field name="est_valide" readonly="1"/>
+                            </group>
+                            <group name="type">
+                                <field name="type_exoneration"/>
+                                <field name="motif_exoneration"/>
+                                <field name="pourcentage_exoneration"/>
+                                <field name="montant_maximum" widget="monetary"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <group name="periode" string="Periode de Validite">
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                                <field name="duree_validite" readonly="1"/>
+                            </group>
+                            <group name="montants" string="Montants">
+                                <field name="montant_total_exonere" widget="monetary" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Taxes Concernees" name="taxes">
+                                <group>
+                                    <field name="toutes_taxes"/>
+                                </group>
+                                <field name="taxes_concernees" attrs="{'invisible': [('toutes_taxes', '=', True)]}">
+                                    <tree>
+                                        <field name="code"/>
+                                        <field name="name"/>
+                                        <field name="categorie"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Documents Justificatifs" name="documents">
+                                <group>
+                                    <group string="Decision">
+                                        <field name="reference_decision"/>
+                                        <field name="autorite_accordant"/>
+                                        <field name="date_decision"/>
+                                    </group>
+                                    <group string="Suivi">
+                                        <field name="date_creation" readonly="1"/>
+                                        <field name="user_creation_id" readonly="1"/>
+                                        <field name="date_validation" readonly="1"/>
+                                        <field name="user_validation_id" readonly="1"/>
+                                    </group>
+                                </group>
+                                <group>
+                                    <field name="document_justificatif" filename="nom_document"/>
+                                    <field name="nom_document" invisible="1"/>
+                                </group>
+                            </page>
+                            
+                            <page string="Notes" name="notes">
+                                <group>
+                                    <field name="notes" nolabel="1" placeholder="Notes et commentaires..."/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action Exonerations -->
+        <record id="action_fiscalite_exoneration" model="ir.actions.act_window">
+            <field name="name">Exonerations</field>
+            <field name="res_model">fiscalite.exoneration</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">{'search_default_actives': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premiere exoneration !
+                </p>
+                <p>
+                    Les exonerations permettent de reduire ou supprimer certaines taxes
+                    pour des contribuables eligibles selon la reglementation.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

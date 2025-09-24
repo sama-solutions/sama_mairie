@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Mentions -->
+        <record id="view_etat_civil_mention_tree" model="ir.ui.view">
+            <field name="name">etat_civil.mention.tree</field>
+            <field name="model">etat_civil.mention</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="state=='valide'" decoration-muted="state=='annule'">
+                    <field name="name"/>
+                    <field name="type_mention"/>
+                    <field name="acte_id"/>
+                    <field name="date_mention"/>
+                    <field name="contenu"/>
+                    <field name="agent_id"/>
+                    <field name="autorite_competente"/>
+                    <field name="state" widget="badge" 
+                           decoration-success="state=='valide'" 
+                           decoration-warning="state=='brouillon'"
+                           decoration-danger="state=='annule'"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Mention -->
+        <record id="view_etat_civil_mention_form" model="ir.ui.view">
+            <field name="name">etat_civil.mention.form</field>
+            <field name="model">etat_civil.mention</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_valider" type="object" string="Valider" 
+                                class="btn-primary" states="brouillon" 
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                        <button name="action_annuler" type="object" string="Annuler" 
+                                states="brouillon,valide" 
+                                groups="mairie_etat_civil.group_etat_civil_manager"/>
+                        <button name="action_generer_contenu_automatique" type="object" string="Générer Contenu" 
+                                states="brouillon" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <field name="state" widget="statusbar" statusbar_visible="brouillon,valide"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_generer_contenu_automatique" type="object" 
+                                    class="oe_stat_button" icon="fa-magic"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Auto-Générer</span>
+                                </div>
+                            </button>
+                            <button name="action_imprimer_mention" type="object" 
+                                    class="oe_stat_button" icon="fa-print"
+                                    states="valide">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Imprimer</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                            <h2>
+                                <field name="type_mention" widget="badge"/>
+                            </h2>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="acte_id" required="1"/>
+                                <field name="type_mention" required="1"/>
+                                <field name="date_mention" required="1"/>
+                                <field name="agent_id" required="1"/>
+                                <field name="autorite_competente"/>
+                            </group>
+                            <group name="reference_info">
+                                <field name="acte_reference_id"/>
+                                <field name="reference_externe"/>
+                                <field name="numero_jugement"/>
+                                <field name="tribunal"/>
+                                <field name="date_jugement"/>
+                            </group>
+                        </group>
+                        
+                        <!-- Champs spécifiques selon le type de mention -->
+                        <group string="Informations Spécifiques">
+                            <group name="mariage_info" attrs="{'invisible': [('type_mention', '!=', 'mariage')]}">
+                                <field name="conjoint_id"/>
+                                <field name="date_mariage"/>
+                                <field name="lieu_mariage"/>
+                            </group>
+                            <group name="divorce_info" attrs="{'invisible': [('type_mention', '!=', 'divorce')]}">
+                                <field name="date_divorce"/>
+                                <field name="type_divorce"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Informations Spécifiques (suite)">
+                            <group name="deces_info" attrs="{'invisible': [('type_mention', '!=', 'deces')]}">
+                                <field name="date_deces"/>
+                                <field name="lieu_deces"/>
+                            </group>
+                            <group name="adoption_info" attrs="{'invisible': [('type_mention', '!=', 'adoption')]}">
+                                <field name="adoptant_ids" widget="many2many_tags"/>
+                                <field name="type_adoption"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Reconnaissance" attrs="{'invisible': [('type_mention', '!=', 'reconnaissance')]}">
+                            <group>
+                                <field name="parent_reconnaissant_id"/>
+                                <field name="date_reconnaissance"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Rectification" attrs="{'invisible': [('type_mention', '!=', 'rectification')]}">
+                            <group>
+                                <field name="ancien_contenu"/>
+                                <field name="nouveau_contenu"/>
+                            </group>
+                            <group>
+                                <field name="motif_rectification"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Validation" states="valide">
+                            <group>
+                                <field name="validee_par_id" readonly="1"/>
+                                <field name="date_validation" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Contenu de la Mention" name="contenu">
+                                <field name="contenu" placeholder="Saisir le contenu complet de la mention marginale..." required="1"/>
+                            </page>
+                            
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations particulières sur cette mention..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Mentions -->
+        <record id="view_etat_civil_mention_search" model="ir.ui.view">
+            <field name="name">etat_civil.mention.search</field>
+            <field name="model">etat_civil.mention</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name" string="Référence"/>
+                    <field name="acte_id" string="Acte"/>
+                    <field name="contenu" string="Contenu"/>
+                    <field name="agent_id" string="Agent"/>
+                    
+                    <filter string="Brouillons" name="brouillon" domain="[('state', '=', 'brouillon')]"/>
+                    <filter string="Validées" name="valide" domain="[('state', '=', 'valide')]"/>
+                    <filter string="Annulées" name="annule" domain="[('state', '=', 'annule')]"/>
+                    
+                    <separator/>
+                    <filter string="Mariage" name="mariage" domain="[('type_mention', '=', 'mariage')]"/>
+                    <filter string="Divorce" name="divorce" domain="[('type_mention', '=', 'divorce')]"/>
+                    <filter string="Décès" name="deces" domain="[('type_mention', '=', 'deces')]"/>
+                    <filter string="Adoption" name="adoption" domain="[('type_mention', '=', 'adoption')]"/>
+                    <filter string="Reconnaissance" name="reconnaissance" domain="[('type_mention', '=', 'reconnaissance')]"/>
+                    <filter string="Rectification" name="rectification" domain="[('type_mention', '=', 'rectification')]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Année" name="cette_annee" 
+                            domain="[('date_mention', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_mention', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <separator/>
+                    <filter string="Mes Mentions" name="mes_mentions" domain="[('agent_id', '=', uid)]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type de Mention" name="group_type" context="{'group_by': 'type_mention'}"/>
+                        <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Agent" name="group_agent" context="{'group_by': 'agent_id'}"/>
+                        <filter string="Autorité" name="group_autorite" context="{'group_by': 'autorite_competente'}"/>
+                        <filter string="Date de Mention" name="group_date" context="{'group_by': 'date_mention:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Mentions -->
+        <record id="action_etat_civil_mention_tree" model="ir.actions.act_window">
+            <field name="name">Mentions Marginales</field>
+            <field name="res_model">etat_civil.mention</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_mention_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_mention_search"/>
+            <field name="context">{'search_default_cette_annee': 1, 'search_default_valide': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre première mention marginale
+                </p>
+                <p>
+                    Les mentions marginales permettent d'ajouter des informations importantes 
+                    sur les actes d'état civil (mariage, divorce, décès, etc.).
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Template Email Émission Avis -->
+        <record id="email_template_avis_emission" model="mail.template">
+            <field name="name">Fiscalité: Émission d'Avis d'Imposition</field>
+            <field name="model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="subject">Avis d'Imposition ${object.name} - ${object.type_taxe_id.name}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.contribuable_id.email_fiscal or object.contribuable_id.email}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Bonjour ${object.contribuable_id.name},</p>
+    
+    <p>Nous vous informons qu'un avis d'imposition a été émis à votre nom :</p>
+    
+    <table border="1" style="border-collapse: collapse; width: 100%; margin: 20px 0;">
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Numéro d'Avis</strong></td>
+            <td style="padding: 8px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Type de Taxe</strong></td>
+            <td style="padding: 8px;">${object.type_taxe_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Date d'Émission</strong></td>
+            <td style="padding: 8px;">${format_date(object.date_emission)}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Date d'Échéance</strong></td>
+            <td style="padding: 8px;">${format_date(object.date_echeance)}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Montant à Payer</strong></td>
+            <td style="padding: 8px; font-weight: bold; color: #d9534f;">${format_amount(object.montant_total, object.company_id.currency_id)} FCFA</td>
+        </tr>
+    </table>
+    
+    <p><strong>Important :</strong> Ce montant doit être payé avant le ${format_date(object.date_echeance)} pour éviter les majorations de retard.</p>
+    
+    <p>Vous pouvez effectuer votre paiement :</p>
+    <ul>
+        <li>Directement à la mairie aux heures d'ouverture</li>
+        <li>Par virement bancaire (nous contacter pour les coordonnées)</li>
+        <li>Par mobile money (nous contacter pour les modalités)</li>
+    </ul>
+    
+    <p>Pour toute question concernant cet avis, n'hésitez pas à nous contacter.</p>
+    
+    <p>Cordialement,<br/>
+    Le Service Fiscal<br/>
+    ${object.company_id.name}</p>
+    
+    <hr/>
+    <p style="font-size: 12px; color: #666;">
+        Cet email a été envoyé automatiquement, merci de ne pas y répondre directement.
+        Pour toute question, contactez-nous au ${object.company_id.phone or 'numéro non renseigné'}.
+    </p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Template Email Quittance Paiement -->
+        <record id="email_template_quittance_paiement" model="mail.template">
+            <field name="name">Fiscalité: Quittance de Paiement</field>
+            <field name="model_id" ref="model_fiscalite_paiement"/>
+            <field name="subject">Quittance de Paiement ${object.name}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.contribuable_id.email_fiscal or object.contribuable_id.email}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Bonjour ${object.contribuable_id.name},</p>
+    
+    <p>Nous accusons réception de votre paiement et vous remercions.</p>
+    
+    <table border="1" style="border-collapse: collapse; width: 100%; margin: 20px 0;">
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Numéro de Quittance</strong></td>
+            <td style="padding: 8px;">${object.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Avis d'Imposition</strong></td>
+            <td style="padding: 8px;">${object.numero_avis}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Type de Taxe</strong></td>
+            <td style="padding: 8px;">${object.type_taxe_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Date de Paiement</strong></td>
+            <td style="padding: 8px;">${format_date(object.date_paiement)}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Montant Payé</strong></td>
+            <td style="padding: 8px; font-weight: bold; color: #5cb85c;">${format_amount(object.montant, object.company_id.currency_id)} FCFA</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Mode de Paiement</strong></td>
+            <td style="padding: 8px;">${dict(object._fields['mode_paiement'].selection)[object.mode_paiement]}</td>
+        </tr>
+        % if object.reference_paiement:
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Référence</strong></td>
+            <td style="padding: 8px;">${object.reference_paiement}</td>
+        </tr>
+        % endif
+    </table>
+    
+    % if object.est_paiement_complet:
+    <p style="color: #5cb85c; font-weight: bold;">✓ Votre avis d'imposition est maintenant entièrement soldé.</p>
+    % else:
+    <p style="color: #f0ad4e;">⚠ Il reste un solde de ${format_amount(object.solde_apres_paiement, object.company_id.currency_id)} FCFA à payer.</p>
+    % endif
+    
+    <p>Cette quittance fait foi de votre paiement. Conservez-la précieusement.</p>
+    
+    <p>Merci de votre confiance.</p>
+    
+    <p>Cordialement,<br/>
+    Le Service Fiscal<br/>
+    ${object.company_id.name}</p>
+    
+    <hr/>
+    <p style="font-size: 12px; color: #666;">
+        Quittance générée automatiquement le ${format_datetime(datetime.datetime.now())}.
+    </p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Template Email Relance -->
+        <record id="email_template_relance" model="mail.template">
+            <field name="name">Fiscalité: Relance de Paiement</field>
+            <field name="model_id" ref="model_fiscalite_relance"/>
+            <field name="subject">${object.objet}</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.contribuable_id.email_fiscal or object.contribuable_id.email}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <p>Bonjour ${object.contribuable_id.name},</p>
+    
+    <div style="background-color: #fcf8e3; border: 1px solid #faebcc; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <h3 style="color: #8a6d3b; margin-top: 0;">
+            % if object.type_relance == 'amiable':
+                📋 Relance Amiable n°${object.niveau_relance}
+            % elif object.type_relance == 'mise_demeure':
+                ⚠️ Mise en Demeure
+            % elif object.type_relance == 'contentieux':
+                🚨 Procédure de Contentieux
+            % else:
+                📢 Relance de Paiement
+            % endif
+        </h3>
+    </div>
+    
+    <p>Nous vous rappelons qu'un avis d'imposition reste impayé à ce jour :</p>
+    
+    <table border="1" style="border-collapse: collapse; width: 100%; margin: 20px 0;">
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Avis d'Imposition</strong></td>
+            <td style="padding: 8px;">${object.avis_imposition_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Type de Taxe</strong></td>
+            <td style="padding: 8px;">${object.avis_imposition_id.type_taxe_id.name}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Date d'Échéance</strong></td>
+            <td style="padding: 8px;">${format_date(object.avis_imposition_id.date_echeance)}</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Jours de Retard</strong></td>
+            <td style="padding: 8px; color: #d9534f; font-weight: bold;">${object.jours_retard} jours</td>
+        </tr>
+        <tr>
+            <td style="padding: 8px; background-color: #f0f0f0;"><strong>Montant Dû</strong></td>
+            <td style="padding: 8px; font-weight: bold; color: #d9534f;">${format_amount(object.montant_du, object.company_id.currency_id)} FCFA</td>
+        </tr>
+    </table>
+    
+    <div style="margin: 20px 0;">
+        ${object.message}
+    </div>
+    
+    <div style="background-color: #d9edf7; border: 1px solid #bce8f1; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <p style="margin: 0;"><strong>Date limite de réponse :</strong> ${format_date(object.date_limite_reponse)}</p>
+    </div>
+    
+    <p>Nous vous invitons à régulariser votre situation dans les plus brefs délais.</p>
+    
+    <p>Pour toute question ou difficulté de paiement, n'hésitez pas à nous contacter.</p>
+    
+    <p>Cordialement,<br/>
+    Le Service Fiscal<br/>
+    ${object.company_id.name}</p>
+    
+    <hr/>
+    <p style="font-size: 12px; color: #666;">
+        Relance envoyée automatiquement le ${format_date(object.date_relance)}.
+        Pour toute question, contactez-nous au ${object.company_id.phone or 'numéro non renseigné'}.
+    </p>
+</div>
+            </field>
+        </record>
+        
+        <!-- Template Email Test -->
+        <record id="email_template_test" model="mail.template">
+            <field name="name">Fiscalité: Test de Configuration Email</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="subject">Test de Configuration Email - Module Fiscalité</field>
+            <field name="email_from">${(object.company_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.email}</field>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px;">
+    <h2 style="color: #2e6da4;">Test de Configuration Email</h2>
+    
+    <p>Bonjour ${object.name},</p>
+    
+    <p>Ceci est un email de test pour vérifier la configuration du module de fiscalité municipale.</p>
+    
+    <div style="background-color: #dff0d8; border: 1px solid #d6e9c6; padding: 15px; margin: 20px 0; border-radius: 4px;">
+        <p style="margin: 0; color: #3c763d;">
+            ✓ Si vous recevez cet email, la configuration est correcte !
+        </p>
+    </div>
+    
+    <p>Informations de test :</p>
+    <ul>
+        <li><strong>Date :</strong> ${format_datetime(datetime.datetime.now())}</li>
+        <li><strong>Utilisateur :</strong> ${object.name}</li>
+        <li><strong>Email :</strong> ${object.email}</li>
+        <li><strong>Société :</strong> ${object.company_id.name}</li>
+    </ul>
+    
+    <p>Le module de fiscalité est maintenant prêt à envoyer des notifications automatiques.</p>
+    
+    <p>Cordialement,<br/>
+    Le Système de Fiscalité Municipale</p>
+</div>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

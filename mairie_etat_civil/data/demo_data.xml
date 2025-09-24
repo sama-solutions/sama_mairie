@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- ========================================= -->
+        <!-- SÉQUENCES POUR ACTES D'ÉTAT CIVIL        -->
+        <!-- ========================================= -->
+
+        <!-- Séquence générale -->
+        <record id="seq_etat_civil_acte" model="ir.sequence">
+            <field name="name">Actes d'État Civil</field>
+            <field name="code">mairie.etat_civil.acte</field>
+            <field name="prefix">EC</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- Séquences spécialisées -->
+        <record id="seq_etat_civil_naissance" model="ir.sequence">
+            <field name="name">Actes de Naissance</field>
+            <field name="code">mairie.etat_civil.acte.naissance</field>
+            <field name="prefix">N</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_etat_civil_mariage" model="ir.sequence">
+            <field name="name">Actes de Mariage</field>
+            <field name="code">mairie.etat_civil.acte.mariage</field>
+            <field name="prefix">M</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <record id="seq_etat_civil_deces" model="ir.sequence">
+            <field name="name">Actes de Décès</field>
+            <field name="code">mairie.etat_civil.acte.deces</field>
+            <field name="prefix">D</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+        </record>
+
+        <!-- ========================================= -->
+        <!-- DONNÉES DE DÉMONSTRATION                 -->
+        <!-- ========================================= -->
+
+        <!-- Acte de naissance exemple -->
+        <record id="demo_acte_naissance_1" model="mairie.etat_civil.acte">
+            <field name="type_acte">naissance</field>
+            <field name="date_acte">2024-01-15</field>
+            <field name="date_evenement">2024-01-10</field>
+            <field name="lieu_evenement">Hôpital Municipal</field>
+            <field name="nom_personne">DIOP</field>
+            <field name="prenom_personne">Aminata</field>
+            <field name="sexe">F</field>
+            <field name="nom_pere">DIOP</field>
+            <field name="prenom_pere">Mamadou</field>
+            <field name="profession_pere">Commerçant</field>
+            <field name="nom_mere">FALL</field>
+            <field name="prenom_mere">Fatou</field>
+            <field name="profession_mere">Enseignante</field>
+            <field name="registre_numero">001</field>
+            <field name="page_numero">001</field>
+            <field name="state">registered</field>
+        </record>
+
+        <!-- Acte de mariage exemple -->
+        <record id="demo_acte_mariage_1" model="mairie.etat_civil.acte">
+            <field name="type_acte">mariage</field>
+            <field name="date_acte">2024-02-14</field>
+            <field name="date_evenement">2024-02-14</field>
+            <field name="lieu_evenement">Mairie Centrale</field>
+            <field name="nom_personne">NDIAYE</field>
+            <field name="prenom_personne">Ousmane</field>
+            <field name="sexe">M</field>
+            <field name="nom_conjoint">SARR</field>
+            <field name="prenom_conjoint">Aissatou</field>
+            <field name="temoin1_nom">KANE</field>
+            <field name="temoin1_prenom">Ibrahima</field>
+            <field name="temoin1_profession">Avocat</field>
+            <field name="temoin2_nom">GUEYE</field>
+            <field name="temoin2_prenom">Mariama</field>
+            <field name="temoin2_profession">Médecin</field>
+            <field name="registre_numero">002</field>
+            <field name="page_numero">015</field>
+            <field name="state">registered</field>
+        </record>
+
+        <!-- Acte en cours de traitement -->
+        <record id="demo_acte_naissance_2" model="mairie.etat_civil.acte">
+            <field name="type_acte">naissance</field>
+            <field name="date_acte">2024-03-01</field>
+            <field name="date_evenement">2024-02-28</field>
+            <field name="lieu_evenement">Clinique Privée</field>
+            <field name="nom_personne">SECK</field>
+            <field name="prenom_personne">Moussa</field>
+            <field name="sexe">M</field>
+            <field name="nom_pere">SECK</field>
+            <field name="prenom_pere">Alioune</field>
+            <field name="nom_mere">BA</field>
+            <field name="prenom_mere">Khady</field>
+            <field name="state">confirmed</field>
+        </record>
+
+    </data>
+</odoo>

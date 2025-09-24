@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Dashboard État Civil avec 6 KPI + 7 Graphiques -->
+        <record id="view_etat_civil_dashboard" model="ir.ui.view">
+            <field name="name">etat_civil.dashboard</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <dashboard>
+                    <view type="graph" ref="view_etat_civil_acte_graph_evolution"/>
+                    <view type="pivot" ref="view_etat_civil_acte_pivot"/>
+                    <group>
+                        <!-- KPI 1: Actes du Mois -->
+                        <aggregate name="actes_mois" string="Actes du Mois" field="id" group_operator="count" 
+                                   domain="[('date_acte', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01')),
+                                           ('date_acte', '&lt;=', datetime.datetime.now().strftime('%Y-%m-%d')),
+                                           ('state', 'in', ['valide', 'transcrit'])]"
+                                   widget="statinfo" help="Nombre d'actes validés ce mois"/>
+                        
+                        <!-- KPI 2: Délivrances en Attente -->
+                        <aggregate name="delivrances_attente" string="Délivrances en Attente" field="delivrance_ids" group_operator="count"
+                                   domain="[('delivrance_ids.state', 'in', ['demande', 'en_cours'])]"
+                                   widget="statinfo" help="Délivrances en cours de traitement"/>
+                        
+                        <!-- KPI 3: Taux de Traitement -->
+                        <aggregate name="taux_traitement" string="Taux de Traitement" field="delivrance_ids" group_operator="avg"
+                                   domain="[('delivrance_ids.state', '=', 'delivre'),
+                                           ('delivrance_ids.date_demande', '&gt;=', (datetime.datetime.now() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))]"
+                                   widget="percentage" help="Pourcentage de délivrances traitées dans les délais"/>
+                        
+                        <!-- KPI 4: Recettes du Mois -->
+                        <aggregate name="recettes_mois" string="Recettes du Mois" field="delivrance_ids.montant_taxe" group_operator="sum"
+                                   domain="[('delivrance_ids.date_demande', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01')),
+                                           ('delivrance_ids.paiement_effectue', '=', True)]"
+                                   widget="monetary" help="Recettes des délivrances ce mois"/>
+                        
+                        <!-- KPI 5: Registres Actifs -->
+                        <aggregate name="registres_actifs" string="Registres Actifs" field="registre_id" group_operator="count_distinct"
+                                   domain="[('registre_id.state', '=', 'ouvert')]"
+                                   widget="statinfo" help="Nombre de registres ouverts"/>
+                        
+                        <!-- KPI 6: Recherches en Cours -->
+                        <aggregate name="recherches_cours" string="Recherches en Cours" field="id" group_operator="count"
+                                   domain="[]"
+                                   widget="statinfo" help="Recherches en cours de traitement"/>
+                    </group>
+                </dashboard>
+            </field>
+        </record>
+        
+        <!-- Graphique 1: Évolution des Actes par Mois -->
+        <record id="view_etat_civil_acte_graph_evolution" model="ir.ui.view">
+            <field name="name">etat_civil.acte.graph.evolution</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <graph string="Évolution des Actes par Mois" type="line" sample="1">
+                    <field name="date_acte" type="row" interval="month"/>
+                    <field name="type_acte" type="col"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 2: Répartition par Type d'Acte -->
+        <record id="view_etat_civil_acte_graph_repartition" model="ir.ui.view">
+            <field name="name">etat_civil.acte.graph.repartition</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <graph string="Répartition par Type d'Acte" type="pie" sample="1">
+                    <field name="type_acte" type="row"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 3: Délais de Traitement des Délivrances -->
+        <record id="view_etat_civil_delivrance_graph_delais" model="ir.ui.view">
+            <field name="name">etat_civil.delivrance.graph.delais</field>
+            <field name="model">etat_civil.delivrance</field>
+            <field name="arch" type="xml">
+                <graph string="Délais de Traitement des Délivrances" type="bar" sample="1">
+                    <field name="type_delivrance" type="row"/>
+                    <field name="delai_traitement" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 4: Performance par Agent -->
+        <record id="view_etat_civil_acte_graph_performance" model="ir.ui.view">
+            <field name="name">etat_civil.acte.graph.performance</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <graph string="Performance par Agent" type="bar" sample="1">
+                    <field name="officier_id" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 5: Statistiques Démographiques -->
+        <record id="view_etat_civil_naissance_graph_demo" model="ir.ui.view">
+            <field name="name">etat_civil.naissance.graph.demo</field>
+            <field name="model">etat_civil.naissance</field>
+            <field name="arch" type="xml">
+                <graph string="Statistiques Démographiques" type="line" sample="1">
+                    <field name="date_naissance" type="row" interval="month"/>
+                    <field name="sexe" type="col"/>
+                    <field name="id" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 6: Recettes par Type de Délivrance -->
+        <record id="view_etat_civil_delivrance_graph_recettes" model="ir.ui.view">
+            <field name="name">etat_civil.delivrance.graph.recettes</field>
+            <field name="model">etat_civil.delivrance</field>
+            <field name="arch" type="xml">
+                <graph string="Recettes par Type de Délivrance" type="pie" sample="1">
+                    <field name="type_delivrance" type="row"/>
+                    <field name="montant_taxe" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+        <!-- Graphique 7: Analyse Pivot Multidimensionnelle -->
+        <record id="view_etat_civil_acte_pivot" model="ir.ui.view">
+            <field name="name">etat_civil.acte.pivot</field>
+            <field name="model">etat_civil.acte</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse Pivot des Actes" sample="1">
+                    <field name="type_acte" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="date_acte" type="row" interval="month"/>
+                    <field name="id" type="measure"/>
+                    <field name="delai_declaration" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+        
+        <!-- Action Dashboard Principal -->
+        <record id="action_etat_civil_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de Bord État Civil</field>
+            <field name="res_model">etat_civil.acte</field>
+            <field name="view_mode">dashboard,graph,pivot</field>
+            <field name="view_id" ref="view_etat_civil_dashboard"/>
+            <field name="context">{
+                'search_default_cette_annee': 1,
+                'search_default_valide': 1
+            }</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Bienvenue sur le tableau de bord de l'état civil
+                </p>
+                <p>
+                    Suivez en temps réel les indicateurs clés de performance de votre service d'état civil :
+                    actes enregistrés, délivrances, recettes, et bien plus encore.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Action Dashboard Statistiques -->
+        <record id="action_etat_civil_statistique_dashboard" model="ir.actions.act_window">
+            <field name="name">Analyses Démographiques</field>
+            <field name="res_model">etat_civil.statistique</field>
+            <field name="view_mode">kanban,tree,form,graph,pivot</field>
+            <field name="context">{
+                'search_default_annee_courante': 1,
+                'search_default_valide': 1
+            }</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Générer vos premières statistiques démographiques
+                </p>
+                <p>
+                    Analysez les tendances démographiques de votre commune avec des statistiques 
+                    détaillées sur les naissances, mariages, décès et autres événements d'état civil.
+                </p>
+            </field>
+        </record>
+        
+        <!-- Vues spécialisées pour les autres modèles -->
+        
+        <!-- Vue Kanban Statistiques -->
+        <record id="view_etat_civil_statistique_kanban" model="ir.ui.view">
+            <field name="name">etat_civil.statistique.kanban</field>
+            <field name="model">etat_civil.statistique</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile" sample="1">
+                    <field name="name"/>
+                    <field name="type_periode"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="nb_naissances"/>
+                    <field name="nb_mariages"/>
+                    <field name="nb_deces"/>
+                    <field name="state"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                            <br/>
+                                            <span class="o_kanban_record_subtitle text-muted">
+                                                <field name="type_periode"/> - <field name="date_debut"/> au <field name="date_fin"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-4 text-center">
+                                                <span class="badge badge-success"><field name="nb_naissances"/></span>
+                                                <br/><small>Naissances</small>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <span class="badge badge-info"><field name="nb_mariages"/></span>
+                                                <br/><small>Mariages</small>
+                                            </div>
+                                            <div class="col-4 text-center">
+                                                <span class="badge badge-warning"><field name="nb_deces"/></span>
+                                                <br/><small>Décès</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_left">
+                                            <span t-attf-class="badge #{record.state.raw_value == 'valide' ? 'badge-success' : record.state.raw_value == 'calcule' ? 'badge-info' : 'badge-warning'}">
+                                                <field name="state"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Graphique Statistiques -->
+        <record id="view_etat_civil_statistique_graph" model="ir.ui.view">
+            <field name="name">etat_civil.statistique.graph</field>
+            <field name="model">etat_civil.statistique</field>
+            <field name="arch" type="xml">
+                <graph string="Évolution Démographique" type="line" sample="1">
+                    <field name="date_debut" type="row" interval="month"/>
+                    <field name="nb_naissances" type="measure"/>
+                    <field name="nb_mariages" type="measure"/>
+                    <field name="nb_deces" type="measure"/>
+                </graph>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

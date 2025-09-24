@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Kanban Zones -->
+        <record id="fiscalite_zone_kanban" model="ir.ui.view">
+            <field name="name">Zones Fiscales Kanban</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_mobile">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="type_zone"/>
+                    <field name="niveau_developpement"/>
+                    <field name="nb_proprietes"/>
+                    <field name="nb_contribuables"/>
+                    <field name="montant_total_taxes"/>
+                    <field name="coefficient_foncier"/>
+                    <field name="active"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_card oe_kanban_global_click">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <div class="o_kanban_record_subtitle">
+                                                Code: <field name="code"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_body">
+                                        <div class="row">
+                                            <div class="col-6">
+                                                <span class="badge badge-info">
+                                                    <field name="type_zone"/>
+                                                </span>
+                                            </div>
+                                            <div class="col-6">
+                                                <span class="badge badge-secondary">
+                                                    <field name="niveau_developpement"/>
+                                                </span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-6">
+                                                <strong><field name="nb_proprietes"/></strong><br/>
+                                                <small class="text-muted">Proprietes</small>
+                                            </div>
+                                            <div class="col-6">
+                                                <strong><field name="nb_contribuables"/></strong><br/>
+                                                <small class="text-muted">Contribuables</small>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-2">
+                                            <div class="col-12">
+                                                <strong>Taxes: </strong>
+                                                <field name="montant_total_taxes" widget="monetary"/>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row mt-1">
+                                            <div class="col-12">
+                                                <small class="text-muted">
+                                                    Coefficient: <field name="coefficient_foncier"/>
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_bottom">
+                                        <div class="oe_kanban_bottom_right">
+                                            <div class="btn-group" role="group">
+                                                <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                        name="action_voir_proprietes" string="Proprietes"/>
+                                                <button type="button" class="btn btn-sm btn-outline-success" 
+                                                        name="action_voir_contribuables" string="Contribuables"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+        
+        <!-- Vue Liste Zones -->
+        <record id="fiscalite_zone_tree" model="ir.ui.view">
+            <field name="name">Zones Fiscales Liste</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <tree string="Zones Fiscales" multi_edit="1">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="type_zone"/>
+                    <field name="niveau_developpement"/>
+                    <field name="coefficient_foncier"/>
+                    <field name="coefficient_commercial"/>
+                    <field name="coefficient_industriel"/>
+                    <field name="nb_proprietes"/>
+                    <field name="nb_contribuables"/>
+                    <field name="montant_total_taxes" widget="monetary"/>
+                    <field name="active" widget="boolean_toggle"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Zones -->
+        <record id="fiscalite_zone_form" model="ir.ui.view">
+            <field name="name">Zone Fiscale Formulaire</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <form string="Zone Fiscale">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_voir_proprietes" type="object" class="oe_stat_button" icon="fa-home">
+                                <field name="nb_proprietes" widget="statinfo" string="Proprietes"/>
+                            </button>
+                            <button name="action_voir_contribuables" type="object" class="oe_stat_button" icon="fa-users">
+                                <field name="nb_contribuables" widget="statinfo" string="Contribuables"/>
+                            </button>
+                            <button name="toggle_active" type="object" class="oe_stat_button" icon="fa-archive">
+                                <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" placeholder="Nom de la zone..."/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="identification">
+                                <field name="code"/>
+                                <field name="type_zone"/>
+                                <field name="niveau_developpement"/>
+                            </group>
+                            <group name="statistiques">
+                                <field name="montant_total_taxes" widget="monetary"/>
+                                <field name="nb_proprietes"/>
+                                <field name="nb_contribuables"/>
+                            </group>
+                        </group>
+                        
+                        <group>
+                            <field name="description" nolabel="1" placeholder="Description de la zone..."/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Localisation" name="localisation">
+                                <group>
+                                    <group string="Quartiers et Secteurs">
+                                        <field name="quartiers" nolabel="1" placeholder="Liste des quartiers inclus..."/>
+                                    </group>
+                                    <group string="Limites Geographiques">
+                                        <field name="limites_geographiques" nolabel="1" placeholder="Description des limites..."/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Coefficients" name="coefficients">
+                                <group>
+                                    <group string="Coefficients Multiplicateurs">
+                                        <field name="coefficient_foncier"/>
+                                        <field name="coefficient_commercial"/>
+                                        <field name="coefficient_industriel"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Baremes Applicables" name="baremes">
+                                <field name="bareme_ids">
+                                    <tree>
+                                        <field name="type_taxe_id"/>
+                                        <field name="name"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="montant_fixe" widget="monetary"/>
+                                        <field name="taux_pourcentage"/>
+                                        <field name="state" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Proprietes" name="proprietes">
+                                <field name="propriete_ids">
+                                    <tree limit="20">
+                                        <field name="numero_propriete"/>
+                                        <field name="name"/>
+                                        <field name="contribuable_id"/>
+                                        <field name="type_propriete"/>
+                                        <field name="surface_totale"/>
+                                        <field name="valeur_locative" widget="monetary"/>
+                                        <field name="active"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Zones -->
+        <record id="fiscalite_zone_search" model="ir.ui.view">
+            <field name="name">Zones Fiscales Recherche</field>
+            <field name="model">fiscalite.zone</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Zones">
+                    <field name="name"/>
+                    <field name="code"/>
+                    
+                    <filter string="Actives" name="actives" domain="[('active', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Centre-ville" name="centre" domain="[('type_zone', '=', 'centre')]"/>
+                    <filter string="Residentiel" name="residentiel" domain="[('type_zone', '=', 'residentiel')]"/>
+                    <filter string="Commercial" name="commercial" domain="[('type_zone', '=', 'commercial')]"/>
+                    <filter string="Industriel" name="industriel" domain="[('type_zone', '=', 'industriel')]"/>
+                    
+                    <separator/>
+                    <filter string="Developpement Eleve" name="dev_eleve" domain="[('niveau_developpement', 'in', ['eleve', 'tres_eleve'])]"/>
+                    <filter string="Developpement Moyen" name="dev_moyen" domain="[('niveau_developpement', '=', 'moyen')]"/>
+                    <filter string="Developpement Faible" name="dev_faible" domain="[('niveau_developpement', 'in', ['faible', 'tres_faible'])]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Type de Zone" name="group_type" context="{'group_by': 'type_zone'}"/>
+                        <filter string="Niveau de Developpement" name="group_niveau" context="{'group_by': 'niveau_developpement'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Zones -->
+        <record id="action_fiscalite_zone" model="ir.actions.act_window">
+            <field name="name">Zones Fiscales</field>
+            <field name="res_model">fiscalite.zone</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="context">{'search_default_actives': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Creer votre premiere zone fiscale !
+                </p>
+                <p>
+                    Les zones fiscales permettent de differencier les taux et coefficients 
+                    selon les secteurs geographiques de la municipalite.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

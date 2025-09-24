@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Template Quittance de Paiement -->
+        <template id="report_quittance_paiement_document">
+            <t t-call="web.external_layout">
+                <t t-set="doc" t-value="doc.with_context(lang=doc.contribuable_id.partner_id.lang)"/>
+                
+                <div class="page">
+                    <!-- En-tete officiel -->
+                    <div class="row mb-4">
+                        <div class="col-3">
+                            <img t-if="municipalite.logo" t-att-src="image_data_uri(municipalite.logo)" 
+                                 style="max-height: 80px;" alt="Logo"/>
+                        </div>
+                        <div class="col-6 text-center">
+                            <h3 class="mb-0"><strong t-esc="municipalite.nom"/></h3>
+                            <p class="mb-0" t-esc="municipalite.adresse"/>
+                            <p class="mb-0" t-esc="municipalite.ville"/>
+                            <p class="mb-0">Tel: <span t-esc="municipalite.telephone"/> - Email: <span t-esc="municipalite.email"/></p>
+                        </div>
+                        <div class="col-3 text-right">
+                            <div class="border p-2">
+                                <strong>QUITTANCE N°</strong><br/>
+                                <span t-esc="doc.name" class="h5"/>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Titre du document -->
+                    <div class="text-center mb-4">
+                        <h2 class="border-bottom pb-2">
+                            <strong>QUITTANCE DE PAIEMENT</strong>
+                        </h2>
+                    </div>
+                    
+                    <!-- Informations du contribuable -->
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <h5><strong>CONTRIBUABLE</strong></h5>
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Nom:</strong></td>
+                                    <td t-esc="doc.contribuable_id.name"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>N° Fiscal:</strong></td>
+                                    <td t-esc="doc.contribuable_id.numero_fiscal"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>Adresse:</strong></td>
+                                    <td t-esc="doc.contribuable_id.street or ''"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>Telephone:</strong></td>
+                                    <td t-esc="doc.contribuable_id.phone or ''"/>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="col-6">
+                            <h5><strong>DETAILS DU PAIEMENT</strong></h5>
+                            <table class="table table-sm table-borderless">
+                                <tr>
+                                    <td><strong>Date:</strong></td>
+                                    <td t-esc="doc.date_paiement.strftime('%d/%m/%Y')"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>Mode:</strong></td>
+                                    <td t-esc="dict(doc._fields['mode_paiement'].selection)[doc.mode_paiement]"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>Reference:</strong></td>
+                                    <td t-esc="doc.reference_paiement or ''"/>
+                                </tr>
+                                <tr>
+                                    <td><strong>Caissier:</strong></td>
+                                    <td t-esc="doc.user_validation_id.name if doc.user_validation_id else ''"/>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Details de l'avis -->
+                    <div class="mb-4" t-if="doc.avis_imposition_id">
+                        <h5><strong>AVIS D'IMPOSITION CONCERNE</strong></h5>
+                        <table class="table table-bordered">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>N° Avis</th>
+                                    <th>Type de Taxe</th>
+                                    <th>Exercice</th>
+                                    <th>Montant Total</th>
+                                    <th>Deja Paye</th>
+                                    <th>Ce Paiement</th>
+                                    <th>Reste a Payer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td t-esc="doc.avis_imposition_id.name"/>
+                                    <td t-esc="doc.avis_imposition_id.type_taxe_id.name"/>
+                                    <td t-esc="doc.avis_imposition_id.exercice_fiscal"/>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(doc.avis_imposition_id.montant_total)"/> FCFA
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(doc.avis_imposition_id.montant_paye - doc.montant)"/> FCFA
+                                    </td>
+                                    <td class="text-right bg-success text-white">
+                                        <strong><span t-esc="'{:,.0f}'.format(doc.montant)"/> FCFA</strong>
+                                    </td>
+                                    <td class="text-right">
+                                        <span t-esc="'{:,.0f}'.format(doc.avis_imposition_id.solde_du)"/> FCFA
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Montant en lettres -->
+                    <div class="mb-4">
+                        <div class="border p-3 bg-light">
+                            <strong>Montant en lettres:</strong><br/>
+                            <span class="h6" t-esc="montant_lettres"/>
+                        </div>
+                    </div>
+                    
+                    <!-- Observations -->
+                    <div class="mb-4" t-if="doc.observations">
+                        <h5><strong>OBSERVATIONS</strong></h5>
+                        <p t-esc="doc.observations"/>
+                    </div>
+                    
+                    <!-- Signatures -->
+                    <div class="row mt-5">
+                        <div class="col-6">
+                            <div class="text-center">
+                                <p><strong>Le Contribuable</strong></p>
+                                <br/><br/>
+                                <p>Signature</p>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="text-center">
+                                <p><strong>Le Caissier Municipal</strong></p>
+                                <br/><br/>
+                                <p>Signature et Cachet</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pied de page -->
+                    <div class="row mt-4">
+                        <div class="col-12 text-center">
+                            <small class="text-muted">
+                                Cette quittance fait foi du paiement des taxes municipales.<br/>
+                                Document genere le <span t-esc="date_impression"/>
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </t>
+        </template>
+        
+        <!-- Template principal -->
+        <template id="report_quittance_paiement">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="mairie_fiscalite.report_quittance_paiement_document" t-lang="doc.contribuable_id.partner_id.lang"/>
+                </t>
+            </t>
+        </template>
+        
+    </data>
+</odoo>

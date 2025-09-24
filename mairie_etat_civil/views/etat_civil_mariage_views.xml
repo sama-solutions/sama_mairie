@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Liste Mariages -->
+        <record id="view_etat_civil_mariage_tree" model="ir.ui.view">
+            <field name="name">etat_civil.mariage.tree</field>
+            <field name="model">etat_civil.mariage</field>
+            <field name="arch" type="xml">
+                <tree decoration-success="publications_completes" decoration-warning="opposition">
+                    <field name="nom_complet_epoux"/>
+                    <field name="nom_complet_epouse"/>
+                    <field name="date_mariage"/>
+                    <field name="lieu_mariage"/>
+                    <field name="regime_matrimonial"/>
+                    <field name="nb_publications"/>
+                    <field name="publications_completes" widget="boolean_toggle"/>
+                    <field name="opposition" widget="boolean_toggle"/>
+                    <field name="epoux_age"/>
+                    <field name="epouse_age"/>
+                    <field name="acte_id"/>
+                </tree>
+            </field>
+        </record>
+        
+        <!-- Vue Formulaire Mariage -->
+        <record id="view_etat_civil_mariage_form" model="ir.ui.view">
+            <field name="name">etat_civil.mariage.form</field>
+            <field name="model">etat_civil.mariage</field>
+            <field name="arch" type="xml">
+                <form>
+                    <header>
+                        <button name="action_creer_publications" type="object" string="Créer Publications" 
+                                class="btn-primary" 
+                                attrs="{'invisible': [('nb_publications', '>', 0)]}"
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_publier_bans" type="object" string="Publier Bans" 
+                                class="btn-primary" 
+                                groups="mairie_etat_civil.group_etat_civil_agent"/>
+                        <button name="action_celebrer_mariage" type="object" string="Célébrer Mariage" 
+                                class="btn-success" 
+                                attrs="{'invisible': [('publications_completes', '=', False)]}"
+                                groups="mairie_etat_civil.group_etat_civil_officier"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_creer_publications" type="object" 
+                                    class="oe_stat_button" icon="fa-bullhorn"
+                                    groups="mairie_etat_civil.group_etat_civil_agent">
+                                <field name="nb_publications" widget="statinfo" string="Publications"/>
+                            </button>
+                            <button name="action_etablir_livret_famille" type="object" 
+                                    class="oe_stat_button" icon="fa-book"
+                                    groups="mairie_etat_civil.group_etat_civil_officier">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Livret Famille</span>
+                                </div>
+                            </button>
+                            <button name="action_generer_certificat_mariage" type="object" 
+                                    class="oe_stat_button" icon="fa-print">
+                                <div class="o_field_widget o_stat_info">
+                                    <span class="o_stat_text">Certificat</span>
+                                </div>
+                            </button>
+                        </div>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                Mariage de <field name="nom_complet_epoux" readonly="1"/> et <field name="nom_complet_epouse" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="epoux_info">
+                                <field name="epoux_id" required="1"/>
+                                <field name="epoux_age" readonly="1"/>
+                                <field name="epoux_situation_anterieure"/>
+                            </group>
+                            <group name="epouse_info">
+                                <field name="epouse_id" required="1"/>
+                                <field name="epouse_age" readonly="1"/>
+                                <field name="epouse_situation_anterieure"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Cérémonie">
+                            <group>
+                                <field name="date_mariage" required="1"/>
+                                <field name="lieu_mariage" required="1"/>
+                                <field name="regime_matrimonial" required="1"/>
+                            </group>
+                            <group>
+                                <field name="contrat_mariage"/>
+                                <field name="notaire_contrat" attrs="{'invisible': [('contrat_mariage', '=', False)]}"/>
+                                <field name="date_contrat" attrs="{'invisible': [('contrat_mariage', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Publications et Oppositions">
+                            <group>
+                                <field name="nb_publications" readonly="1"/>
+                                <field name="publications_completes" readonly="1"/>
+                                <field name="dispense_bans"/>
+                                <field name="motif_dispense" attrs="{'invisible': [('dispense_bans', '=', False)]}"/>
+                            </group>
+                            <group>
+                                <field name="opposition"/>
+                                <field name="opposition_levee" attrs="{'invisible': [('opposition', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Témoins">
+                            <group name="temoins_epoux">
+                                <field name="temoin_epoux_1_id"/>
+                                <field name="temoin_epoux_2_id"/>
+                            </group>
+                            <group name="temoins_epouse">
+                                <field name="temoin_epouse_1_id"/>
+                                <field name="temoin_epouse_2_id"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Pièces Justificatives">
+                            <group>
+                                <field name="acte_naissance_epoux"/>
+                                <field name="acte_naissance_epouse"/>
+                                <field name="certificat_celibat_epoux"/>
+                                <field name="certificat_celibat_epouse"/>
+                            </group>
+                            <group>
+                                <field name="consentement_parents_epoux"/>
+                                <field name="consentement_parents_epouse"/>
+                            </group>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Publications de Bans" name="publications">
+                                <field name="publication_ids">
+                                    <tree editable="bottom">
+                                        <field name="numero_publication"/>
+                                        <field name="date_publication"/>
+                                        <field name="lieu_publication"/>
+                                        <field name="state" widget="badge"/>
+                                        <field name="opposition_date"/>
+                                        <field name="opposition_motif"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            
+                            <page string="Observations" name="observations">
+                                <field name="observations" placeholder="Observations particulières sur ce mariage..."/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Recherche Mariages -->
+        <record id="view_etat_civil_mariage_search" model="ir.ui.view">
+            <field name="name">etat_civil.mariage.search</field>
+            <field name="model">etat_civil.mariage</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="nom_complet_epoux" string="Époux"/>
+                    <field name="nom_complet_epouse" string="Épouse"/>
+                    <field name="lieu_mariage" string="Lieu"/>
+                    
+                    <filter string="Publications Complètes" name="publications_completes" domain="[('publications_completes', '=', True)]"/>
+                    <filter string="Avec Opposition" name="opposition" domain="[('opposition', '=', True)]"/>
+                    <filter string="Avec Contrat" name="contrat" domain="[('contrat_mariage', '=', True)]"/>
+                    
+                    <separator/>
+                    <filter string="Cette Année" name="cette_annee" 
+                            domain="[('date_mariage', '&gt;=', datetime.datetime.now().strftime('%Y-01-01'))]"/>
+                    <filter string="Ce Mois" name="ce_mois" 
+                            domain="[('date_mariage', '&gt;=', datetime.datetime.now().strftime('%Y-%m-01'))]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Régime Matrimonial" name="group_regime" context="{'group_by': 'regime_matrimonial'}"/>
+                        <filter string="Lieu de Mariage" name="group_lieu" context="{'group_by': 'lieu_mariage'}"/>
+                        <filter string="Date de Mariage" name="group_date" context="{'group_by': 'date_mariage:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+        
+        <!-- Action Mariages -->
+        <record id="action_etat_civil_mariage_tree" model="ir.actions.act_window">
+            <field name="name">Actes de Mariage</field>
+            <field name="res_model">etat_civil.mariage</field>
+            <field name="view_mode">tree,form</field>
+            <field name="view_id" ref="view_etat_civil_mariage_tree"/>
+            <field name="search_view_id" ref="view_etat_civil_mariage_search"/>
+            <field name="context">{'search_default_cette_annee': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premier mariage
+                </p>
+                <p>
+                    Les mariages nécessitent 3 publications de bans espacées d'une semaine 
+                    avant la célébration selon la réglementation.
+                </p>
+            </field>
+        </record>
+        
+    </data>
+</odoo>

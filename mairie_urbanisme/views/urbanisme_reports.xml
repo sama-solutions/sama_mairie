@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Actions pour les autres modèles -->
+        
+        <!-- Action Documents d'urbanisme -->
+        <record id="action_urbanisme_document" model="ir.actions.act_window">
+            <field name="name">Documents d'Urbanisme</field>
+            <field name="res_model">urbanisme.document</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau document d'urbanisme
+                </p>
+                <p>
+                    Gérez les documents d'urbanisme : PDU, PUD, schémas directeurs, etc.
+                </p>
+            </field>
+        </record>
+
+        <!-- Action Lotissements -->
+        <record id="action_urbanisme_lotissement" model="ir.actions.act_window">
+            <field name="name">Lotissements</field>
+            <field name="res_model">urbanisme.lotissement</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer un nouveau lotissement
+                </p>
+                <p>
+                    Gérez les projets de lotissement et leur réalisation.
+                </p>
+            </field>
+        </record>
+
+        <!-- Action Infractions -->
+        <record id="action_urbanisme_infraction" model="ir.actions.act_window">
+            <field name="name">Infractions d'Urbanisme</field>
+            <field name="res_model">urbanisme.infraction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucune infraction constatée
+                </p>
+                <p>
+                    Les infractions sont créées automatiquement lors des inspections non conformes.
+                </p>
+            </field>
+        </record>
+
+        <!-- Vues simples pour les modèles complémentaires -->
+        
+        <!-- Vue Liste Documents -->
+        <record id="view_urbanisme_document_tree" model="ir.ui.view">
+            <field name="name">urbanisme.document.tree</field>
+            <field name="model">urbanisme.document</field>
+            <field name="arch" type="xml">
+                <tree string="Documents d'Urbanisme">
+                    <field name="name"/>
+                    <field name="type_document"/>
+                    <field name="version"/>
+                    <field name="date_creation"/>
+                    <field name="date_approbation"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Liste Lotissements -->
+        <record id="view_urbanisme_lotissement_tree" model="ir.ui.view">
+            <field name="name">urbanisme.lotissement.tree</field>
+            <field name="model">urbanisme.lotissement</field>
+            <field name="arch" type="xml">
+                <tree string="Lotissements">
+                    <field name="name"/>
+                    <field name="promoteur_id"/>
+                    <field name="superficie_totale"/>
+                    <field name="nombre_parcelles"/>
+                    <field name="date_creation"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Liste Infractions -->
+        <record id="view_urbanisme_infraction_tree" model="ir.ui.view">
+            <field name="name">urbanisme.infraction.tree</field>
+            <field name="model">urbanisme.infraction</field>
+            <field name="arch" type="xml">
+                <tree string="Infractions d'Urbanisme">
+                    <field name="name"/>
+                    <field name="type_infraction"/>
+                    <field name="date_constat"/>
+                    <field name="dossier_id"/>
+                    <field name="inspection_id"/>
+                    <field name="state"/>
+                </tree>
+            </field>
+        </record>
+
+    </data>
+</odoo>

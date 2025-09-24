@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- Enregistrement unique pour les statistiques (optionnel) -->
+        <record id="dashboard_main" model="mairie.dashboard">
+            <field name="name">Statistiques Mairie (optionnel)</field>
+        </record>
+
+    </data>
+</odoo>

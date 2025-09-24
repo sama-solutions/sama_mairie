@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Catégorie des groupes fiscaux -->
+        <record id="module_category_fiscalite" model="ir.module.category">
+            <field name="name">Fiscalité Municipale</field>
+            <field name="description">Gestion fiscale municipale - SAMA MAIRIE</field>
+            <field name="sequence">15</field>
+        </record>
+        
+        <!-- Groupe Utilisateur Fiscal -->
+        <record id="group_fiscalite_user" model="res.groups">
+            <field name="name">Fiscal / Utilisateur</field>
+            <field name="category_id" ref="module_category_fiscalite"/>
+            <field name="comment">L'utilisateur peut consulter les données fiscales de base</field>
+        </record>
+        
+        <!-- Groupe Agent Fiscal -->
+        <record id="group_fiscalite_agent" model="res.groups">
+            <field name="name">Fiscal / Agent</field>
+            <field name="category_id" ref="module_category_fiscalite"/>
+            <field name="implied_ids" eval="[(4, ref('group_fiscalite_user'))]"/>
+            <field name="comment">L'agent peut gérer les contribuables, émettre les avis d'imposition et configurer les barèmes</field>
+        </record>
+        
+        <!-- Groupe Caissier Fiscal -->
+        <record id="group_fiscalite_caissier" model="res.groups">
+            <field name="name">Fiscal / Caissier</field>
+            <field name="category_id" ref="module_category_fiscalite"/>
+            <field name="implied_ids" eval="[(4, ref('group_fiscalite_user'))]"/>
+            <field name="comment">Le caissier peut enregistrer les paiements et générer les quittances</field>
+        </record>
+        
+        <!-- Groupe Responsable Fiscal -->
+        <record id="group_fiscalite_manager" model="res.groups">
+            <field name="name">Fiscal / Responsable</field>
+            <field name="category_id" ref="module_category_fiscalite"/>
+            <field name="implied_ids" eval="[(4, ref('group_fiscalite_agent')), (4, ref('group_fiscalite_caissier'))]"/>
+            <field name="comment">Le responsable a tous les droits fiscaux incluant la configuration avancée et la supervision</field>
+        </record>
+        
+        <!-- Règles d'accès par enregistrement -->
+        
+        <!-- Règle pour les contribuables - Accès selon la zone géographique -->
+        <record id="fiscalite_contribuable_rule_user" model="ir.rule">
+            <field name="name">Contribuables - Utilisateur</field>
+            <field name="model_id" ref="model_fiscalite_contribuable"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_fiscalite_user'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règle pour les avis d'imposition - Accès selon le statut -->
+        <record id="fiscalite_avis_rule_agent" model="ir.rule">
+            <field name="name">Avis d'Imposition - Agent</field>
+            <field name="model_id" ref="model_fiscalite_avis_imposition"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_fiscalite_agent'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règle pour les paiements - Accès selon le caissier -->
+        <record id="fiscalite_paiement_rule_caissier" model="ir.rule">
+            <field name="name">Paiements - Caissier</field>
+            <field name="model_id" ref="model_fiscalite_paiement"/>
+            <field name="domain_force">['|', ('caissier_id', '=', user.id), ('caissier_id', '=', False)]</field>
+            <field name="groups" eval="[(4, ref('group_fiscalite_caissier'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règle pour les responsables - Accès total -->
+        <record id="fiscalite_all_rule_manager" model="ir.rule">
+            <field name="name">Tous les enregistrements - Responsable</field>
+            <field name="model_id" ref="model_fiscalite_contribuable"/>
+            <field name="domain_force">[(1, '=', 1)]</field>
+            <field name="groups" eval="[(4, ref('group_fiscalite_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>

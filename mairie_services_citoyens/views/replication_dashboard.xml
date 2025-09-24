@@ -1,0 +1,649 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- 
+    Task 43: Tableaux de bord de réplication
+    Dashboard avec métriques de réplication en temps réel
+    - Tableaux de bord interactifs
+    - Graphiques et indicateurs de performance
+    - Monitoring en temps réel
+    - Alertes et notifications visuelles
+    -->
+
+    <!-- ========== DASHBOARD PRINCIPAL DE RÉPLICATION ========== -->
+
+    <!-- Vue Dashboard Principale -->
+    <record id="view_replication_main_dashboard" model="ir.ui.view">
+        <field name="name">replication.main.dashboard</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <dashboard string="Tableau de Bord Réplication">
+                <view type="graph" ref="view_replication_success_rate_graph"/>
+                <view type="graph" ref="view_replication_performance_graph"/>
+                <view type="pivot" ref="view_replication_analysis_pivot"/>
+                
+                <group>
+                    <aggregate name="total_replications" string="Total Réplications" field="id" group_operator="count" help="Nombre total de réplications"/>
+                    <aggregate name="success_rate" string="Taux de Succès %" field="validation_status" group_operator="count" domain="[('validation_status', '=', 'success')]"/>
+                    <aggregate name="avg_duration" string="Durée Moyenne (ms)" field="duration_ms" group_operator="avg"/>
+                    <aggregate name="total_records" string="Enregistrements Traités" field="records_processed" group_operator="sum"/>
+                    <aggregate name="avg_throughput" string="Débit Moyen (enreg/s)" field="throughput_records_per_second" group_operator="avg"/>
+                    <aggregate name="conflicts_resolved" string="Conflits Résolus" field="conflicts_resolved" group_operator="sum"/>
+                </group>
+                
+                <group>
+                    <widget name="replication_health_widget"/>
+                    <widget name="active_alerts_widget"/>
+                    <widget name="municipality_status_widget"/>
+                </group>
+            </dashboard>
+        </field>
+    </record>
+
+    <!-- ========== GRAPHIQUES DE PERFORMANCE ========== -->
+
+    <!-- Graphique Taux de Succès -->
+    <record id="view_replication_success_rate_graph" model="ir.ui.view">
+        <field name="name">replication.success.rate.graph</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Taux de Succès des Réplications" type="line" stacked="False">
+                <field name="timestamp" type="row" interval="hour"/>
+                <field name="validation_status" type="col"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique Performance -->
+    <record id="view_replication_performance_graph" model="ir.ui.view">
+        <field name="name">replication.performance.graph</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Performance des Réplications" type="line">
+                <field name="timestamp" type="row" interval="hour"/>
+                <field name="duration_ms" type="measure"/>
+                <field name="throughput_records_per_second" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique Volume de Données -->
+    <record id="view_replication_volume_graph" model="ir.ui.view">
+        <field name="name">replication.volume.graph</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Volume de Données Répliquées" type="bar">
+                <field name="municipality_code" type="row"/>
+                <field name="data_type" type="col"/>
+                <field name="records_processed" type="measure"/>
+                <field name="data_size_mb" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Graphique Conflits -->
+    <record id="view_replication_conflicts_graph" model="ir.ui.view">
+        <field name="name">replication.conflicts.graph</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <graph string="Résolution de Conflits" type="bar">
+                <field name="timestamp" type="row" interval="day"/>
+                <field name="conflicts_detected" type="measure"/>
+                <field name="conflicts_resolved" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ========== TABLEAUX PIVOT D'ANALYSE ========== -->
+
+    <!-- Pivot Analyse Générale -->
+    <record id="view_replication_analysis_pivot" model="ir.ui.view">
+        <field name="name">replication.analysis.pivot</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse des Réplications">
+                <field name="municipality_code" type="row"/>
+                <field name="data_type" type="col"/>
+                <field name="records_processed" type="measure"/>
+                <field name="duration_ms" type="measure"/>
+                <field name="conflicts_resolved" type="measure"/>
+                <field name="throughput_records_per_second" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Pivot Performance par Municipalité -->
+    <record id="view_replication_municipality_pivot" model="ir.ui.view">
+        <field name="name">replication.municipality.pivot</field>
+        <field name="model">replication.audit</field>
+        <field name="arch" type="xml">
+            <pivot string="Performance par Municipalité">
+                <field name="municipality_code" type="row"/>
+                <field name="validation_status" type="col"/>
+                <field name="id" type="measure" string="Nombre de Réplications"/>
+                <field name="duration_ms" type="measure"/>
+                <field name="records_processed" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ========== DASHBOARD MONITORING TEMPS RÉEL ========== -->
+
+    <!-- Vue Dashboard Monitoring -->
+    <record id="view_monitoring_dashboard" model="ir.ui.view">
+        <field name="name">monitoring.dashboard</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <dashboard string="Monitoring Temps Réel">
+                <view type="graph" ref="view_monitoring_metrics_graph"/>
+                <view type="kanban" ref="view_monitoring_status_kanban"/>
+                
+                <group>
+                    <aggregate name="total_metrics" string="Métriques Collectées" field="id" group_operator="count"/>
+                    <aggregate name="critical_alerts" string="Alertes Critiques" field="id" group_operator="count" domain="[('status', '=', 'critical')]"/>
+                    <aggregate name="warning_alerts" string="Avertissements" field="id" group_operator="count" domain="[('status', '=', 'warning')]"/>
+                    <aggregate name="avg_value" string="Valeur Moyenne" field="current_value" group_operator="avg"/>
+                </group>
+                
+                <group>
+                    <widget name="system_health_widget"/>
+                    <widget name="performance_trends_widget"/>
+                    <widget name="alert_summary_widget"/>
+                </group>
+            </dashboard>
+        </field>
+    </record>
+
+    <!-- Graphique Métriques de Monitoring -->
+    <record id="view_monitoring_metrics_graph" model="ir.ui.view">
+        <field name="name">monitoring.metrics.graph</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <graph string="Métriques de Monitoring" type="line">
+                <field name="timestamp" type="row" interval="minute"/>
+                <field name="metric_type" type="col"/>
+                <field name="current_value" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- Kanban Statut des Services -->
+    <record id="view_monitoring_status_kanban" model="ir.ui.view">
+        <field name="name">monitoring.status.kanban</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="service_type" class="o_kanban_small_column">
+                <field name="municipality_code"/>
+                <field name="service_type"/>
+                <field name="metric_type"/>
+                <field name="current_value"/>
+                <field name="status"/>
+                <field name="timestamp"/>
+                <field name="trend"/>
+                <field name="unit"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="municipality_code"/> - <field name="metric_type"/>
+                                        </strong>
+                                        <small class="o_kanban_record_subtitle text-muted">
+                                            <field name="timestamp" widget="relative"/>
+                                        </small>
+                                    </div>
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-if="record.status.raw_value == 'normal'" class="badge badge-success">✓</span>
+                                        <span t-if="record.status.raw_value == 'warning'" class="badge badge-warning">⚠</span>
+                                        <span t-if="record.status.raw_value == 'critical'" class="badge badge-danger">🔴</span>
+                                        <span t-if="record.status.raw_value == 'unknown'" class="badge badge-secondary">?</span>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-8">
+                                            <strong><field name="current_value"/> <field name="unit"/></strong>
+                                        </div>
+                                        <div class="col-4">
+                                            <span t-if="record.trend.raw_value == 'increasing'" class="fa fa-arrow-up text-success"/>
+                                            <span t-if="record.trend.raw_value == 'decreasing'" class="fa fa-arrow-down text-danger"/>
+                                            <span t-if="record.trend.raw_value == 'stable'" class="fa fa-minus text-muted"/>
+                                            <span t-if="record.trend.raw_value == 'volatile'" class="fa fa-random text-warning"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ========== VUES SPÉCIALISÉES POUR TABLEAUX DE BORD ========== -->
+
+    <!-- Vue Tree Monitoring avec Indicateurs -->
+    <record id="view_monitoring_tree_dashboard" model="ir.ui.view">
+        <field name="name">monitoring.tree.dashboard</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <tree string="Métriques de Monitoring" default_order="timestamp desc" decoration-success="status=='normal'" decoration-warning="status=='warning'" decoration-danger="status=='critical'">
+                <field name="timestamp"/>
+                <field name="municipality_code"/>
+                <field name="service_type"/>
+                <field name="metric_type"/>
+                <field name="current_value"/>
+                <field name="unit"/>
+                <field name="status" widget="badge"/>
+                <field name="trend" widget="badge"/>
+                <field name="threshold_warning"/>
+                <field name="threshold_critical"/>
+                <field name="alert_triggered" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Vue Form Monitoring Détaillée -->
+    <record id="view_monitoring_form_dashboard" model="ir.ui.view">
+        <field name="name">monitoring.form.dashboard</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <form string="Métrique de Monitoring" create="false" edit="false">
+                <header>
+                    <field name="status" widget="statusbar" statusbar_visible="normal,warning,critical"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_history" type="object" class="oe_stat_button" icon="fa-history">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Historique</span>
+                            </div>
+                        </button>
+                        <button name="action_configure_thresholds" type="object" class="oe_stat_button" icon="fa-cog">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Configurer</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="display_name"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group name="identification" string="Identification">
+                            <field name="monitoring_id"/>
+                            <field name="municipality_code"/>
+                            <field name="service_type"/>
+                            <field name="metric_type"/>
+                            <field name="timestamp"/>
+                        </group>
+                        <group name="values" string="Valeurs et Seuils">
+                            <field name="current_value"/>
+                            <field name="unit"/>
+                            <field name="threshold_warning"/>
+                            <field name="threshold_critical"/>
+                            <field name="trend" widget="badge"/>
+                        </group>
+                    </group>
+
+                    <group name="alert_info" string="Informations d'Alerte" attrs="{'invisible': [('alert_triggered', '=', False)]}">
+                        <field name="alert_triggered" widget="boolean_toggle"/>
+                        <field name="alert_message"/>
+                    </group>
+
+                    <group name="metadata" string="Métadonnées">
+                        <field name="source"/>
+                        <field name="tags"/>
+                        <field name="additional_data" widget="ace" options="{'mode': 'json'}" attrs="{'invisible': [('additional_data', '=', False)]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ========== ACTIONS POUR TABLEAUX DE BORD ========== -->
+
+    <!-- Action Dashboard Principal -->
+    <record id="action_replication_main_dashboard" model="ir.actions.act_window">
+        <field name="name">Tableau de Bord Réplication</field>
+        <field name="res_model">replication.audit</field>
+        <field name="view_mode">dashboard,graph,pivot</field>
+        <field name="view_id" ref="view_replication_main_dashboard"/>
+        <field name="context">{'search_default_filter_week': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Tableau de bord de réplication !
+            </p>
+            <p>
+                Ce tableau de bord présente les métriques de performance et de santé
+                du système de réplication inter-municipale en temps réel.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action Dashboard Monitoring -->
+    <record id="action_monitoring_dashboard" model="ir.actions.act_window">
+        <field name="name">Monitoring Temps Réel</field>
+        <field name="res_model">replication.monitoring</field>
+        <field name="view_mode">dashboard,kanban,tree,form</field>
+        <field name="view_id" ref="view_monitoring_dashboard"/>
+        <field name="context">{'search_default_filter_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Monitoring en temps réel !
+            </p>
+            <p>
+                Surveillance en temps réel des métriques de performance et de santé
+                de tous les services de réplication.
+            </p>
+        </field>
+    </record>
+
+    <!-- Action Graphiques de Performance -->
+    <record id="action_performance_graphs" model="ir.actions.act_window">
+        <field name="name">Graphiques de Performance</field>
+        <field name="res_model">replication.audit</field>
+        <field name="view_mode">graph</field>
+        <field name="view_id" ref="view_replication_performance_graph"/>
+        <field name="context">{'search_default_filter_week': 1}</field>
+    </record>
+
+    <!-- Action Analyse Pivot -->
+    <record id="action_replication_analysis" model="ir.actions.act_window">
+        <field name="name">Analyse des Réplications</field>
+        <field name="res_model">replication.audit</field>
+        <field name="view_mode">pivot,graph</field>
+        <field name="view_id" ref="view_replication_analysis_pivot"/>
+        <field name="context">{'search_default_filter_month': 1}</field>
+    </record>
+
+    <!-- ========== WIDGETS PERSONNALISÉS ========== -->
+
+    <!-- Widget Santé du Système -->
+    <template id="system_health_widget_template">
+        <div class="o_dashboard_widget">
+            <div class="o_widget_header">
+                <h3>Santé du Système</h3>
+            </div>
+            <div class="o_widget_content">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="o_health_indicator">
+                            <span class="o_health_icon fa fa-heartbeat"/>
+                            <span class="o_health_status">Excellent</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="o_health_score">
+                            <span class="o_score_value">98%</span>
+                            <span class="o_score_label">Score de Santé</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="o_health_details">
+                    <div class="o_service_status">
+                        <span class="badge badge-success">5 Services OK</span>
+                        <span class="badge badge-warning">1 Avertissement</span>
+                        <span class="badge badge-danger">0 Critique</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Widget Alertes Actives -->
+    <template id="active_alerts_widget_template">
+        <div class="o_dashboard_widget">
+            <div class="o_widget_header">
+                <h3>Alertes Actives</h3>
+            </div>
+            <div class="o_widget_content">
+                <div class="o_alert_summary">
+                    <div class="o_alert_count critical">
+                        <span class="o_count">0</span>
+                        <span class="o_label">Critiques</span>
+                    </div>
+                    <div class="o_alert_count warning">
+                        <span class="o_count">2</span>
+                        <span class="o_label">Avertissements</span>
+                    </div>
+                </div>
+                <div class="o_recent_alerts">
+                    <div class="o_alert_item warning">
+                        <span class="fa fa-exclamation-triangle"/>
+                        <span class="o_alert_text">Latence élevée DAKAR001</span>
+                        <span class="o_alert_time">il y a 5 min</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- Widget Statut des Municipalités -->
+    <template id="municipality_status_widget_template">
+        <div class="o_dashboard_widget">
+            <div class="o_widget_header">
+                <h3>Statut des Municipalités</h3>
+            </div>
+            <div class="o_widget_content">
+                <div class="o_municipality_grid">
+                    <div class="o_municipality_item online">
+                        <span class="o_municipality_name">DAKAR001</span>
+                        <span class="o_municipality_status fa fa-circle text-success"/>
+                    </div>
+                    <div class="o_municipality_item online">
+                        <span class="o_municipality_name">THIES002</span>
+                        <span class="o_municipality_status fa fa-circle text-success"/>
+                    </div>
+                    <div class="o_municipality_item warning">
+                        <span class="o_municipality_name">RUFISQUE003</span>
+                        <span class="o_municipality_status fa fa-circle text-warning"/>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- ========== MENUS POUR TABLEAUX DE BORD ========== -->
+
+    <!-- Menu Tableaux de Bord -->
+    <menuitem id="menu_replication_dashboards" name="Tableaux de Bord" parent="menu_replication_admin" sequence="5"/>
+
+    <!-- Sous-menus Tableaux de Bord -->
+    <menuitem id="menu_main_dashboard" name="Dashboard Principal" parent="menu_replication_dashboards" action="action_replication_main_dashboard" sequence="10"/>
+    <menuitem id="menu_monitoring_dashboard" name="Monitoring Temps Réel" parent="menu_replication_dashboards" action="action_monitoring_dashboard" sequence="20"/>
+    <menuitem id="menu_performance_graphs" name="Graphiques Performance" parent="menu_replication_dashboards" action="action_performance_graphs" sequence="30"/>
+    <menuitem id="menu_replication_analysis" name="Analyse Détaillée" parent="menu_replication_dashboards" action="action_replication_analysis" sequence="40"/>
+
+    <!-- ========== VUES DE RECHERCHE POUR DASHBOARDS ========== -->
+
+    <!-- Search View pour Monitoring -->
+    <record id="view_monitoring_search_dashboard" model="ir.ui.view">
+        <field name="name">monitoring.search.dashboard</field>
+        <field name="model">replication.monitoring</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Métriques">
+                <field name="municipality_code"/>
+                <field name="service_type"/>
+                <field name="metric_type"/>
+                <field name="status"/>
+                
+                <filter string="Normal" name="filter_normal" domain="[('status', '=', 'normal')]"/>
+                <filter string="Avertissement" name="filter_warning" domain="[('status', '=', 'warning')]"/>
+                <filter string="Critique" name="filter_critical" domain="[('status', '=', 'critical')]"/>
+                
+                <separator/>
+                <filter string="Alertes Actives" name="filter_alerts" domain="[('alert_triggered', '=', True)]"/>
+                <filter string="Dernière Heure" name="filter_hour" domain="[('timestamp', '&gt;=', datetime.datetime.now() - datetime.timedelta(hours=1))]"/>
+                <filter string="Aujourd'hui" name="filter_today" domain="[('timestamp', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0)))]"/>
+
+                <group expand="0" string="Grouper par">
+                    <filter string="Municipalité" name="group_municipality" context="{'group_by': 'municipality_code'}"/>
+                    <filter string="Service" name="group_service" context="{'group_by': 'service_type'}"/>
+                    <filter string="Type de Métrique" name="group_metric" context="{'group_by': 'metric_type'}"/>
+                    <filter string="Statut" name="group_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ========== ACTIONS AUTOMATIQUES ET CRON ========== -->
+
+    <!-- Action pour Collecte Automatique de Métriques -->
+    <record id="action_collect_monitoring_metrics" model="ir.actions.server">
+        <field name="name">Collecter Métriques de Monitoring</field>
+        <field name="model_id" ref="model_replication_monitoring"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Collecter les métriques pour toutes les municipalités actives
+            municipalities = ['DAKAR001', 'THIES002', 'RUFISQUE003', 'PIKINE004']
+            
+            total_collected = 0
+            for municipality in municipalities:
+                result = env['replication.monitoring'].start_monitoring(municipality)
+                if result['success']:
+                    total_collected += 1
+            
+            raise UserError("Collecte de métriques terminée. %d municipalités surveillées." % total_collected)
+        </field>
+    </record>
+
+    <!-- Cron Job pour Collecte Automatique -->
+    <record id="cron_collect_monitoring_metrics" model="ir.cron">
+        <field name="name">Collecte Automatique de Métriques</field>
+        <field name="model_id" ref="model_replication_monitoring"/>
+        <field name="state">code</field>
+        <field name="code">
+            # Collecter automatiquement les métriques toutes les 5 minutes
+            municipalities = ['DAKAR001', 'THIES002', 'RUFISQUE003', 'PIKINE004']
+            
+            for municipality in municipalities:
+                try:
+                    env['replication.monitoring'].start_monitoring(municipality)
+                except Exception as e:
+                    _logger.error(f"Erreur collecte métriques {municipality}: {str(e)}")
+        </field>
+        <field name="interval_number">5</field>
+        <field name="interval_type">minutes</field>
+        <field name="numbercall">-1</field>
+        <field name="active">True</field>
+    </record>
+
+    <!-- ========== STYLES CSS POUR WIDGETS ========== -->
+
+    <template id="dashboard_custom_styles">
+        <style>
+            .o_dashboard_widget {
+                border: 1px solid #dee2e6;
+                border-radius: 0.375rem;
+                padding: 1rem;
+                margin-bottom: 1rem;
+                background: white;
+                box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+            }
+            
+            .o_widget_header h3 {
+                margin: 0 0 1rem 0;
+                font-size: 1.1rem;
+                font-weight: 600;
+                color: #495057;
+            }
+            
+            .o_health_indicator {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .o_health_icon {
+                font-size: 1.5rem;
+                color: #28a745;
+            }
+            
+            .o_health_status {
+                font-weight: 600;
+                color: #28a745;
+            }
+            
+            .o_health_score {
+                text-align: center;
+            }
+            
+            .o_score_value {
+                display: block;
+                font-size: 2rem;
+                font-weight: 700;
+                color: #28a745;
+            }
+            
+            .o_score_label {
+                font-size: 0.875rem;
+                color: #6c757d;
+            }
+            
+            .o_alert_summary {
+                display: flex;
+                gap: 1rem;
+                margin-bottom: 1rem;
+            }
+            
+            .o_alert_count {
+                text-align: center;
+                padding: 0.5rem;
+                border-radius: 0.25rem;
+            }
+            
+            .o_alert_count.critical {
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+            
+            .o_alert_count.warning {
+                background-color: #fff3cd;
+                color: #856404;
+            }
+            
+            .o_alert_count .o_count {
+                display: block;
+                font-size: 1.5rem;
+                font-weight: 700;
+            }
+            
+            .o_alert_item {
+                display: flex;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.25rem 0;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .o_municipality_grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+                gap: 0.5rem;
+            }
+            
+            .o_municipality_item {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 0.5rem;
+                border: 1px solid #dee2e6;
+                border-radius: 0.25rem;
+                background: #f8f9fa;
+            }
+            
+            .o_municipality_name {
+                font-weight: 500;
+                font-size: 0.875rem;
+            }
+        </style>
+    </template>
+
+</odoo>

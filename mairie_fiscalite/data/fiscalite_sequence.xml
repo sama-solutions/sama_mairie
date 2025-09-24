@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Séquence pour les numéros fiscaux des contribuables -->
+        <record id="seq_fiscalite_contribuable" model="ir.sequence">
+            <field name="name">Numéro Fiscal Contribuable</field>
+            <field name="code">fiscalite.contribuable</field>
+            <field name="prefix">FC</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les avis d'imposition -->
+        <record id="seq_fiscalite_avis_imposition" model="ir.sequence">
+            <field name="name">Avis d'Imposition</field>
+            <field name="code">fiscalite.avis.imposition</field>
+            <field name="prefix">AI</field>
+            <field name="padding">8</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les quittances de paiement -->
+        <record id="seq_fiscalite_paiement" model="ir.sequence">
+            <field name="name">Quittance de Paiement</field>
+            <field name="code">fiscalite.paiement</field>
+            <field name="prefix">QP</field>
+            <field name="padding">8</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les relances -->
+        <record id="seq_fiscalite_relance" model="ir.sequence">
+            <field name="name">Relance Fiscale</field>
+            <field name="code">fiscalite.relance</field>
+            <field name="prefix">REL</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les rôles d'imposition -->
+        <record id="seq_fiscalite_role" model="ir.sequence">
+            <field name="name">Rôle d'Imposition</field>
+            <field name="code">fiscalite.role</field>
+            <field name="prefix">ROLE</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les propriétés -->
+        <record id="seq_fiscalite_propriete" model="ir.sequence">
+            <field name="name">Propriété Fiscale</field>
+            <field name="code">fiscalite.propriete</field>
+            <field name="prefix">PROP</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les activités professionnelles -->
+        <record id="seq_fiscalite_activite" model="ir.sequence">
+            <field name="name">Activité Professionnelle</field>
+            <field name="code">fiscalite.activite</field>
+            <field name="prefix">ACT</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les exonérations -->
+        <record id="seq_fiscalite_exoneration" model="ir.sequence">
+            <field name="name">Exonération Fiscale</field>
+            <field name="code">fiscalite.exoneration</field>
+            <field name="prefix">EXO</field>
+            <field name="padding">6</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les zones fiscales -->
+        <record id="seq_fiscalite_zone" model="ir.sequence">
+            <field name="name">Zone Fiscale</field>
+            <field name="code">fiscalite.zone</field>
+            <field name="prefix">ZF</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

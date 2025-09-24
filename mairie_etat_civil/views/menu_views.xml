@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- ========================================= -->
+        <!-- MENUS ÉTAT CIVIL                         -->
+        <!-- ========================================= -->
+
+        <!-- Menu racine État Civil -->
+        <menuitem id="menu_etat_civil_root"
+                  name="État Civil"
+                  sequence="30"/>
+
+        <!-- Sous-menu Actes -->
+        <menuitem id="menu_etat_civil_actes"
+                  name="Actes d'État Civil"
+                  parent="menu_etat_civil_root"
+                  action="action_etat_civil_acte"
+                  sequence="10"/>
+
+        <!-- Actions spécialisées par type d'acte -->
+        <record id="action_etat_civil_naissance" model="ir.actions.act_window">
+            <field name="name">Actes de Naissance</field>
+            <field name="res_model">mairie.etat_civil.acte</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('type_acte', '=', 'naissance')]</field>
+            <field name="context">{'default_type_acte': 'naissance', 'search_default_this_year': 1}</field>
+        </record>
+
+        <record id="action_etat_civil_mariage" model="ir.actions.act_window">
+            <field name="name">Actes de Mariage</field>
+            <field name="res_model">mairie.etat_civil.acte</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('type_acte', '=', 'mariage')]</field>
+            <field name="context">{'default_type_acte': 'mariage', 'search_default_this_year': 1}</field>
+        </record>
+
+        <record id="action_etat_civil_deces" model="ir.actions.act_window">
+            <field name="name">Actes de Décès</field>
+            <field name="res_model">mairie.etat_civil.acte</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('type_acte', '=', 'deces')]</field>
+            <field name="context">{'default_type_acte': 'deces', 'search_default_this_year': 1}</field>
+        </record>
+
+        <!-- Sous-menus par type -->
+        <menuitem id="menu_etat_civil_naissance"
+                  name="Naissances"
+                  parent="menu_etat_civil_root"
+                  action="action_etat_civil_naissance"
+                  sequence="20"/>
+
+        <menuitem id="menu_etat_civil_mariage"
+                  name="Mariages"
+                  parent="menu_etat_civil_root"
+                  action="action_etat_civil_mariage"
+                  sequence="30"/>
+
+        <menuitem id="menu_etat_civil_deces"
+                  name="Décès"
+                  parent="menu_etat_civil_root"
+                  action="action_etat_civil_deces"
+                  sequence="40"/>
+
+        <!-- ========================================= -->
+        <!-- INTÉGRATION AVEC INTERFACE PUBLIQUE      -->
+        <!-- ========================================= -->
+
+        <!-- Action pour l'interface publique -->
+        <record id="action_etat_civil_public" model="ir.actions.act_url">
+            <field name="name">État Civil - Interface Publique</field>
+            <field name="url">/mairie/public/etat-civil</field>
+            <field name="target">self</field>
+        </record>
+
+    </data>
+</odoo>

@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Graphique - Évolution des dossiers par mois -->
+        <record id="view_urbanisme_dossier_graph_evolution" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.graph.evolution</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <graph string="Évolution des dossiers par mois" type="line" sample="1">
+                    <field name="date_depot" type="row" interval="month"/>
+                    <field name="type_dossier" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Vue Graphique - Répartition par type -->
+        <record id="view_urbanisme_dossier_graph_repartition" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.graph.repartition</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <graph string="Répartition par type de dossier" type="pie" sample="1">
+                    <field name="type_dossier"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Vue Graphique - Délais de traitement -->
+        <record id="view_urbanisme_dossier_graph_delais" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.graph.delais</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <graph string="Délais de traitement moyens" type="bar" sample="1">
+                    <field name="type_dossier" type="row"/>
+                    <field name="delai_traitement" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Vue Pivot pour analyses avancées -->
+        <record id="view_urbanisme_dossier_pivot" model="ir.ui.view">
+            <field name="name">urbanisme.dossier.pivot</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des dossiers" sample="1">
+                    <field name="type_dossier" type="row"/>
+                    <field name="state" type="col"/>
+                    <field name="delai_traitement" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- Vue Dashboard principale -->
+        <record id="view_urbanisme_dashboard" model="ir.ui.view">
+            <field name="name">urbanisme.dashboard</field>
+            <field name="model">urbanisme.dossier</field>
+            <field name="arch" type="xml">
+                <dashboard sample="1">
+                    <view type="graph" ref="view_urbanisme_dossier_graph_evolution"/>
+                    <group>
+                        <aggregate name="total_dossiers" field="id" group_operator="count" string="Total Dossiers" help="Nombre total de dossiers"/>
+                        <aggregate name="en_cours" field="id" group_operator="count" domain="[('state','in',['soumis','en_cours','consultation'])]" string="En Cours" help="Dossiers en cours de traitement"/>
+                        <aggregate name="en_retard" field="id" group_operator="count" domain="[('en_retard','=',True)]" string="En Retard" help="Dossiers dépassant le délai réglementaire"/>
+                        <aggregate name="valides_mois" field="id" group_operator="count" domain="[('state','=','valide'),('date_decision','>=',context_today().replace(day=1))]" string="Validés ce mois" help="Dossiers validés ce mois"/>
+                        <aggregate name="delai_moyen" field="delai_traitement" group_operator="avg" string="Délai moyen (j)" help="Délai moyen de traitement en jours"/>
+                        <aggregate name="taux_respect_delai" field="id" group_operator="count" domain="[('state','in',['valide','refuse']),('en_retard','=',False)]" string="Taux respect délai" help="Pourcentage de dossiers traités dans les délais"/>
+                    </group>
+                    <view type="graph" ref="view_urbanisme_dossier_graph_repartition"/>
+                    <view type="graph" ref="view_urbanisme_dossier_graph_delais"/>
+                </dashboard>
+            </field>
+        </record>
+
+        <!-- Action Dashboard -->
+        <record id="action_urbanisme_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de bord Urbanisme</field>
+            <field name="res_model">urbanisme.dossier</field>
+            <field name="view_mode">dashboard,graph,pivot</field>
+            <field name="view_id" ref="view_urbanisme_dashboard"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Tableau de bord de l'urbanisme
+                </p>
+                <p>
+                    Visualisez les indicateurs clés de performance du service d'urbanisme :
+                    nombre de dossiers, délais de traitement, répartition par type, etc.
+                </p>
+            </field>
+        </record>
+
+        <!-- Graphiques pour les autorisations -->
+        <record id="view_urbanisme_autorisation_graph" model="ir.ui.view">
+            <field name="name">urbanisme.autorisation.graph</field>
+            <field name="model">urbanisme.autorisation</field>
+            <field name="arch" type="xml">
+                <graph string="Autorisations délivrées" type="bar" sample="1">
+                    <field name="date_delivrance" type="row" interval="month"/>
+                    <field name="type_autorisation" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- Graphiques pour les inspections -->
+        <record id="view_urbanisme_inspection_graph" model="ir.ui.view">
+            <field name="name">urbanisme.inspection.graph</field>
+            <field name="model">urbanisme.inspection</field>
+            <field name="arch" type="xml">
+                <graph string="Inspections réalisées" type="line" sample="1">
+                    <field name="date_realisee" type="row" interval="week"/>
+                    <field name="type_inspection" type="col"/>
+                </graph>
+            </field>
+        </record>
+
+    </data>
+</odoo>

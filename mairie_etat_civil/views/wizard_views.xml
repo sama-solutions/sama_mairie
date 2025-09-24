@@ -1,0 +1,474 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Wizard Création Acte -->
+        <record id="view_wizard_creation_acte_form" model="ir.ui.view">
+            <field name="name">wizard.creation.acte.form</field>
+            <field name="model">wizard.creation.acte</field>
+            <field name="arch" type="xml">
+                <form string="Assistant de création d'acte">
+                    <header>
+                        <field name="step" invisible="1"/>
+                    </header>
+                    
+                    <sheet>
+                        <!-- Étape 1: Type d'acte -->
+                        <div attrs="{'invisible': [('step', '!=', 'type')]}">
+                            <div class="oe_title">
+                                <h1>Quel type d'acte souhaitez-vous créer ?</h1>
+                            </div>
+                            <group>
+                                <field name="type_acte" widget="radio" options="{'horizontal': true}"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Étape 2: Registre -->
+                        <div attrs="{'invisible': [('step', '!=', 'registre')]}">
+                            <div class="oe_title">
+                                <h1>Sélectionnez le registre</h1>
+                            </div>
+                            <group>
+                                <field name="registres_disponibles" invisible="1"/>
+                                <field name="registre_id" domain="[('id', 'in', registres_disponibles)]"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Étape 3: Personne principale -->
+                        <div attrs="{'invisible': [('step', '!=', 'personne')]}">
+                            <div class="oe_title">
+                                <h1>Personne principale</h1>
+                            </div>
+                            <group>
+                                <field name="creer_nouvelle_personne"/>
+                                <field name="personne_principale_id" attrs="{'invisible': [('creer_nouvelle_personne', '=', True)], 'required': [('creer_nouvelle_personne', '=', False)]}"/>
+                            </group>
+                            <group attrs="{'invisible': [('creer_nouvelle_personne', '=', False)]}">
+                                <field name="nom_personne" attrs="{'required': [('creer_nouvelle_personne', '=', True)]}"/>
+                                <field name="prenoms_personne" attrs="{'required': [('creer_nouvelle_personne', '=', True)]}"/>
+                                <field name="date_naissance_personne"/>
+                                <field name="lieu_naissance_personne"/>
+                            </group>
+                            <group>
+                                <field name="declarant_id"/>
+                                <field name="qualite_declarant"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Étape 4: Détails -->
+                        <div attrs="{'invisible': [('step', '!=', 'details')]}">
+                            <div class="oe_title">
+                                <h1>Détails de l'acte</h1>
+                            </div>
+                            <group>
+                                <field name="date_acte"/>
+                                <field name="lieu_acte"/>
+                                <field name="date_declaration"/>
+                            </group>
+                            
+                            <!-- Spécifique naissance -->
+                            <group string="Détails de la naissance" attrs="{'invisible': [('type_acte', '!=', 'naissance')]}">
+                                <field name="sexe_enfant"/>
+                                <field name="pere_id"/>
+                                <field name="mere_id"/>
+                                <field name="poids_naissance"/>
+                                <field name="taille_naissance"/>
+                            </group>
+                            
+                            <!-- Spécifique mariage -->
+                            <group string="Détails du mariage" attrs="{'invisible': [('type_acte', '!=', 'mariage')]}">
+                                <field name="epoux_id"/>
+                                <field name="epouse_id"/>
+                                <field name="regime_matrimonial"/>
+                            </group>
+                            
+                            <!-- Spécifique décès -->
+                            <group string="Détails du décès" attrs="{'invisible': [('type_acte', '!=', 'deces')]}">
+                                <field name="defunt_id"/>
+                                <field name="cause_deces"/>
+                                <field name="lieu_sepulture"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Étape 5: Validation -->
+                        <div attrs="{'invisible': [('step', '!=', 'validation')]}">
+                            <div class="oe_title">
+                                <h1>Validation</h1>
+                                <p>Veuillez vérifier les informations avant de créer l'acte.</p>
+                            </div>
+                            <group>
+                                <field name="type_acte" readonly="1"/>
+                                <field name="registre_id" readonly="1"/>
+                                <field name="personne_principale_id" readonly="1"/>
+                                <field name="date_acte" readonly="1"/>
+                                <field name="lieu_acte" readonly="1"/>
+                            </group>
+                        </div>
+                        
+                        <!-- Étape 6: Terminé -->
+                        <div attrs="{'invisible': [('step', '!=', 'termine')]}">
+                            <div class="oe_title">
+                                <h1>Acte créé avec succès !</h1>
+                            </div>
+                            <group>
+                                <field name="acte_cree_id" readonly="1"/>
+                                <field name="message_resultat" readonly="1"/>
+                            </group>
+                        </div>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Précédent" name="action_precedent" type="object" 
+                                attrs="{'invisible': [('step', 'in', ['type', 'termine'])]}"/>
+                        <button string="Suivant" name="action_suivant" type="object" class="btn-primary"
+                                attrs="{'invisible': [('step', 'in', ['validation', 'termine'])]}"/>
+                        <button string="Créer l'acte" name="action_suivant" type="object" class="btn-success"
+                                attrs="{'invisible': [('step', '!=', 'validation')]}"/>
+                        <button string="Voir l'acte" name="action_voir_acte" type="object" class="btn-primary"
+                                attrs="{'invisible': [('step', '!=', 'termine')]}"/>
+                        <button string="Nouvel acte" name="action_nouveau_acte" type="object"
+                                attrs="{'invisible': [('step', '!=', 'termine')]}"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Wizard Délivrance Rapide -->
+        <record id="view_wizard_delivrance_rapide_form" model="ir.ui.view">
+            <field name="name">wizard.delivrance.rapide.form</field>
+            <field name="model">wizard.delivrance.rapide</field>
+            <field name="arch" type="xml">
+                <form string="Délivrance rapide">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Délivrance rapide d'acte</h1>
+                        </div>
+                        
+                        <group string="1. Recherche de l'acte">
+                            <field name="recherche_type" widget="radio"/>
+                        </group>
+                        
+                        <group string="Critères de recherche">
+                            <group attrs="{'invisible': [('recherche_type', '!=', 'nom')]}">
+                                <field name="nom_recherche"/>
+                                <field name="prenoms_recherche"/>
+                                <field name="type_acte_recherche"/>
+                            </group>
+                            <group attrs="{'invisible': [('recherche_type', '!=', 'numero')]}">
+                                <field name="numero_acte"/>
+                            </group>
+                            <group attrs="{'invisible': [('recherche_type', '!=', 'date_lieu')]}">
+                                <field name="date_acte_recherche"/>
+                                <field name="lieu_acte_recherche"/>
+                            </group>
+                        </group>
+                        
+                        <div>
+                            <button string="Rechercher" name="action_rechercher_actes" type="object" class="btn-primary"/>
+                        </div>
+                        
+                        <group string="2. Sélection de l'acte" attrs="{'invisible': [('actes_trouves', '=', [])]}">
+                            <field name="actes_trouves" widget="many2many_tags" readonly="1"/>
+                            <field name="acte_selectionne_id" domain="[('id', 'in', actes_trouves)]"/>
+                        </group>
+                        
+                        <group string="3. Détails de la délivrance" attrs="{'invisible': [('acte_selectionne_id', '=', False)]}">
+                            <group>
+                                <field name="type_delivrance"/>
+                                <field name="demandeur_id"/>
+                                <field name="qualite_demandeur"/>
+                                <field name="priority"/>
+                            </group>
+                            <group>
+                                <field name="usage_prevu"/>
+                                <field name="montant_calcule" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Motif de la demande" attrs="{'invisible': [('acte_selectionne_id', '=', False)]}">
+                            <field name="motif_demande" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Créer la délivrance" name="action_creer_delivrance" type="object" 
+                                class="btn-primary" attrs="{'invisible': [('acte_selectionne_id', '=', False)]}"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Wizard Recherche Avancée -->
+        <record id="view_wizard_recherche_avancee_form" model="ir.ui.view">
+            <field name="name">wizard.recherche.avancee.form</field>
+            <field name="model">wizard.recherche.avancee</field>
+            <field name="arch" type="xml">
+                <form string="Recherche avancée">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Recherche avancée dans les registres</h1>
+                        </div>
+                        
+                        <group string="Critères de recherche">
+                            <group>
+                                <field name="nom"/>
+                                <field name="prenoms"/>
+                                <field name="nom_pere"/>
+                                <field name="nom_mere"/>
+                            </group>
+                            <group>
+                                <field name="type_acte"/>
+                                <field name="lieu"/>
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Options de recherche">
+                            <group>
+                                <field name="recherche_phonetique"/>
+                                <field name="recherche_approximative"/>
+                                <field name="inclure_mentions"/>
+                            </group>
+                            <group>
+                                <field name="periode_etendue"/>
+                                <field name="annee_debut_etendue" attrs="{'invisible': [('periode_etendue', '=', False)]}"/>
+                                <field name="annee_fin_etendue" attrs="{'invisible': [('periode_etendue', '=', False)]}"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Estimation">
+                            <group>
+                                <field name="duree_estimee" readonly="1"/>
+                                <field name="cout_recherche" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="nb_resultats" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Demandeur">
+                            <group>
+                                <field name="demandeur_id"/>
+                                <field name="qualite_demandeur"/>
+                                <field name="usage_prevu"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Motif de la recherche">
+                            <field name="motif_recherche" nolabel="1"/>
+                        </group>
+                        
+                        <group string="Résultats" attrs="{'invisible': [('resultats_ids', '=', [])]}">
+                            <field name="resultats_ids" nolabel="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="type_acte"/>
+                                    <field name="personne_principale_id"/>
+                                    <field name="date_acte"/>
+                                    <field name="lieu_acte"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Estimer" name="action_estimer_recherche" type="object"/>
+                        <button string="Lancer la recherche" name="action_lancer_recherche" type="object" class="btn-primary"/>
+                        <button string="Voir les résultats" name="action_voir_resultats" type="object" 
+                                attrs="{'invisible': [('resultats_ids', '=', [])]}"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Wizard Statistiques -->
+        <record id="view_wizard_statistiques_form" model="ir.ui.view">
+            <field name="name">wizard.statistiques.form</field>
+            <field name="model">wizard.statistiques</field>
+            <field name="arch" type="xml">
+                <form string="Génération de statistiques">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Génération de statistiques démographiques</h1>
+                        </div>
+                        
+                        <group string="Période">
+                            <field name="type_periode" widget="radio"/>
+                        </group>
+                        
+                        <group string="Sélection de période">
+                            <group attrs="{'invisible': [('type_periode', '!=', 'mensuel')]}">
+                                <field name="mois"/>
+                                <field name="annee"/>
+                            </group>
+                            <group attrs="{'invisible': [('type_periode', '!=', 'trimestriel')]}">
+                                <field name="trimestre"/>
+                                <field name="annee"/>
+                            </group>
+                            <group attrs="{'invisible': [('type_periode', '!=', 'semestriel')]}">
+                                <field name="semestre"/>
+                                <field name="annee"/>
+                            </group>
+                            <group attrs="{'invisible': [('type_periode', '!=', 'annuel')]}">
+                                <field name="annee"/>
+                            </group>
+                            <group attrs="{'invisible': [('type_periode', '!=', 'personnalise')]}">
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Types de statistiques">
+                            <group>
+                                <field name="inclure_naissances"/>
+                                <field name="inclure_mariages"/>
+                                <field name="inclure_deces"/>
+                                <field name="inclure_delivrances"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Niveau de détail">
+                            <group>
+                                <field name="detail_par_sexe"/>
+                                <field name="detail_par_lieu"/>
+                                <field name="detail_par_age"/>
+                                <field name="detail_par_mois"/>
+                            </group>
+                            <group>
+                                <field name="comparer_periode_precedente"/>
+                            </group>
+                        </group>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Générer les statistiques" name="action_generer_statistiques" type="object" class="btn-primary"/>
+                        <button string="Rapport Excel" name="action_generer_rapport_excel" type="object" 
+                                attrs="{'invisible': [('statistique_creee_id', '=', False)]}"/>
+                        <button string="Rapport PDF" name="action_generer_rapport_pdf" type="object" 
+                                attrs="{'invisible': [('statistique_creee_id', '=', False)]}"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Vue Wizard Import Registre -->
+        <record id="view_wizard_import_registre_form" model="ir.ui.view">
+            <field name="name">wizard.import.registre.form</field>
+            <field name="model">wizard.import.registre</field>
+            <field name="arch" type="xml">
+                <form string="Import de registre">
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>Import de données de registre</h1>
+                        </div>
+                        
+                        <group string="Configuration">
+                            <group>
+                                <field name="type_import"/>
+                                <field name="registre_id"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Fichier" attrs="{'invisible': [('type_import', '=', 'manuel')]}">
+                            <group>
+                                <field name="fichier_import" filename="nom_fichier"/>
+                                <field name="nom_fichier" invisible="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Options CSV" attrs="{'invisible': [('type_import', '!=', 'csv')]}">
+                            <group>
+                                <field name="separateur"/>
+                                <field name="encodage"/>
+                                <field name="premiere_ligne_entetes"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Mapping des colonnes" attrs="{'invisible': [('type_import', '=', 'manuel')]}">
+                            <group>
+                                <field name="colonne_nom"/>
+                                <field name="colonne_prenoms"/>
+                                <field name="colonne_date_acte"/>
+                                <field name="colonne_lieu_acte"/>
+                            </group>
+                            <group>
+                                <field name="colonne_pere"/>
+                                <field name="colonne_mere"/>
+                                <field name="colonne_sexe"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Validation">
+                            <group>
+                                <field name="valider_donnees"/>
+                                <field name="ignorer_erreurs"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Résultats" attrs="{'invisible': [('nb_lignes_traitees', '=', 0)]}">
+                            <group>
+                                <field name="nb_lignes_traitees" readonly="1"/>
+                                <field name="nb_actes_crees" readonly="1"/>
+                                <field name="nb_erreurs" readonly="1"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Log d'import" attrs="{'invisible': [('log_import', '=', False)]}">
+                            <field name="log_import" nolabel="1" readonly="1"/>
+                        </group>
+                    </sheet>
+                    
+                    <footer>
+                        <button string="Télécharger modèle" name="action_telecharger_modele" type="object"/>
+                        <button string="Analyser fichier" name="action_analyser_fichier" type="object"/>
+                        <button string="Importer" name="action_importer_donnees" type="object" class="btn-primary"/>
+                        <button string="Annuler" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Actions des wizards -->
+        <record id="action_wizard_creation_acte" model="ir.actions.act_window">
+            <field name="name">Assistant de création d'acte</field>
+            <field name="res_model">wizard.creation.acte</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{'default_step': 'type'}</field>
+        </record>
+        
+        <record id="action_wizard_delivrance_rapide" model="ir.actions.act_window">
+            <field name="name">Délivrance rapide</field>
+            <field name="res_model">wizard.delivrance.rapide</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <record id="action_wizard_recherche_avancee" model="ir.actions.act_window">
+            <field name="name">Recherche avancée</field>
+            <field name="res_model">wizard.recherche.avancee</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <record id="action_wizard_statistiques" model="ir.actions.act_window">
+            <field name="name">Génération de statistiques</field>
+            <field name="res_model">wizard.statistiques</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+        <record id="action_wizard_import_registre" model="ir.actions.act_window">
+            <field name="name">Import de registre</field>
+            <field name="res_model">wizard.import.registre</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+        </record>
+        
+    </data>
+</odoo>

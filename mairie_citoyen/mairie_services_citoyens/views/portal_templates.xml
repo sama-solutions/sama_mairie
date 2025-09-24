@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_requests" name="Mes demandes">
+    <t t-call="portal.portal_layout">
+      <t t-set="head">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet"/>
+        <style>
+          .service-card { transition: transform 0.2s; }
+          .service-card:hover { transform: translateY(-2px); }
+          .status-badge { font-size: 0.85em; }
+        </style>
+      </t>
+      <div class="o_portal_my_home">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h1><i class="fa fa-clipboard-list text-primary"></i> Mes Demandes de Services</h1>
+          <a href="/my/requests/new" class="btn btn-primary">
+            <i class="fa fa-plus"></i> Nouvelle Demande
+          </a>
+        </div>
+        <t t-if="not requests">
+          <div class="alert alert-info text-center py-5">
+            <i class="fa fa-inbox fa-3x text-muted mb-3"></i>
+            <h4>Aucune demande pour le moment</h4>
+            <p class="text-muted">Commencez par créer votre première demande de service</p>
+            <a href="/my/requests/new" class="btn btn-primary">
+              <i class="fa fa-plus"></i> Créer une demande
+            </a>
+          </div>
+        </t>
+        <div class="o_portal_search_panel mb-3">
+          <form action="/my/requests" method="get" class="form-inline">
+            <div class="form-group mr-2">
+              <label class="mr-2">Type</label>
+              <select name="type_id" class="form-control">
+                <option value="">-- Tous --</option>
+                <option t-foreach="types" t-as="t" t-att-value="t.id" t-att-selected="(selected_type_id==t.id) and 'selected' or None"><t t-esc="t.name"/></option>
+              </select>
+            </div>
+            <div class="form-group mr-2">
+              <label class="mr-2">Statut</label>
+              <select name="state" class="form-control">
+                <option value="" t-att-selected="not selected_state and 'selected' or None">-- Tous --</option>
+                <option value="draft" t-att-selected="selected_state=='draft' and 'selected' or None">Brouillon</option>
+                <option value="submitted" t-att-selected="selected_state=='submitted' and 'selected' or None">Soumise</option>
+                <option value="in_progress" t-att-selected="selected_state=='in_progress' and 'selected' or None">En cours</option>
+                <option value="done" t-att-selected="selected_state=='done' and 'selected' or None">Traitée</option>
+                <option value="cancel" t-att-selected="selected_state=='cancel' and 'selected' or None">Annulée</option>
+              </select>
+            </div>
+            <button class="btn btn-primary" type="submit">Filtrer</button>
+          </form>
+        </div>
+        <t t-if="requests">
+          <div class="row">
+            <div class="col-md-6 col-lg-4 mb-3" t-foreach="requests" t-as="req">
+              <div class="card service-card h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start mb-2">
+                    <h5 class="card-title mb-0">
+                      <a t-att-href="'/my/requests/%d' % req.id" class="text-decoration-none">
+                        <t t-esc="req.name"/>
+                      </a>
+                    </h5>
+                    <span t-attf-class="badge status-badge bg-{{ 'primary' if req.state in ['draft','submitted'] else 'success' if req.state=='done' else 'warning' if req.state=='in_progress' else 'secondary' }}">
+                      <t t-if="req.state == 'draft'">Brouillon</t>
+                      <t t-elif="req.state == 'submitted'">Soumise</t>
+                      <t t-elif="req.state == 'in_progress'">En cours</t>
+                      <t t-elif="req.state == 'done'">Traitée</t>
+                      <t t-else="">Annulée</t>
+                    </span>
+                  </div>
+                  <p class="card-text">
+                    <i class="fa fa-tag text-muted"></i> <t t-esc="req.type_id.name"/>
+                  </p>
+                  <p class="card-text">
+                    <small class="text-muted">
+                      <i class="fa fa-calendar"></i> <t t-esc="req.create_date.strftime('%d/%m/%Y à %H:%M')"/>
+                    </small>
+                  </p>
+                  <div class="mt-auto">
+                    <a t-att-href="'/my/requests/%d' % req.id" class="btn btn-outline-primary btn-sm">
+                      <i class="fa fa-eye"></i> Voir détails
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </t>
+        <div t-if="pager" class="o_portal_pager">
+          <t t-call="portal.pager"/>
+        </div>
+      </div>
+    </t>
+  </template>
+</odoo>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- Vues pour l'interface publique -->
+        <!-- Ce fichier peut contenir des vues spécifiques à l'interface publique -->
+        <!-- Pour l'instant, les vues principales sont dans public_interface_templates.xml -->
+    </data>
+</odoo>

@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Menu principal Fiscalite -->
+        <menuitem id="menu_fiscalite_root"
+                  name="Fiscalite"
+                  sequence="20"
+                  web_icon="mairie_fiscalite,static/description/icon.png"/>
+        
+        <!-- Sous-menu Tableau de Bord -->
+        <menuitem id="menu_fiscalite_dashboard"
+                  name="Tableau de Bord"
+                  parent="menu_fiscalite_root"
+                  sequence="1"
+                  action="action_fiscalite_dashboard"/>
+        
+        <!-- Sous-menu Contribuables -->
+        <menuitem id="menu_fiscalite_contribuables"
+                  name="Contribuables"
+                  parent="menu_fiscalite_root"
+                  sequence="10"/>
+        
+        <menuitem id="menu_fiscalite_contribuable_list"
+                  name="Tous les Contribuables"
+                  parent="menu_fiscalite_contribuables"
+                  sequence="1"
+                  action="action_fiscalite_contribuable"/>
+        
+        <menuitem id="menu_fiscalite_propriete_list"
+                  name="Proprietes"
+                  parent="menu_fiscalite_contribuables"
+                  sequence="2"
+                  action="action_fiscalite_propriete"/>
+        
+        <menuitem id="menu_fiscalite_activite_list"
+                  name="Activites Professionnelles"
+                  parent="menu_fiscalite_contribuables"
+                  sequence="3"
+                  action="action_fiscalite_activite"/>
+        
+        <menuitem id="menu_fiscalite_exoneration_list"
+                  name="Exonerations"
+                  parent="menu_fiscalite_contribuables"
+                  sequence="4"
+                  action="action_fiscalite_exoneration"/>
+        
+        <!-- Sous-menu Taxes et Avis -->
+        <menuitem id="menu_fiscalite_taxes"
+                  name="Taxes et Avis"
+                  parent="menu_fiscalite_root"
+                  sequence="20"/>
+        
+        <menuitem id="menu_fiscalite_avis_imposition_list"
+                  name="Avis d'Imposition"
+                  parent="menu_fiscalite_taxes"
+                  sequence="1"
+                  action="action_fiscalite_avis_imposition"/>
+        
+        <menuitem id="menu_fiscalite_type_taxe_list"
+                  name="Types de Taxes"
+                  parent="menu_fiscalite_taxes"
+                  sequence="2"
+                  action="action_fiscalite_type_taxe"/>
+        
+        <menuitem id="menu_fiscalite_bareme_list"
+                  name="Baremes"
+                  parent="menu_fiscalite_taxes"
+                  sequence="3"
+                  action="action_fiscalite_bareme"/>
+        
+        <!-- Sous-menu Paiements -->
+        <menuitem id="menu_fiscalite_paiements"
+                  name="Paiements"
+                  parent="menu_fiscalite_root"
+                  sequence="30"/>
+        
+        <menuitem id="menu_fiscalite_paiement_list"
+                  name="Tous les Paiements"
+                  parent="menu_fiscalite_paiements"
+                  sequence="1"
+                  action="action_fiscalite_paiement"/>
+        
+        <menuitem id="menu_fiscalite_paiement_today"
+                  name="Paiements du Jour"
+                  parent="menu_fiscalite_paiements"
+                  sequence="2"
+                  action="action_fiscalite_paiement_today"/>
+        
+        <!-- Sous-menu Relances -->
+        <menuitem id="menu_fiscalite_relances"
+                  name="Relances"
+                  parent="menu_fiscalite_root"
+                  sequence="40"/>
+        
+        <menuitem id="menu_fiscalite_relance_list"
+                  name="Toutes les Relances"
+                  parent="menu_fiscalite_relances"
+                  sequence="1"
+                  action="action_fiscalite_relance"/>
+        
+        <menuitem id="menu_fiscalite_relance_a_envoyer"
+                  name="Relances a Envoyer"
+                  parent="menu_fiscalite_relances"
+                  sequence="2"
+                  action="action_fiscalite_relance_a_envoyer"/>
+        
+        <!-- Menu Rapports -->
+        <menuitem id="menu_fiscalite_rapports" name="Rapports" parent="menu_fiscalite_root" sequence="60"/>
+        
+        <menuitem id="menu_fiscalite_rapport_recouvrement" name="Rapport de Recouvrement" 
+                  parent="menu_fiscalite_rapports" sequence="10"/>
+        
+        <menuitem id="menu_fiscalite_rapport_encaissements" name="Rapport d'Encaissements" 
+                  parent="menu_fiscalite_rapports" sequence="20"/>
+        
+        <!-- Menu Assistants -->
+        <menuitem id="menu_fiscalite_assistants" name="Assistants" parent="menu_fiscalite_root" sequence="70"/>
+        
+        <menuitem id="menu_wizard_generation_avis" name="Generer des Avis" 
+                  parent="menu_fiscalite_assistants" sequence="10"
+                  action="action_wizard_generation_avis"/>
+        
+        <menuitem id="menu_wizard_envoi_relances" name="Envoyer des Relances" 
+                  parent="menu_fiscalite_assistants" sequence="20"
+                  action="action_wizard_envoi_relances"/>
+        
+        <menuitem id="menu_wizard_export_donnees" name="Exporter des Donnees" 
+                  parent="menu_fiscalite_assistants" sequence="30"
+                  action="action_wizard_export_donnees"/>
+        
+        <!-- Sous-menu Configuration -->
+        <menuitem id="menu_fiscalite_configuration"
+                  name="Configuration"
+                  parent="menu_fiscalite_root"
+                  sequence="90"/>
+        
+        <menuitem id="menu_fiscalite_zone_list"
+                  name="Zones Fiscales"
+                  parent="menu_fiscalite_configuration"
+                  sequence="1"
+                  action="action_fiscalite_zone"/>
+        
+        <menuitem id="menu_fiscalite_settings"
+                  name="Parametres"
+                  parent="menu_fiscalite_configuration"
+                  sequence="10"
+                  action="action_fiscalite_config_settings"/>
+        
+    </data>
+</odoo>

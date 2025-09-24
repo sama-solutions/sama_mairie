@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Barèmes pour les Taxes d'Urbanisme -->
+        <record id="bareme_cui_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_cui"/>
+            <field name="name">Barème CUI 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">15000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_cuo_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_cuo"/>
+            <field name="name">Barème CUO 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">25000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_pc_individuel_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_pc_individuel"/>
+            <field name="name">Barème PC Individuel 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">500</field>
+            <field name="montant_minimum">50000</field>
+            <field name="montant_maximum">500000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_pc_collectif_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_pc_collectif"/>
+            <field name="name">Barème PC Collectif 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">750</field>
+            <field name="montant_minimum">100000</field>
+            <field name="montant_maximum">1000000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_pc_commercial_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_pc_commercial"/>
+            <field name="name">Barème PC Commercial 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">1000</field>
+            <field name="montant_minimum">150000</field>
+            <field name="montant_maximum">2000000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_autorisation_lotir_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_autorisation_lotir"/>
+            <field name="name">Barème Autorisation Lotir 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">100</field>
+            <field name="montant_minimum">500000</field>
+            <field name="montant_maximum">5000000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_certificat_conformite_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_certificat_conformite"/>
+            <field name="name">Barème Certificat Conformité 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">50000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Barèmes pour les Taxes Foncières -->
+        <record id="bareme_propriete_batie_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_propriete_batie"/>
+            <field name="name">Barème Propriété Bâtie 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="taux_pourcentage">5.0</field>
+            <field name="montant_minimum">25000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_propriete_non_batie_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_propriete_non_batie"/>
+            <field name="name">Barème Propriété Non Bâtie 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">50</field>
+            <field name="montant_minimum">10000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_habitation_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_habitation"/>
+            <field name="name">Barème Taxe Habitation 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="taux_pourcentage">3.0</field>
+            <field name="montant_minimum">15000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Barèmes pour les Taxes de Services -->
+        <record id="bareme_ordures_menageres_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_ordures_menageres"/>
+            <field name="name">Barème TEOM 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">36000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_assainissement_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_assainissement"/>
+            <field name="name">Barème Assainissement 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">24000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_eclairage_public_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_eclairage_public"/>
+            <field name="name">Barème Éclairage Public 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">18000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_marche_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_marche"/>
+            <field name="name">Barème Taxe Marché 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">5000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Barèmes pour les Licences -->
+        <record id="bareme_licence_debit_boisson_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_licence_debit_boisson"/>
+            <field name="name">Barème Licence Débit Boissons 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">100000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_enseignes_publicites_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_enseignes_publicites"/>
+            <field name="name">Barème Enseignes Publicités 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_par_m2">10000</field>
+            <field name="montant_minimum">25000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <record id="bareme_vehicules_transport_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_vehicules_transport"/>
+            <field name="name">Barème Véhicules Transport 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="montant_fixe">75000</field>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Tranches pour la Patente (calcul progressif) -->
+        <record id="bareme_patente_2024" model="fiscalite.bareme">
+            <field name="type_taxe_id" ref="taxe_patente"/>
+            <field name="name">Barème Patente 2024</field>
+            <field name="date_debut" eval="(DateTime.now()).strftime('%Y-01-01')"/>
+            <field name="state">valide</field>
+            <field name="active" eval="True"/>
+        </record>
+        
+        <!-- Tranches pour la Patente -->
+        <record id="tranche_patente_1" model="fiscalite.bareme.tranche">
+            <field name="bareme_id" ref="bareme_patente_2024"/>
+            <field name="name">Tranche 1 - Jusqu'à 5M</field>
+            <field name="seuil_min">0</field>
+            <field name="seuil_max">5000000</field>
+            <field name="taux">2.0</field>
+            <field name="montant_fixe">50000</field>
+        </record>
+        
+        <record id="tranche_patente_2" model="fiscalite.bareme.tranche">
+            <field name="bareme_id" ref="bareme_patente_2024"/>
+            <field name="name">Tranche 2 - De 5M à 20M</field>
+            <field name="seuil_min">5000000</field>
+            <field name="seuil_max">20000000</field>
+            <field name="taux">3.0</field>
+            <field name="montant_fixe">0</field>
+        </record>
+        
+        <record id="tranche_patente_3" model="fiscalite.bareme.tranche">
+            <field name="bareme_id" ref="bareme_patente_2024"/>
+            <field name="name">Tranche 3 - Plus de 20M</field>
+            <field name="seuil_min">20000000</field>
+            <field name="taux">4.0</field>
+            <field name="montant_fixe">0</field>
+        </record>
+        
+    </data>
+</odoo>

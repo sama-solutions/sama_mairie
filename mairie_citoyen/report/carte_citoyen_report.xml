@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Rapport Carte Citoyen -->
+        <record id="action_report_carte_citoyen" model="ir.actions.report">
+            <field name="name">Carte de Citoyen</field>
+            <field name="model">mairie.carte</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">mairie_citoyen.report_carte_citoyen_template</field>
+            <field name="report_file">mairie_citoyen.report_carte_citoyen_template</field>
+            <field name="binding_model_id" ref="model_mairie_carte"/>
+            <field name="binding_type">report</field>
+
+        </record>
+
+        <!-- Template du Rapport -->
+        <template id="report_carte_citoyen_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="carte">
+                    <div class="page" style="font-family: Arial, sans-serif;">
+                        
+                        <!-- En-tête de la carte -->
+                        <div style="text-align: center; margin-bottom: 30px; border-bottom: 3px solid #2E86AB; padding-bottom: 20px;">
+                            <h1 style="color: #2E86AB; margin: 0; font-size: 28px;">RÉPUBLIQUE DU SÉNÉGAL</h1>
+                            <h2 style="color: #F24236; margin: 5px 0; font-size: 20px;">MAIRIE DE [NOM_COMMUNE]</h2>
+                            <h3 style="color: #2E86AB; margin: 5px 0; font-size: 18px;">CARTE DE <t t-esc="carte.type_carte.upper()"/></h3>
+                        </div>
+
+                        <!-- Corps de la carte -->
+                        <div style="display: flex; margin-bottom: 30px;">
+                            
+                            <!-- Colonne gauche - Informations -->
+                            <div style="flex: 2; padding-right: 30px;">
+                                
+                                <!-- Informations du citoyen -->
+                                <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                                    <h4 style="color: #2E86AB; margin-top: 0; border-bottom: 2px solid #2E86AB; padding-bottom: 10px;">
+                                        INFORMATIONS PERSONNELLES
+                                    </h4>
+                                    
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold; width: 40%;">Nom Complet :</td>
+                                            <td style="padding: 8px 0;"><t t-esc="carte.citoyen_id.name"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">CIN :</td>
+                                            <td style="padding: 8px 0; font-size: 16px; color: #F24236; font-weight: bold;">
+                                                <t t-esc="carte.citoyen_id.cin"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Date de Naissance :</td>
+                                            <td style="padding: 8px 0;">
+                                                <t t-esc="carte.citoyen_id.date_naissance" t-options="{'widget': 'date'}"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Lieu de Naissance :</td>
+                                            <td style="padding: 8px 0;"><t t-esc="carte.citoyen_id.lieu_naissance"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Profession :</td>
+                                            <td style="padding: 8px 0;"><t t-esc="carte.citoyen_id.profession or 'Non spécifiée'"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Adresse :</td>
+                                            <td style="padding: 8px 0;"><t t-esc="carte.citoyen_id.adresse"/></td>
+                                        </tr>
+                                    </table>
+                                </div>
+
+                                <!-- Informations de la carte -->
+                                <div style="background-color: #e8f4f8; padding: 20px; border-radius: 8px;">
+                                    <h4 style="color: #2E86AB; margin-top: 0; border-bottom: 2px solid #2E86AB; padding-bottom: 10px;">
+                                        INFORMATIONS DE LA CARTE
+                                    </h4>
+                                    
+                                    <table style="width: 100%; border-collapse: collapse;">
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold; width: 40%;">Numéro de Carte :</td>
+                                            <td style="padding: 8px 0; font-size: 16px; color: #F24236; font-weight: bold;">
+                                                <t t-esc="carte.numero_carte"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Type de Carte :</td>
+                                            <td style="padding: 8px 0; text-transform: capitalize;">
+                                                <t t-esc="carte.type_carte"/>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td style="padding: 8px 0; font-weight: bold;">Date d'Émission :</td>
+                                            <td style="padding: 8px 0;">
+                                                <t t-esc="carte.date_creation" t-options="{'widget': 'date'}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="carte.date_expiration">
+                                            <td style="padding: 8px 0; font-weight: bold;">Date d'Expiration :</td>
+                                            <td style="padding: 8px 0;">
+                                                <t t-esc="carte.date_expiration" t-options="{'widget': 'date'}"/>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="not carte.date_expiration">
+                                            <td style="padding: 8px 0; font-weight: bold;">Validité :</td>
+                                            <td style="padding: 8px 0; color: #28a745; font-weight: bold;">ILLIMITÉE</td>
+                                        </tr>
+                                    </table>
+
+                                    <!-- Informations spécifiques selon le type -->
+                                    <div t-if="carte.type_carte == 'association' and carte.association_id">
+                                        <hr style="margin: 15px 0;"/>
+                                        <p style="margin: 5px 0;"><strong>Association :</strong> <t t-esc="carte.association_id.name"/></p>
+                                    </div>
+                                    
+                                    <div t-if="carte.type_carte == 'entreprise' and carte.entreprise_id">
+                                        <hr style="margin: 15px 0;"/>
+                                        <p style="margin: 5px 0;"><strong>Entreprise :</strong> <t t-esc="carte.entreprise_id.name"/></p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Colonne droite - QR Code et Photo -->
+                            <div style="flex: 1; text-align: center;">
+                                
+                                <!-- Espace pour photo (placeholder) -->
+                                <div style="width: 150px; height: 180px; border: 2px dashed #ccc; margin: 0 auto 20px; 
+                                           display: flex; align-items: center; justify-content: center; background-color: #f8f9fa;">
+                                    <span style="color: #666; font-size: 12px;">PHOTO<br/>CITOYEN</span>
+                                </div>
+
+                                <!-- QR Code -->
+                                <div style="margin-bottom: 20px;">
+                                    <h5 style="color: #2E86AB; margin-bottom: 10px;">QR CODE</h5>
+                                    <div t-if="carte.qr_code_image" style="border: 1px solid #ddd; padding: 10px; background-color: white;">
+                                        <img t-att-src="image_data_uri(carte.qr_code_image)" 
+                                             style="width: 120px; height: 120px;"/>
+                                    </div>
+                                    <div t-if="not carte.qr_code_image" 
+                                         style="width: 120px; height: 120px; border: 2px dashed #ccc; margin: 0 auto;
+                                               display: flex; align-items: center; justify-content: center; background-color: #f8f9fa;">
+                                        <span style="color: #666; font-size: 10px;">QR CODE</span>
+                                    </div>
+                                </div>
+
+                                <!-- Signature -->
+                                <div style="margin-top: 30px;">
+                                    <div style="border-top: 1px solid #333; width: 120px; margin: 0 auto; padding-top: 5px;">
+                                        <small style="font-size: 10px;">Signature du Maire</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Pied de page -->
+                        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 2px solid #2E86AB;">
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">
+                                Cette carte est la propriété de la Mairie. En cas de perte, veuillez la signaler immédiatement.
+                            </p>
+                            <p style="margin: 5px 0; font-size: 12px; color: #666;">
+                                Pour toute information, contactez les services municipaux.
+                            </p>
+                            <p style="margin: 10px 0; font-size: 10px; color: #999;">
+                                Document généré le <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y à %H:%M')"/>
+                            </p>
+                        </div>
+
+                        <!-- Saut de page si plusieurs cartes -->
+                        <div t-if="not carte_last" style="page-break-after: always;"/>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+        <!-- Template pour carte format poche (optionnel) -->
+        <template id="report_carte_citoyen_pocket_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="carte">
+                    <div class="page" style="width: 85.6mm; height: 53.98mm; font-family: Arial, sans-serif; font-size: 8px; padding: 5mm;">
+                        
+                        <!-- Recto de la carte -->
+                        <div style="height: 100%; display: flex; flex-direction: column;">
+                            
+                            <!-- En-tête -->
+                            <div style="text-align: center; margin-bottom: 2mm;">
+                                <div style="font-size: 10px; font-weight: bold; color: #2E86AB;">MAIRIE</div>
+                                <div style="font-size: 8px; color: #F24236;">CARTE <t t-esc="carte.type_carte.upper()"/></div>
+                            </div>
+
+                            <!-- Corps -->
+                            <div style="flex: 1; display: flex;">
+                                
+                                <!-- Informations -->
+                                <div style="flex: 2; padding-right: 2mm;">
+                                    <div style="margin-bottom: 1mm;">
+                                        <strong><t t-esc="carte.citoyen_id.name"/></strong>
+                                    </div>
+                                    <div style="margin-bottom: 1mm;">
+                                        CIN: <strong><t t-esc="carte.citoyen_id.cin"/></strong>
+                                    </div>
+                                    <div style="margin-bottom: 1mm;">
+                                        Né(e) le: <t t-esc="carte.citoyen_id.date_naissance" t-options="{'widget': 'date'}"/>
+                                    </div>
+                                    <div style="margin-bottom: 1mm;">
+                                        N° Carte: <strong><t t-esc="carte.numero_carte"/></strong>
+                                    </div>
+                                    <div t-if="carte.date_expiration">
+                                        Expire: <t t-esc="carte.date_expiration" t-options="{'widget': 'date'}"/>
+                                    </div>
+                                </div>
+
+                                <!-- QR Code -->
+                                <div style="flex: 1; text-align: center;">
+                                    <div t-if="carte.qr_code_image">
+                                        <img t-att-src="image_data_uri(carte.qr_code_image)" 
+                                             style="width: 15mm; height: 15mm;"/>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Pied -->
+                            <div style="text-align: center; font-size: 6px; color: #666; margin-top: 1mm;">
+                                Document officiel - Ne pas plastifier
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Configuration Fiscalite -->
+        <record id="fiscalite_config_settings_view" model="ir.ui.view">
+            <field name="name">Configuration Fiscalite</field>
+            <field name="model">res.config.settings</field>
+            <field name="priority" eval="20"/>
+            <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//div[hasclass('settings')]" position="inside">
+                    <div class="app_settings_block" data-string="Fiscalite" string="Fiscalite" data-key="fiscalite">
+                        <h2>Fiscalite Municipale</h2>
+                        
+                        <!-- Parametres Generaux -->
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_active"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_active"/>
+                                    <div class="text-muted">
+                                        Active ou desactive le module de fiscalite
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Parametres de Calcul -->
+                        <h3>Parametres de Calcul</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_taux_majoration_defaut" string="Taux de Majoration par Defaut"/>
+                                    <field name="fiscalite_taux_majoration_defaut" class="o_light_label"/>
+                                    <div class="text-muted">
+                                        Taux de majoration par defaut pour les retards (%)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_delai_majoration_defaut" string="Delai de Majoration par Defaut"/>
+                                    <field name="fiscalite_delai_majoration_defaut" class="o_light_label"/>
+                                    <div class="text-muted">
+                                        Delai par defaut avant application des majorations (jours)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_delai_echeance_defaut" string="Delai d'Echeance par Defaut"/>
+                                    <field name="fiscalite_delai_echeance_defaut" class="o_light_label"/>
+                                    <div class="text-muted">
+                                        Delai par defaut pour le paiement des taxes (jours)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Parametres de Notification -->
+                        <h3>Notifications</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_notification_email"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_notification_email"/>
+                                    <div class="text-muted">
+                                        Envoyer des notifications par email
+                                    </div>
+                                    <div class="content-group" attrs="{'invisible': [('fiscalite_notification_email', '=', False)]}">
+                                        <div class="mt16">
+                                            <label for="fiscalite_email_expediteur" string="Email Expediteur"/>
+                                            <field name="fiscalite_email_expediteur" placeholder="fiscalite@mairie.sn"/>
+                                        </div>
+                                        <div class="mt8">
+                                            <button name="action_test_notification_email" type="object" 
+                                                    string="Tester l'Email" class="btn-link"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_notification_sms"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_notification_sms"/>
+                                    <div class="text-muted">
+                                        Envoyer des notifications par SMS
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Parametres de Relance -->
+                        <h3>Relances Automatiques</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_relance_automatique"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_relance_automatique"/>
+                                    <div class="text-muted">
+                                        Activer les relances automatiques
+                                    </div>
+                                    <div class="content-group" attrs="{'invisible': [('fiscalite_relance_automatique', '=', False)]}">
+                                        <div class="row mt16">
+                                            <div class="col-lg-6">
+                                                <label for="fiscalite_delai_premiere_relance" string="1ere Relance"/>
+                                                <field name="fiscalite_delai_premiere_relance"/>
+                                                <span> jours</span>
+                                            </div>
+                                            <div class="col-lg-6">
+                                                <label for="fiscalite_delai_deuxieme_relance" string="2eme Relance"/>
+                                                <field name="fiscalite_delai_deuxieme_relance"/>
+                                                <span> jours</span>
+                                            </div>
+                                        </div>
+                                        <div class="row mt8">
+                                            <div class="col-lg-6">
+                                                <label for="fiscalite_delai_mise_demeure" string="Mise en Demeure"/>
+                                                <field name="fiscalite_delai_mise_demeure"/>
+                                                <span> jours</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Parametres d'Integration -->
+                        <h3>Integrations</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_integration_urbanisme"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_integration_urbanisme"/>
+                                    <div class="text-muted">
+                                        Activer l'integration avec le module urbanisme
+                                    </div>
+                                    <div class="content-group" attrs="{'invisible': [('fiscalite_integration_urbanisme', '=', False)]}">
+                                        <div class="mt16">
+                                            <field name="fiscalite_calcul_automatique_urbanisme"/>
+                                            <label for="fiscalite_calcul_automatique_urbanisme" string="Calcul Automatique"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Parametres de Securite -->
+                        <h3>Securite et Validation</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_left_pane">
+                                    <field name="fiscalite_validation_paiement"/>
+                                </div>
+                                <div class="o_setting_right_pane">
+                                    <label for="fiscalite_validation_paiement"/>
+                                    <div class="text-muted">
+                                        Exiger une validation pour les paiements
+                                    </div>
+                                    <div class="content-group" attrs="{'invisible': [('fiscalite_validation_paiement', '=', False)]}">
+                                        <div class="mt16">
+                                            <label for="fiscalite_montant_max_caissier" string="Montant Maximum Caissier"/>
+                                            <field name="fiscalite_montant_max_caissier" widget="monetary"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Informations Municipalite -->
+                        <h3>Informations de la Municipalite</h3>
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="municipalite_nom" string="Nom de la Municipalite"/>
+                                    <field name="municipalite_nom" placeholder="Commune de..."/>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="municipalite_telephone" string="Telephone"/>
+                                    <field name="municipalite_telephone" placeholder="+221 XX XXX XX XX"/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 col-lg-6 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="municipalite_email" string="Email"/>
+                                    <field name="municipalite_email" placeholder="contact@mairie.sn"/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt16 o_settings_container">
+                            <div class="col-12 o_setting_box">
+                                <div class="o_setting_right_pane">
+                                    <label for="municipalite_adresse" string="Adresse Complete"/>
+                                    <field name="municipalite_adresse" placeholder="Adresse complete de la municipalite..."/>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="row mt32">
+                            <div class="col-12">
+                                <button name="action_reinitialiser_parametres" type="object" 
+                                        string="Reinitialiser aux Valeurs par Defaut" 
+                                        class="btn-link" 
+                                        confirm="Êtes-vous sûr de vouloir reinitialiser tous les parametres ?"/>
+                            </div>
+                        </div>
+                    </div>
+                </xpath>
+            </field>
+        </record>
+        
+        <!-- Action Configuration -->
+        <record id="action_fiscalite_config_settings" model="ir.actions.act_window">
+            <field name="name">Configuration Fiscalite</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="res_model">res.config.settings</field>
+            <field name="view_mode">form</field>
+            <field name="target">inline</field>
+            <field name="context">{'module': 'mairie_fiscalite'}</field>
+        </record>
+        
+    </data>
+</odoo>

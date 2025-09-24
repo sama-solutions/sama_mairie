@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Vue Kanban des autorisations -->
+        <record id="view_urbanisme_autorisation_kanban" model="ir.ui.view">
+            <field name="name">urbanisme.autorisation.kanban</field>
+            <field name="model">urbanisme.autorisation</field>
+            <field name="arch" type="xml">
+                <kanban default_group_by="state" class="o_kanban_small_column" quick_create="false">
+                    <field name="name"/>
+                    <field name="type_autorisation"/>
+                    <field name="demandeur_id"/>
+                    <field name="date_delivrance"/>
+                    <field name="date_expiration"/>
+                    <field name="expire_bientot"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.expire_bientot.raw_value ? 'oe_kanban_color_3' : ''}">
+                                <div class="oe_kanban_content">
+                                    <div class="o_kanban_record_top">
+                                        <div class="o_kanban_record_headings">
+                                            <strong class="o_kanban_record_title">
+                                                <field name="name"/>
+                                            </strong>
+                                            <small class="o_kanban_record_subtitle text-muted">
+                                                <field name="type_autorisation"/>
+                                            </small>
+                                        </div>
+                                    </div>
+                                    <div class="o_kanban_record_body">
+                                        <field name="demandeur_id"/>
+                                        <br/>
+                                        <small>
+                                            Délivrance: <field name="date_delivrance"/>
+                                        </small>
+                                        <t t-if="record.date_expiration.raw_value">
+                                            <br/>
+                                            <small t-attf-class="#{record.expire_bientot.raw_value ? 'text-warning' : ''}">
+                                                Expiration: <field name="date_expiration"/>
+                                            </small>
+                                        </t>
+                                        <t t-if="record.expire_bientot.raw_value">
+                                            <br/>
+                                            <span class="badge badge-warning">Expire bientôt</span>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- Vue Liste des autorisations -->
+        <record id="view_urbanisme_autorisation_tree" model="ir.ui.view">
+            <field name="name">urbanisme.autorisation.tree</field>
+            <field name="model">urbanisme.autorisation</field>
+            <field name="arch" type="xml">
+                <tree string="Autorisations d'Urbanisme" multi_edit="1" sample="1">
+                    <field name="name" readonly="1"/>
+                    <field name="type_autorisation"/>
+                    <field name="demandeur_id"/>
+                    <field name="adresse_projet"/>
+                    <field name="date_delivrance"/>
+                    <field name="date_expiration"/>
+                    <field name="state" decoration-success="state=='accorde'" decoration-danger="state=='refuse'" decoration-warning="expire_bientot"/>
+                    <field name="signataire_id"/>
+                    <field name="total_taxes" sum="Total"/>
+                    <field name="expire_bientot" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- Vue Formulaire des autorisations -->
+        <record id="view_urbanisme_autorisation_form" model="ir.ui.view">
+            <field name="name">urbanisme.autorisation.form</field>
+            <field name="model">urbanisme.autorisation</field>
+            <field name="arch" type="xml">
+                <form string="Autorisation d'Urbanisme">
+                    <header>
+                        <button name="action_accorder" type="object" string="Accorder" 
+                                class="btn-success" states="en_cours"/>
+                        <button name="action_refuser" type="object" string="Refuser" 
+                                class="btn-danger" states="en_cours"/>
+                        <button name="action_renouveler" type="object" string="Renouveler" 
+                                class="btn-primary" states="perime"/>
+                        <button name="action_annuler" type="object" string="Annuler" 
+                                states="accorde,perime"/>
+                        <field name="state" widget="statusbar" statusbar_visible="draft,en_cours,accorde"/>
+                    </header>
+                    <sheet>
+                        <widget name="web_ribbon" title="Expire bientôt" bg_color="bg-warning" 
+                                attrs="{'invisible': [('expire_bientot', '=', False)]}"/>
+                        
+                        <div class="oe_title">
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        
+                        <group>
+                            <group name="main_info">
+                                <field name="dossier_id" options="{'no_create': True}"/>
+                                <field name="type_autorisation"/>
+                                <field name="demandeur_id" readonly="1"/>
+                                <field name="adresse_projet" readonly="1"/>
+                                <field name="parcelle_cadastrale" readonly="1"/>
+                            </group>
+                            <group name="dates">
+                                <field name="date_delivrance"/>
+                                <field name="date_expiration" readonly="1"/>
+                                <field name="duree_validite" readonly="1"/>
+                                <field name="jours_avant_expiration" readonly="1"/>
+                                <field name="signataire_id"/>
+                            </group>
+                        </group>
+                        
+                        <group string="Détails techniques">
+                            <field name="surface_plancher"/>
+                            <field name="hauteur_max"/>
+                            <field name="nombre_logements"/>
+                            <field name="coefficient_emprise"/>
+                            <field name="coefficient_occupation"/>
+                        </group>
+                        
+                        <group string="Taxes et redevances">
+                            <field name="taxe_amenagement"/>
+                            <field name="redevance_archeologie"/>
+                            <field name="autres_taxes"/>
+                            <field name="total_taxes" readonly="1"/>
+                        </group>
+                        
+                        <group string="Prescriptions et contraintes">
+                            <field name="prescriptions" colspan="2"/>
+                            <field name="servitudes" colspan="2"/>
+                            <field name="contraintes_techniques" colspan="2"/>
+                            <field name="observations" colspan="2"/>
+                        </group>
+                        
+                        <notebook>
+                            <page string="Documents générés">
+                                <group>
+                                    <field name="arrete_ids" widget="many2many_binary"/>
+                                    <field name="certificat_ids" widget="many2many_binary"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- Vue Recherche des autorisations -->
+        <record id="view_urbanisme_autorisation_search" model="ir.ui.view">
+            <field name="name">urbanisme.autorisation.search</field>
+            <field name="model">urbanisme.autorisation</field>
+            <field name="arch" type="xml">
+                <search string="Rechercher Autorisations">
+                    <field name="name" string="Numéro"/>
+                    <field name="demandeur_id" string="Demandeur"/>
+                    <field name="adresse_projet" string="Adresse"/>
+                    <field name="dossier_id" string="Dossier"/>
+                    
+                    <filter string="Accordées" name="accordees" domain="[('state', '=', 'accorde')]"/>
+                    <filter string="Expire bientôt" name="expire_bientot" domain="[('expire_bientot', '=', True)]"/>
+                    <filter string="Périmées" name="perimees" domain="[('state', '=', 'perime')]"/>
+                    
+                    <separator/>
+                    <filter string="Certificats CUI" name="cui" domain="[('type_autorisation', '=', 'cui')]"/>
+                    <filter string="Certificats CUO" name="cuo" domain="[('type_autorisation', '=', 'cuo')]"/>
+                    <filter string="Permis individuels" name="pc_individuel" domain="[('type_autorisation', '=', 'pc_individuel')]"/>
+                    <filter string="Permis collectifs" name="pc_collectif" domain="[('type_autorisation', '=', 'pc_collectif')]"/>
+                    
+                    <group expand="0" string="Grouper par">
+                        <filter string="Statut" name="group_state" context="{'group_by': 'state'}"/>
+                        <filter string="Type" name="group_type" context="{'group_by': 'type_autorisation'}"/>
+                        <filter string="Mois de délivrance" name="group_month" context="{'group_by': 'date_delivrance:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- Actions -->
+        <record id="action_urbanisme_autorisation" model="ir.actions.act_window">
+            <field name="name">Autorisations d'Urbanisme</field>
+            <field name="res_model">urbanisme.autorisation</field>
+            <field name="view_mode">kanban,tree,form,graph</field>
+            <field name="search_view_id" ref="view_urbanisme_autorisation_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Aucune autorisation trouvée
+                </p>
+                <p>
+                    Les autorisations sont générées automatiquement lors de la validation des dossiers.
+                </p>
+            </field>
+        </record>
+
+        <record id="action_urbanisme_autorisation_accordees" model="ir.actions.act_window">
+            <field name="name">Autorisations accordées</field>
+            <field name="res_model">urbanisme.autorisation</field>
+            <field name="view_mode">kanban,tree,form</field>
+            <field name="domain">[('state', '=', 'accorde')]</field>
+            <field name="context">{'search_default_accordees': 1}</field>
+        </record>
+
+    </data>
+</odoo>

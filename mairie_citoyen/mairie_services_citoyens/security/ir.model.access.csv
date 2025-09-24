@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_services_item_user,access_services_item_user,model_mairie_services_citoyens_item,base.group_user,1,1,1,1
+access_services_request_user,access_services_request_user,model_mairie_services_citoyens_request,base.group_user,1,1,1,1
+access_services_item_portal,access_services_item_portal,model_mairie_services_citoyens_item,base.group_portal,1,0,0,0
+access_services_request_portal,access_services_request_portal,model_mairie_services_citoyens_request,base.group_portal,1,0,1,0

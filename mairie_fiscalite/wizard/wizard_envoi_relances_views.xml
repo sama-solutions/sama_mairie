@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        
+        <!-- Vue Formulaire Assistant Envoi Relances -->
+        <record id="wizard_envoi_relances_form" model="ir.ui.view">
+            <field name="name">Assistant Envoi Relances</field>
+            <field name="model">fiscalite.wizard.envoi.relances</field>
+            <field name="arch" type="xml">
+                <form string="Envoi de Relances">
+                    <header>
+                        <button name="action_previsualiser_avis" type="object" string="Previsualiser" 
+                                class="btn-secondary" icon="fa-eye"/>
+                        <button name="action_generer_modele_message" type="object" string="Generer Modele" 
+                                class="btn-info" icon="fa-magic"/>
+                        <button name="action_envoyer_relances" type="object" string="Envoyer Relances" 
+                                class="btn-primary" icon="fa-send"/>
+                        <button name="action_fermer" type="object" string="Fermer" 
+                                class="btn-default" icon="fa-times"/>
+                    </header>
+                    
+                    <sheet>
+                        <div class="oe_title">
+                            <h1>
+                                <i class="fa fa-bell-o"/> Assistant d'Envoi de Relances
+                            </h1>
+                        </div>
+                        
+                        <notebook>
+                            <page string="Selection des Avis" name="selection">
+                                <group>
+                                    <group string="Type de Selection">
+                                        <field name="type_selection" widget="radio"/>
+                                        <field name="nb_avis_eligibles" 
+                                               attrs="{'invisible': [('type_selection', '=', 'avis_specifiques')]}"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Avis Specifiques" 
+                                       attrs="{'invisible': [('type_selection', '!=', 'avis_specifiques')]}">
+                                    <field name="avis_imposition_ids" nolabel="1" 
+                                           widget="many2many_tags"/>
+                                </group>
+                                
+                                <group string="Criteres Automatiques" 
+                                       attrs="{'invisible': [('type_selection', '!=', 'automatique')]}">
+                                    <group>
+                                        <field name="jours_retard_min"/>
+                                        <field name="jours_retard_max"/>
+                                    </group>
+                                    <group>
+                                        <field name="montant_minimum" widget="monetary"/>
+                                        <field name="exclure_contentieux"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            
+                            <page string="Configuration Relance" name="configuration">
+                                <group>
+                                    <group string="Type et Mode">
+                                        <field name="type_relance"/>
+                                        <field name="mode_envoi"/>
+                                        <field name="date_relance"/>
+                                        <field name="delai_reponse"/>
+                                    </group>
+                                    <group string="Frais">
+                                        <field name="frais_relance" widget="monetary" 
+                                               attrs="{'invisible': [('type_relance', '=', 'amiable')]}"/>
+                                        <field name="frais_huissier" widget="monetary" 
+                                               attrs="{'invisible': [('type_relance', '!=', 'contentieux')]}"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Contenu de la Relance">
+                                    <field name="objet" placeholder="Objet de la relance"/>
+                                    <field name="message" nolabel="1" placeholder="Message de la relance" 
+                                           widget="text" height="150"/>
+                                </group>
+                                
+                                <div class="alert alert-info" role="alert">
+                                    <strong>Variables disponibles:</strong>
+                                    [NOM_CONTRIBUABLE], [NUMERO_FISCAL], [MONTANT_DU], [DATE_ECHEANCE], 
+                                    [JOURS_RETARD], [DATE_LIMITE]
+                                </div>
+                            </page>
+                            
+                            <page string="Resultats" name="resultats" 
+                                  attrs="{'invisible': [('nb_relances_envoyees', '=', 0)]}">
+                                <group>
+                                    <group string="Statistiques">
+                                        <field name="nb_relances_envoyees"/>
+                                        <field name="montant_total_relance" widget="monetary"/>
+                                    </group>
+                                </group>
+                                
+                                <group string="Message de Resultat" 
+                                       attrs="{'invisible': [('message_resultat', '=', False)]}">
+                                    <field name="message_resultat" nolabel="1" readonly="1"/>
+                                </group>
+                                
+                                <group string="Log d'Envoi" 
+                                       attrs="{'invisible': [('log_envoi', '=', False)]}">
+                                    <field name="log_envoi" nolabel="1" readonly="1" 
+                                           widget="text" height="200"/>
+                                </group>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+        
+        <!-- Action Assistant Envoi Relances -->
+        <record id="action_wizard_envoi_relances" model="ir.actions.act_window">
+            <field name="name">Envoyer des Relances</field>
+            <field name="res_model">fiscalite.wizard.envoi.relances</field>
+            <field name="view_mode">form</field>
+            <field name="target">new</field>
+            <field name="context">{}</field>
+        </record>
+        
+    </data>
+</odoo>
