@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Catégories de compétences -->
+        <record id="competence_cat_administrative" model="hr.competence.categorie">
+            <field name="name">Compétences Administratives</field>
+            <field name="description">Compétences liées à l'administration municipale</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_cat_technique" model="hr.competence.categorie">
+            <field name="name">Compétences Techniques</field>
+            <field name="description">Compétences techniques spécialisées</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <record id="competence_cat_juridique" model="hr.competence.categorie">
+            <field name="name">Compétences Juridiques</field>
+            <field name="description">Compétences en droit et réglementation</field>
+            <field name="sequence">30</field>
+        </record>
+        
+        <record id="competence_cat_financiere" model="hr.competence.categorie">
+            <field name="name">Compétences Financières</field>
+            <field name="description">Compétences en gestion financière et budgétaire</field>
+            <field name="sequence">40</field>
+        </record>
+        
+        <record id="competence_cat_communication" model="hr.competence.categorie">
+            <field name="name">Communication et Relations</field>
+            <field name="description">Compétences en communication et relations publiques</field>
+            <field name="sequence">50</field>
+        </record>
+        
+        <record id="competence_cat_informatique" model="hr.competence.categorie">
+            <field name="name">Compétences Informatiques</field>
+            <field name="description">Compétences en informatique et numérique</field>
+            <field name="sequence">60</field>
+        </record>
+        
+        <!-- Compétences administratives -->
+        <record id="competence_redaction_administrative" model="hr.competence">
+            <field name="name">Rédaction Administrative</field>
+            <field name="code">ADMIN001</field>
+            <field name="description">Capacité à rédiger des documents administratifs conformes</field>
+            <field name="categorie_id" ref="competence_cat_administrative"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_accueil_public" model="hr.competence">
+            <field name="name">Accueil du Public</field>
+            <field name="code">ADMIN002</field>
+            <field name="description">Capacité à accueillir et orienter le public</field>
+            <field name="categorie_id" ref="competence_cat_administrative"/>
+            <field name="type_competence">comportementale</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <record id="competence_gestion_dossiers" model="hr.competence">
+            <field name="name">Gestion des Dossiers</field>
+            <field name="code">ADMIN003</field>
+            <field name="description">Organisation et suivi des dossiers administratifs</field>
+            <field name="categorie_id" ref="competence_cat_administrative"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">2</field>
+            <field name="sequence">30</field>
+        </record>
+        
+        <!-- Compétences techniques -->
+        <record id="competence_urbanisme" model="hr.competence">
+            <field name="name">Urbanisme et Aménagement</field>
+            <field name="code">TECH001</field>
+            <field name="description">Connaissance de l'urbanisme et de l'aménagement du territoire</field>
+            <field name="categorie_id" ref="competence_cat_technique"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">4</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_voirie" model="hr.competence">
+            <field name="name">Voirie et Réseaux</field>
+            <field name="code">TECH002</field>
+            <field name="description">Gestion de la voirie et des réseaux urbains</field>
+            <field name="categorie_id" ref="competence_cat_technique"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <record id="competence_environnement" model="hr.competence">
+            <field name="name">Environnement et Assainissement</field>
+            <field name="code">TECH003</field>
+            <field name="description">Gestion environnementale et assainissement</field>
+            <field name="categorie_id" ref="competence_cat_technique"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">30</field>
+        </record>
+        
+        <!-- Compétences juridiques -->
+        <record id="competence_droit_public" model="hr.competence">
+            <field name="name">Droit Public</field>
+            <field name="code">JURID001</field>
+            <field name="description">Connaissance du droit public et administratif</field>
+            <field name="categorie_id" ref="competence_cat_juridique"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">4</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_marches_publics" model="hr.competence">
+            <field name="name">Marchés Publics</field>
+            <field name="code">JURID002</field>
+            <field name="description">Procédures de marchés publics</field>
+            <field name="categorie_id" ref="competence_cat_juridique"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">4</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <!-- Compétences financières -->
+        <record id="competence_budget_public" model="hr.competence">
+            <field name="name">Budget Public</field>
+            <field name="code">FINAN001</field>
+            <field name="description">Élaboration et suivi du budget municipal</field>
+            <field name="categorie_id" ref="competence_cat_financiere"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">4</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_comptabilite_publique" model="hr.competence">
+            <field name="name">Comptabilité Publique</field>
+            <field name="code">FINAN002</field>
+            <field name="description">Principes de comptabilité publique</field>
+            <field name="categorie_id" ref="competence_cat_financiere"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">4</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <record id="competence_fiscalite_locale" model="hr.competence">
+            <field name="name">Fiscalité Locale</field>
+            <field name="code">FINAN003</field>
+            <field name="description">Gestion des impôts et taxes locales</field>
+            <field name="categorie_id" ref="competence_cat_financiere"/>
+            <field name="type_competence">technique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">30</field>
+        </record>
+        
+        <!-- Compétences communication -->
+        <record id="competence_communication_publique" model="hr.competence">
+            <field name="name">Communication Publique</field>
+            <field name="code">COMM001</field>
+            <field name="description">Techniques de communication institutionnelle</field>
+            <field name="categorie_id" ref="competence_cat_communication"/>
+            <field name="type_competence">comportementale</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_relations_publiques" model="hr.competence">
+            <field name="name">Relations Publiques</field>
+            <field name="code">COMM002</field>
+            <field name="description">Gestion des relations avec les citoyens et partenaires</field>
+            <field name="categorie_id" ref="competence_cat_communication"/>
+            <field name="type_competence">comportementale</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <!-- Compétences informatiques -->
+        <record id="competence_bureautique" model="hr.competence">
+            <field name="name">Bureautique</field>
+            <field name="code">INFO001</field>
+            <field name="description">Maîtrise des outils bureautiques (Word, Excel, etc.)</field>
+            <field name="categorie_id" ref="competence_cat_informatique"/>
+            <field name="type_competence">informatique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">10</field>
+        </record>
+        
+        <record id="competence_sig" model="hr.competence">
+            <field name="name">Systèmes d'Information Géographique</field>
+            <field name="code">INFO002</field>
+            <field name="description">Utilisation des SIG pour l'aménagement</field>
+            <field name="categorie_id" ref="competence_cat_informatique"/>
+            <field name="type_competence">informatique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <record id="competence_logiciels_municipaux" model="hr.competence">
+            <field name="name">Logiciels Municipaux</field>
+            <field name="code">INFO003</field>
+            <field name="description">Maîtrise des logiciels spécialisés municipaux</field>
+            <field name="categorie_id" ref="competence_cat_informatique"/>
+            <field name="type_competence">informatique</field>
+            <field name="niveau_requis_min">3</field>
+            <field name="sequence">30</field>
+        </record>
+        
+    </data>
+</odoo>

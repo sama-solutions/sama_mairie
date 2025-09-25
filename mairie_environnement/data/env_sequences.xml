@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Séquences Environnementales -->
+    
+    <!-- Séquence Gestion Déchets -->
+    <record id="seq_env_gestion_dechets" model="ir.sequence">
+        <field name="name">Gestion Déchets Environnement</field>
+        <field name="code">env.gestion.dechets</field>
+        <field name="prefix">DEC</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">4</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+    <!-- Séquence Pollution -->
+    <record id="seq_env_pollution" model="ir.sequence">
+        <field name="name">Mesures Pollution</field>
+        <field name="code">env.pollution</field>
+        <field name="prefix">POL</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">6</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+    <!-- Séquence Capteurs IoT -->
+    <record id="seq_env_capteur_iot" model="ir.sequence">
+        <field name="name">Capteurs IoT Environnement</field>
+        <field name="code">env.capteur.iot</field>
+        <field name="prefix">CAP</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+    <!-- Séquence Installations Énergie -->
+    <record id="seq_env_energie" model="ir.sequence">
+        <field name="name">Installations Énergie</field>
+        <field name="code">env.energie</field>
+        <field name="prefix">ENR</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+    <!-- Séquence Projets Environnementaux -->
+    <record id="seq_env_projets" model="ir.sequence">
+        <field name="name">Projets Environnementaux</field>
+        <field name="code">env.projets</field>
+        <field name="prefix">PRJ-ENV</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">3</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+    <!-- Séquence Stations Mesure -->
+    <record id="seq_env_station_mesure" model="ir.sequence">
+        <field name="name">Stations Mesure</field>
+        <field name="code">env.station.mesure</field>
+        <field name="prefix">STA</field>
+        <field name="suffix">%(year)s</field>
+        <field name="padding">2</field>
+        <field name="number_next">1</field>
+        <field name="number_increment">1</field>
+        <field name="implementation">standard</field>
+    </record>
+    
+</odoo>

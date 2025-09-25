@@ -1,0 +1,843 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ===== VUES VOIRIE ===== -->
+    
+    <!-- Vue Liste Voies -->
+    <record id="st_voie_tree_view" model="ir.ui.view">
+        <field name="name">st.voie.tree</field>
+        <field name="model">st.voie</field>
+        <field name="arch" type="xml">
+            <tree string="Voies Municipales" decoration-danger="etat_general == 'mauvais'" 
+                  decoration-warning="etat_general == 'moyen'" decoration-success="etat_general == 'excellent'">
+                <field name="numero_voie"/>
+                <field name="nom_voie"/>
+                <field name="type_voie"/>
+                <field name="commune_id"/>
+                <field name="quartier_debut_id"/>
+                <field name="longueur_km" widget="float" digits="[16,3]"/>
+                <field name="largeur_moyenne_m" widget="float" digits="[16,1]"/>
+                <field name="type_revetement"/>
+                <field name="etat_general" widget="badge"/>
+                <field name="note_etat" widget="progressbar"/>
+                <field name="nb_defauts" widget="integer"/>
+                <field name="cout_renovation_estime" widget="monetary"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Voie -->
+    <record id="st_voie_form_view" model="ir.ui.view">
+        <field name="name">st.voie.form</field>
+        <field name="model">st.voie</field>
+        <field name="arch" type="xml">
+            <form string="Voie Municipale">
+                <header>
+                    <button name="action_programmer_renovation" type="object" string="Programmer Rénovation" 
+                            class="btn-primary" attrs="{'invisible': [('etat_general', 'in', ['excellent', 'bon'])]}"/>
+                    <button name="action_signaler_defaut" type="object" string="Signaler Défaut" 
+                            class="btn-warning"/>
+                    <button name="action_calculer_itineraire" type="object" string="Calculer Itinéraire" 
+                            class="btn-info"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_defauts" type="object" class="oe_stat_button" icon="fa-exclamation-triangle">
+                            <field name="nb_defauts" widget="statinfo" string="Défauts"/>
+                        </button>
+                        <button name="action_view_interventions" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="nb_interventions_annee" widget="statinfo" string="Interventions"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="numero_voie" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="nom_voie"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group name="identification">
+                            <field name="type_voie"/>
+                            <field name="classification_administrative"/>
+                            <field name="commune_id"/>
+                            <field name="quartier_debut_id" domain="[('commune_id', '=', commune_id)]"/>
+                            <field name="quartier_fin_id" domain="[('commune_id', '=', commune_id)]"/>
+                        </group>
+                        <group name="caracteristiques">
+                            <field name="longueur_km" widget="float" digits="[16,3]"/>
+                            <field name="largeur_moyenne_m" widget="float" digits="[16,1]"/>
+                            <field name="surface_m2" readonly="1"/>
+                            <field name="type_revetement"/>
+                            <field name="nb_voies_circulation"/>
+                            <field name="sens_circulation"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Localisation" name="localisation">
+                            <group>
+                                <group name="coordonnees">
+                                    <field name="coordonnees_debut" widget="gps_coordinates"/>
+                                    <field name="coordonnees_fin" widget="gps_coordinates"/>
+                                    <field name="trace_gps_complet"/>
+                                </group>
+                                <group name="environnement">
+                                    <field name="altitude_moyenne"/>
+                                    <field name="pente_moyenne"/>
+                                    <field name="zone_inondable"/>
+                                    <field name="contraintes_acces"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="État &amp; Maintenance" name="etat">
+                            <group>
+                                <group name="etat_actuel">
+                                    <field name="etat_general" widget="radio"/>
+                                    <field name="note_etat" widget="progressbar" readonly="1"/>
+                                    <field name="date_derniere_inspection"/>
+                                    <field name="prochaine_inspection" readonly="1"/>
+                                </group>
+                                <group name="maintenance">
+                                    <field name="derniere_renovation"/>
+                                    <field name="prochaine_renovation" readonly="1"/>
+                                    <field name="frequence_entretien_mois"/>
+                                    <field name="cout_entretien_annuel" widget="monetary" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="defauts_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="type_defaut"/>
+                                    <field name="severite"/>
+                                    <field name="localisation_km"/>
+                                    <field name="description"/>
+                                    <field name="date_detection"/>
+                                    <field name="etat_reparation"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Coûts &amp; Budget" name="couts">
+                            <group>
+                                <group name="couts_construction">
+                                    <field name="cout_construction" widget="monetary"/>
+                                    <field name="cout_m2_construction" widget="monetary" readonly="1"/>
+                                    <field name="date_construction"/>
+                                </group>
+                                <group name="couts_renovation">
+                                    <field name="cout_renovation_estime" widget="monetary" readonly="1"/>
+                                    <field name="cout_m2_renovation" widget="monetary" readonly="1"/>
+                                    <field name="budget_entretien_annuel" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Équipements" name="equipements">
+                            <group>
+                                <group name="eclairage">
+                                    <field name="eclairage_public"/>
+                                    <field name="nb_points_lumineux" readonly="1"/>
+                                </group>
+                                <group name="signalisation">
+                                    <field name="signalisation_horizontale"/>
+                                    <field name="signalisation_verticale"/>
+                                    <field name="feux_circulation"/>
+                                </group>
+                            </group>
+                            <group>
+                                <group name="drainage">
+                                    <field name="systeme_drainage"/>
+                                    <field name="nb_bouches_egout"/>
+                                    <field name="evacuation_eaux_pluviales"/>
+                                </group>
+                                <group name="autres">
+                                    <field name="trottoirs"/>
+                                    <field name="stationnement"/>
+                                    <field name="transport_public"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Climat Sénégal" name="climat">
+                            <group>
+                                <field name="resistance_hivernage"/>
+                                <field name="problemes_inondation"/>
+                                <field name="adaptation_harmattan"/>
+                                <field name="contraintes_climatiques"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban Voies -->
+    <record id="st_voie_kanban_view" model="ir.ui.view">
+        <field name="name">st.voie.kanban</field>
+        <field name="model">st.voie</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="nom_voie"/>
+                                    </strong>
+                                    <br/>
+                                    <span class="o_kanban_record_subtitle">
+                                        <field name="type_voie"/> - <field name="commune_id"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div class="o_kanban_tags_section">
+                                    <span class="badge badge-pill" t-attf-class="badge-#{record.etat_general.raw_value == 'mauvais' and 'danger' or record.etat_general.raw_value == 'moyen' and 'warning' or 'success'}">
+                                        <field name="etat_general"/>
+                                    </span>
+                                    <span class="badge badge-secondary">
+                                        <field name="type_revetement"/>
+                                    </span>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span><field name="longueur_km"/> km</span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="note_etat" widget="progressbar"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- ===== VUES ÉCLAIRAGE PUBLIC ===== -->
+    
+    <!-- Vue Liste Points Lumineux -->
+    <record id="st_point_lumineux_tree_view" model="ir.ui.view">
+        <field name="name">st.point.lumineux.tree</field>
+        <field name="model">st.point.lumineux</field>
+        <field name="arch" type="xml">
+            <tree string="Points Lumineux" decoration-danger="etat_fonctionnel in ('defaillant', 'hors_service')" 
+                  decoration-warning="etat_fonctionnel == 'intermittent'">
+                <field name="numero_point"/>
+                <field name="designation_complete"/>
+                <field name="commune_id"/>
+                <field name="voie_id"/>
+                <field name="type_luminaire"/>
+                <field name="puissance_watts"/>
+                <field name="etat_fonctionnel" widget="badge"/>
+                <field name="etat_physique"/>
+                <field name="consommation_kwh_mois" widget="float" digits="[16,1]"/>
+                <field name="cout_electricite_mensuel" widget="monetary"/>
+                <field name="derniere_verification"/>
+                <field name="prochaine_maintenance"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Point Lumineux -->
+    <record id="st_point_lumineux_form_view" model="ir.ui.view">
+        <field name="name">st.point.lumineux.form</field>
+        <field name="model">st.point.lumineux</field>
+        <field name="arch" type="xml">
+            <form string="Point Lumineux">
+                <header>
+                    <button name="action_signaler_panne" type="object" string="Signaler Panne" 
+                            class="btn-warning" attrs="{'invisible': [('etat_fonctionnel', '=', 'fonctionnel')]}"/>
+                    <button name="action_programmer_maintenance" type="object" string="Programmer Maintenance" 
+                            class="btn-primary"/>
+                    <button name="action_remplacer_luminaire" type="object" string="Remplacer Luminaire" 
+                            class="btn-secondary"/>
+                    <button name="action_tester_fonctionnement" type="object" string="Tester" 
+                            class="btn-info"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_interventions" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="nb_interventions_annee" widget="statinfo" string="Interventions"/>
+                        </button>
+                        <button name="action_view_statistiques" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Statistiques</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="numero_point" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="designation_complete" readonly="1"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group name="localisation">
+                            <field name="commune_id"/>
+                            <field name="quartier_id" domain="[('commune_id', '=', commune_id)]"/>
+                            <field name="voie_id" domain="[('commune_id', '=', commune_id)]"/>
+                            <field name="adresse_precise"/>
+                            <field name="coordonnees_gps" widget="gps_coordinates"/>
+                            <field name="position_voie"/>
+                            <field name="hauteur_sol"/>
+                        </group>
+                        <group name="technique">
+                            <field name="type_support"/>
+                            <field name="type_luminaire"/>
+                            <field name="puissance_watts"/>
+                            <field name="tension_alimentation"/>
+                            <field name="flux_lumineux_lumens"/>
+                            <field name="temperature_couleur"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Caractéristiques" name="caracteristiques">
+                            <group>
+                                <group name="support">
+                                    <field name="materiau_poteau"/>
+                                    <field name="hauteur_poteau_m"/>
+                                    <field name="type_fixation"/>
+                                </group>
+                                <group name="visibilite">
+                                    <field name="retroreflexion"/>
+                                    <field name="classe_retroreflexion"/>
+                                    <field name="eclairage_integre"/>
+                                    <field name="type_eclairage"/>
+                                    <field name="visibilite_nuit"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Alimentation" name="alimentation">
+                            <group>
+                                <field name="circuit_electrique"/>
+                                <field name="armoire_commande_id"/>
+                                <field name="compteur_electrique"/>
+                                <field name="consommation_kwh_mois" readonly="1"/>
+                            </group>
+                        </page>
+                        
+                        <page string="État &amp; Fonctionnement" name="etat">
+                            <group>
+                                <group name="etat_actuel">
+                                    <field name="etat_fonctionnel" widget="radio"/>
+                                    <field name="etat_physique"/>
+                                    <field name="derniere_verification"/>
+                                    <field name="prochaine_verification" readonly="1"/>
+                                </group>
+                                <group name="performance">
+                                    <field name="taux_disponibilite" widget="progressbar" readonly="1"/>
+                                    <field name="nb_pannes_annee" readonly="1"/>
+                                    <field name="duree_moyenne_panne" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Programmation" name="programmation">
+                            <group>
+                                <field name="allumage_automatique"/>
+                                <field name="heure_allumage" widget="float_time"/>
+                                <field name="heure_extinction" widget="float_time"/>
+                                <field name="capteur_crepusculaire"/>
+                                <field name="detecteur_mouvement"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Installation &amp; Maintenance" name="installation">
+                            <group>
+                                <group name="installation">
+                                    <field name="date_installation"/>
+                                    <field name="installateur"/>
+                                    <field name="garantie_fin"/>
+                                    <field name="duree_vie_estimee" readonly="1"/>
+                                    <field name="date_remplacement_prevue" readonly="1"/>
+                                </group>
+                                <group name="maintenance">
+                                    <field name="derniere_maintenance"/>
+                                    <field name="prochaine_maintenance" readonly="1"/>
+                                    <field name="frequence_maintenance_mois"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Coûts" name="couts">
+                            <group>
+                                <field name="cout_installation" widget="monetary"/>
+                                <field name="cout_maintenance_annuel" widget="monetary" readonly="1"/>
+                                <field name="cout_electricite_mensuel" widget="monetary" readonly="1"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Adaptation Locale" name="adaptation">
+                            <group>
+                                <field name="resistance_corrosion"/>
+                                <field name="protection_vandalisme"/>
+                                <field name="adaptation_climat"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- ===== VUES GESTION DÉCHETS ===== -->
+    
+    <!-- Vue Liste Zones Collecte -->
+    <record id="st_zone_collecte_tree_view" model="ir.ui.view">
+        <field name="name">st.zone.collecte.tree</field>
+        <field name="model">st.zone.collecte</field>
+        <field name="arch" type="xml">
+            <tree string="Zones de Collecte">
+                <field name="numero_zone"/>
+                <field name="nom_zone"/>
+                <field name="commune_id"/>
+                <field name="population_estimee"/>
+                <field name="frequence_collecte"/>
+                <field name="nb_points_collecte"/>
+                <field name="production_mensuelle" widget="float" digits="[16,1]"/>
+                <field name="taux_remplissage_moyen" widget="progressbar"/>
+                <field name="regularite_collecte" widget="progressbar"/>
+                <field name="cout_collecte_mensuel" widget="monetary"/>
+                <field name="prochaine_tournee"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Zone Collecte -->
+    <record id="st_zone_collecte_form_view" model="ir.ui.view">
+        <field name="name">st.zone.collecte.form</field>
+        <field name="model">st.zone.collecte</field>
+        <field name="arch" type="xml">
+            <form string="Zone de Collecte">
+                <header>
+                    <button name="action_programmer_tournee" type="object" string="Programmer Tournée" 
+                            class="btn-primary"/>
+                    <button name="action_optimiser_tournee" type="object" string="Optimiser Itinéraire" 
+                            class="btn-info"/>
+                    <button name="action_analyser_performance" type="object" string="Analyser Performance" 
+                            class="btn-secondary"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_points_collecte" type="object" class="oe_stat_button" icon="fa-trash">
+                            <field name="nb_points_collecte" widget="statinfo" string="Points Collecte"/>
+                        </button>
+                        <button name="action_view_tournees" type="object" class="oe_stat_button" icon="fa-truck">
+                            <field name="nb_tournees_mois" widget="statinfo" string="Tournées/Mois"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="numero_zone" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="nom_zone"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group name="localisation">
+                            <field name="commune_id"/>
+                            <field name="surface_km2"/>
+                            <field name="perimetre_gps"/>
+                        </group>
+                        <group name="demographie">
+                            <field name="population_estimee"/>
+                            <field name="nb_menages"/>
+                            <field name="nb_commerces"/>
+                            <field name="densite_population" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Types Déchets" name="types_dechets">
+                            <group>
+                                <field name="collecte_menagere"/>
+                                <field name="collecte_selective"/>
+                                <field name="collecte_verts"/>
+                                <field name="collecte_encombrants"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Production" name="production">
+                            <group>
+                                <group name="production_actuelle">
+                                    <field name="production_kg_jour" readonly="1"/>
+                                    <field name="production_kg_habitant_jour"/>
+                                    <field name="production_mensuelle" readonly="1"/>
+                                </group>
+                                <group name="capacite">
+                                    <field name="capacite_totale_m3" readonly="1"/>
+                                    <field name="taux_remplissage_moyen" widget="progressbar" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Planification" name="planification">
+                            <group>
+                                <group name="collecte">
+                                    <field name="frequence_collecte"/>
+                                    <field name="jours_collecte"/>
+                                    <field name="heure_debut_collecte" widget="float_time"/>
+                                    <field name="heure_fin_collecte" widget="float_time"/>
+                                    <field name="duree_collecte_heures" readonly="1"/>
+                                </group>
+                                <group name="equipe">
+                                    <field name="chef_equipe_id"/>
+                                    <field name="equipe_collecte_ids" widget="many2many_tags"/>
+                                    <field name="vehicules_assignes_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Performance" name="performance">
+                            <group>
+                                <group name="indicateurs">
+                                    <field name="taux_couverture" widget="progressbar"/>
+                                    <field name="regularite_collecte" widget="progressbar" readonly="1"/>
+                                    <field name="satisfaction_usagers"/>
+                                </group>
+                                <group name="couts">
+                                    <field name="cout_collecte_mensuel" widget="monetary" readonly="1"/>
+                                    <field name="cout_par_tonne" widget="monetary" readonly="1"/>
+                                    <field name="cout_par_habitant" widget="monetary" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Contraintes Locales" name="contraintes">
+                            <group>
+                                <field name="acces_difficile"/>
+                                <field name="zone_inondable"/>
+                                <field name="contraintes_hivernage"/>
+                                <field name="adaptation_locale"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Points de Collecte" name="points_collecte">
+                            <field name="points_collecte_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="numero_point"/>
+                                    <field name="nom_point"/>
+                                    <field name="type_contenant"/>
+                                    <field name="capacite_m3"/>
+                                    <field name="taux_remplissage" widget="progressbar"/>
+                                    <field name="etat_contenant"/>
+                                    <field name="derniere_collecte"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- ===== VUES ESPACES VERTS ===== -->
+    
+    <!-- Vue Liste Espaces Verts -->
+    <record id="st_espace_vert_tree_view" model="ir.ui.view">
+        <field name="name">st.espace.vert.tree</field>
+        <field name="model">st.espace.vert</field>
+        <field name="arch" type="xml">
+            <tree string="Espaces Verts" decoration-success="etat_general == 'excellent'" 
+                  decoration-warning="etat_general == 'moyen'" decoration-danger="etat_general in ('mauvais', 'degrade')">
+                <field name="numero_espace"/>
+                <field name="nom_espace"/>
+                <field name="type_espace"/>
+                <field name="commune_id"/>
+                <field name="surface_m2"/>
+                <field name="pourcentage_plante" widget="progressbar"/>
+                <field name="nb_arbres"/>
+                <field name="nb_especes_differentes"/>
+                <field name="etat_general" widget="badge"/>
+                <field name="note_etat" widget="progressbar"/>
+                <field name="biodiversite_score" widget="progressbar"/>
+                <field name="cout_entretien_annuel" widget="monetary"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Espace Vert -->
+    <record id="st_espace_vert_form_view" model="ir.ui.view">
+        <field name="name">st.espace.vert.form</field>
+        <field name="model">st.espace.vert</field>
+        <field name="arch" type="xml">
+            <form string="Espace Vert">
+                <header>
+                    <button name="action_programmer_entretien" type="object" string="Programmer Entretien" 
+                            class="btn-primary"/>
+                    <button name="action_planifier_plantation" type="object" string="Planifier Plantation" 
+                            class="btn-success"/>
+                    <button name="action_gerer_especes" type="object" string="Gérer Espèces" 
+                            class="btn-info"/>
+                    <button name="action_analyser_impact_environnemental" type="object" string="Impact Environnemental" 
+                            class="btn-secondary"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_especes" type="object" class="oe_stat_button" icon="fa-leaf">
+                            <field name="nb_especes_differentes" widget="statinfo" string="Espèces"/>
+                        </button>
+                        <button name="action_view_interventions" type="object" class="oe_stat_button" icon="fa-wrench">
+                            <field name="nb_interventions_annee" widget="statinfo" string="Interventions"/>
+                        </button>
+                        <button name="action_view_impact" type="object" class="oe_stat_button" icon="fa-globe">
+                            <div class="o_stat_info">
+                                <span class="o_stat_value"><field name="captation_co2_tonnes_an" widget="float" digits="[16,1]"/></span>
+                                <span class="o_stat_text">tonnes CO2/an</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="numero_espace" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="nom_espace"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group name="identification">
+                            <field name="type_espace"/>
+                            <field name="commune_id"/>
+                            <field name="quartier_id" domain="[('commune_id', '=', commune_id)]"/>
+                            <field name="adresse"/>
+                            <field name="coordonnees_gps" widget="gps_coordinates"/>
+                        </group>
+                        <group name="caracteristiques">
+                            <field name="surface_m2"/>
+                            <field name="surface_plantee_m2"/>
+                            <field name="pourcentage_plante" widget="progressbar" readonly="1"/>
+                            <field name="altitude_moyenne"/>
+                            <field name="exposition"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Végétation" name="vegetation">
+                            <group>
+                                <group name="arbres">
+                                    <field name="nb_arbres"/>
+                                    <field name="nb_arbustes"/>
+                                    <field name="nb_especes_differentes" readonly="1"/>
+                                </group>
+                                <group name="surfaces">
+                                    <field name="surface_gazon_m2"/>
+                                    <field name="surface_massifs_m2"/>
+                                    <field name="surface_allees_m2"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="especes_locales"/>
+                                <field name="especes_resistantes_secheresse"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Équipements" name="equipements">
+                            <group>
+                                <group name="arrosage">
+                                    <field name="systeme_arrosage"/>
+                                    <field name="type_arrosage"/>
+                                    <field name="source_eau"/>
+                                </group>
+                                <group name="amenagements">
+                                    <field name="eclairage"/>
+                                    <field name="mobilier_urbain"/>
+                                    <field name="aires_jeux"/>
+                                    <field name="equipements_sport"/>
+                                    <field name="cloture"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Accès &amp; Usage" name="acces">
+                            <group>
+                                <group name="acces">
+                                    <field name="acces_public"/>
+                                    <field name="horaires_ouverture"/>
+                                    <field name="frequentation_estimee"/>
+                                    <field name="usage_principal"/>
+                                </group>
+                                <group name="responsabilite">
+                                    <field name="responsable_id"/>
+                                    <field name="equipe_entretien_ids" widget="many2many_tags"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="État &amp; Maintenance" name="etat">
+                            <group>
+                                <group name="etat_actuel">
+                                    <field name="etat_general" widget="radio"/>
+                                    <field name="note_etat" widget="progressbar" readonly="1"/>
+                                    <field name="derniere_renovation"/>
+                                    <field name="prochaine_renovation" readonly="1"/>
+                                </group>
+                                <group name="entretien">
+                                    <field name="frequence_tonte"/>
+                                    <field name="frequence_arrosage"/>
+                                    <field name="periode_plantation"/>
+                                    <field name="prochaine_intervention" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Coûts" name="couts">
+                            <group>
+                                <group name="couts_creation">
+                                    <field name="cout_creation" widget="monetary"/>
+                                </group>
+                                <group name="couts_entretien">
+                                    <field name="cout_entretien_annuel" widget="monetary" readonly="1"/>
+                                    <field name="cout_entretien_m2" widget="monetary" readonly="1"/>
+                                    <field name="budget_entretien_annuel" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Impact Environnemental" name="environnement">
+                            <group>
+                                <group name="biodiversite">
+                                    <field name="biodiversite_score" widget="progressbar" readonly="1"/>
+                                </group>
+                                <group name="climat">
+                                    <field name="captation_co2_tonnes_an" readonly="1"/>
+                                    <field name="production_oxygene_kg_an" readonly="1"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="adaptation_hivernage"/>
+                                <field name="resistance_harmattan"/>
+                                <field name="gestion_eau_pluie"/>
+                                <field name="protection_erosion"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Espèces Végétales" name="especes">
+                            <field name="especes_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="nom_espece"/>
+                                    <field name="type_vegetal"/>
+                                    <field name="quantite"/>
+                                    <field name="espece_locale"/>
+                                    <field name="resistance_secheresse"/>
+                                    <field name="etat_sante"/>
+                                    <field name="date_plantation"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- ===== ACTIONS ===== -->
+    
+    <!-- Action Voies -->
+    <record id="st_voie_action" model="ir.actions.act_window">
+        <field name="name">Voies Municipales</field>
+        <field name="res_model">st.voie</field>
+        <field name="view_mode">tree,kanban,form,map</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle voie municipale
+            </p>
+            <p>
+                Gérez le réseau de voirie municipal : état, maintenance, défauts et rénovations.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Points Lumineux -->
+    <record id="st_point_lumineux_action" model="ir.actions.act_window">
+        <field name="name">Éclairage Public</field>
+        <field name="res_model">st.point.lumineux</field>
+        <field name="view_mode">tree,kanban,form,map</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau point lumineux
+            </p>
+            <p>
+                Gérez l'éclairage public municipal : maintenance, consommation et pannes.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Zones Collecte -->
+    <record id="st_zone_collecte_action" model="ir.actions.act_window">
+        <field name="name">Gestion Déchets</field>
+        <field name="res_model">st.zone.collecte</field>
+        <field name="view_mode">tree,kanban,form,map</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle zone de collecte
+            </p>
+            <p>
+                Gérez la collecte des déchets : zones, tournées et optimisation.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Espaces Verts -->
+    <record id="st_espace_vert_action" model="ir.actions.act_window">
+        <field name="name">Espaces Verts</field>
+        <field name="res_model">st.espace.vert</field>
+        <field name="view_mode">tree,kanban,form,map</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouvel espace vert
+            </p>
+            <p>
+                Gérez les espaces verts municipaux : entretien, biodiversité et impact environnemental.
+            </p>
+        </field>
+    </record>
+    
+</odoo>

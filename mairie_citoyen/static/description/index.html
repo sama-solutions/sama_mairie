@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMA Mairie - Citoyen</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .feature h3 {
+            color: #f39c12;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .stats {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .cta {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .cta h2 {
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #27ae60;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👥 SAMA MAIRIE - CITOYEN</h1>
+            <p>Socle Fondamental de Gestion des Citoyens Municipaux</p>
+        </div>
+
+        <div class="content">
+            <h2>🏛️ Base de l'Écosystème SAMA MAIRIE</h2>
+            <p>Le module <strong>MAIRIE_CITOYEN</strong> constitue le socle fondamental de l'écosystème SAMA MAIRIE, offrant une gestion complète et unifiée des citoyens avec conformité totale à la réglementation sénégalaise.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">👤</div>
+                    <h3>Gestion Citoyens Complète</h3>
+                    <ul>
+                        <li>Profils citoyens détaillés</li>
+                        <li>Informations personnelles sécurisées</li>
+                        <li>Historique complet interactions</li>
+                        <li>Documents numériques</li>
+                        <li>Validation identité</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🏠</div>
+                    <h3>Adresses et Localisation</h3>
+                    <ul>
+                        <li>Géolocalisation précise</li>
+                        <li>Adresses multiples</li>
+                        <li>Quartiers et zones</li>
+                        <li>Cartographie intégrée</li>
+                        <li>Validation GPS</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📱</div>
+                    <h3>Contact Multi-Canal</h3>
+                    <ul>
+                        <li>Téléphones multiples</li>
+                        <li>Emails validés</li>
+                        <li>Réseaux sociaux</li>
+                        <li>Préférences communication</li>
+                        <li>Historique contacts</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Relations Familiales</h3>
+                    <ul>
+                        <li>Liens familiaux</li>
+                        <li>Foyers fiscaux</li>
+                        <li>Représentants légaux</li>
+                        <li>Contacts d'urgence</li>
+                        <li>Arbre généalogique</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Sécurité et Conformité</h3>
+                    <ul>
+                        <li>Protection données RGPD</li>
+                        <li>Conformité réglementation</li>
+                        <li>Audit et traçabilité</li>
+                        <li>Chiffrement données</li>
+                        <li>Accès contrôlé</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Intégration Écosystème</h3>
+                    <ul>
+                        <li>Base tous modules SAMA</li>
+                        <li>APIs standardisées</li>
+                        <li>Synchronisation temps réel</li>
+                        <li>Extensibilité garantie</li>
+                        <li>Évolutivité assurée</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats">
+                <h2>📈 Fondation Solide</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Modules dépendants</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Disponibilité système</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">100K+</span>
+                        <span class="stat-label">Citoyens supportés</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Accès données</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta">
+                <h2>🚀 Démarrez avec SAMA MAIRIE</h2>
+                <p>Le module Citoyen est le point de départ de votre transformation digitale</p>
+                <a href="mailto:contact@sama-solutions.com" class="btn">Demander une Démo</a>
+                <a href="tel:+221XXXXXXXXX" class="btn">Nous Contacter</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>SAMA Solutions</strong> - Innovation Technologique pour l'Afrique</p>
+            <p>📧 support@sama-solutions.com | 🌐 www.sama-solutions.com</p>
+            <p>© 2024 SAMA Solutions. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

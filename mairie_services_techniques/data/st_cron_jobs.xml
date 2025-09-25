@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Cron : Vérification Interventions Urgentes -->
+        <record id="cron_check_urgent_interventions" model="ir.cron">
+            <field name="name">Services Techniques : Vérification Interventions Urgentes</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="state">code</field>
+            <field name="code">model.check_urgent_interventions()</field>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Escalade Interventions en Retard -->
+        <record id="cron_escalate_delayed_interventions" model="ir.cron">
+            <field name="name">Services Techniques : Escalade Interventions en Retard</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="state">code</field>
+            <field name="code">model.escalate_delayed_interventions()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Maintenance Préventive Automatique -->
+        <record id="cron_schedule_preventive_maintenance" model="ir.cron">
+            <field name="name">Services Techniques : Planification Maintenance Préventive</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="state">code</field>
+            <field name="code">model.schedule_preventive_maintenance()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Génération Rapports Hebdomadaires -->
+        <record id="cron_generate_weekly_reports" model="ir.cron">
+            <field name="name">Services Techniques : Génération Rapports Hebdomadaires</field>
+            <field name="model_id" ref="model_st_reports"/>
+            <field name="state">code</field>
+            <field name="code">model.generate_weekly_reports()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">weeks</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Synchronisation Mobile -->
+        <record id="cron_mobile_sync_cleanup" model="ir.cron">
+            <field name="name">Services Techniques : Nettoyage Données Mobile</field>
+            <field name="model_id" ref="model_st_mobile_sync"/>
+            <field name="state">code</field>
+            <field name="code">model.cleanup_old_sync_data()</field>
+            <field name="interval_number">6</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Mise à jour Statistiques Performance -->
+        <record id="cron_update_performance_stats" model="ir.cron">
+            <field name="name">Services Techniques : Mise à jour Statistiques Performance</field>
+            <field name="model_id" ref="model_st_performance"/>
+            <field name="state">code</field>
+            <field name="code">model.update_performance_statistics()</field>
+            <field name="interval_number">4</field>
+            <field name="interval_type">hours</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Notification Citoyens -->
+        <record id="cron_send_citizen_notifications" model="ir.cron">
+            <field name="name">Services Techniques : Notifications Citoyens</field>
+            <field name="model_id" ref="model_st_notifications"/>
+            <field name="state">code</field>
+            <field name="code">model.send_pending_citizen_notifications()</field>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Optimisation Tournées Déchets -->
+        <record id="cron_optimize_waste_routes" model="ir.cron">
+            <field name="name">Services Techniques : Optimisation Tournées Déchets</field>
+            <field name="model_id" ref="model_st_tournee_collecte"/>
+            <field name="state">code</field>
+            <field name="code">model.optimize_daily_routes()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Contrôle Qualité Interventions -->
+        <record id="cron_quality_control_interventions" model="ir.cron">
+            <field name="name">Services Techniques : Contrôle Qualité Interventions</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="state">code</field>
+            <field name="code">model.quality_control_completed_interventions()</field>
+            <field name="interval_number">2</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+        <!-- Cron : Archivage Données Anciennes -->
+        <record id="cron_archive_old_data" model="ir.cron">
+            <field name="name">Services Techniques : Archivage Données Anciennes</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="state">code</field>
+            <field name="code">model.archive_old_interventions()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">months</field>
+            <field name="numbercall">-1</field>
+            <field name="active" eval="True"/>
+            <field name="doall" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

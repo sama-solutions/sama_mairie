@@ -1,0 +1,324 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Données Démo Environnement -->
+    
+    <!-- Configuration Environnementale -->
+    <record id="demo_env_configuration" model="env.configuration">
+        <field name="name">Configuration Dakar Environnement</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="timezone">Africa/Dakar</field>
+        <field name="langue_principale">fr_FR</field>
+        <field name="seuil_alerte_pm25">25.0</field>
+        <field name="seuil_urgence_pm25">50.0</field>
+        <field name="seuil_alerte_pm10">50.0</field>
+        <field name="seuil_urgence_pm10">100.0</field>
+        <field name="seuil_alerte_no2">40.0</field>
+        <field name="seuil_alerte_o3">120.0</field>
+        <field name="seuil_alerte_bruit">55.0</field>
+        <field name="objectif_recyclage">40.0</field>
+        <field name="objectif_reduction_co2">30.0</field>
+        <field name="prix_kwh_senelec">125.0</field>
+        <field name="coordonnees_centre_ville">14.6928,-17.4467</field>
+        <field name="rayon_surveillance_km">15.0</field>
+    </record>
+    
+    <!-- Stations Mesure Démo -->
+    <record id="demo_station_plateau" model="env.station.mesure">
+        <field name="name">Station Plateau</field>
+        <field name="code">STA-PLT-001</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="types_pollution">air</field>
+        <field name="coordonnees_gps">14.6928,-17.4467</field>
+        <field name="latitude">14.6928</field>
+        <field name="longitude">-17.4467</field>
+        <field name="adresse">Place de l'Indépendance, Plateau, Dakar</field>
+        <field name="state">operationnelle</field>
+    </record>
+    
+    <record id="demo_station_almadies" model="env.station.mesure">
+        <field name="name">Station Almadies</field>
+        <field name="code">STA-ALM-002</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="types_pollution">multi</field>
+        <field name="coordonnees_gps">14.7392,-17.5297</field>
+        <field name="latitude">14.7392</field>
+        <field name="longitude">-17.5297</field>
+        <field name="adresse">Corniche Ouest, Almadies, Dakar</field>
+        <field name="state">operationnelle</field>
+    </record>
+    
+    <!-- Capteurs IoT Démo -->
+    <record id="demo_capteur_air_plateau" model="env.capteur.iot">
+        <field name="name">Capteur Air Plateau</field>
+        <field name="reference">CAP-AIR-PLT-001</field>
+        <field name="type_capteur">qualite_air</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="station_id" ref="demo_station_plateau"/>
+        <field name="coordonnees_gps">14.6928,-17.4467</field>
+        <field name="latitude">14.6928</field>
+        <field name="longitude">-17.4467</field>
+        <field name="protocole_communication">mqtt</field>
+        <field name="frequence_mesure">5</field>
+        <field name="unite_mesure">µg/m³</field>
+        <field name="mesure_pm25">True</field>
+        <field name="mesure_pm10">True</field>
+        <field name="mesure_no2">True</field>
+        <field name="mesure_o3">True</field>
+        <field name="state">actif</field>
+        <field name="niveau_batterie">85.0</field>
+        <field name="qualite_signal">92.0</field>
+    </record>
+    
+    <record id="demo_capteur_dechet_medina" model="env.capteur.iot">
+        <field name="name">Capteur Déchets Médina</field>
+        <field name="reference">CAP-DEC-MED-001</field>
+        <field name="type_capteur">niveau_dechet</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="coordonnees_gps">14.6792,-17.4441</field>
+        <field name="latitude">14.6792</field>
+        <field name="longitude">-17.4441</field>
+        <field name="protocole_communication">lorawan</field>
+        <field name="frequence_mesure">60</field>
+        <field name="unite_mesure">%</field>
+        <field name="plage_mesure_min">0.0</field>
+        <field name="plage_mesure_max">100.0</field>
+        <field name="state">actif</field>
+        <field name="niveau_batterie">78.0</field>
+        <field name="qualite_signal">88.0</field>
+    </record>
+    
+    <!-- Bâtiments Municipaux Démo -->
+    <record id="demo_batiment_mairie" model="env.batiment.municipal">
+        <field name="name">Hôtel de Ville Dakar</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="type_batiment">mairie</field>
+        <field name="surface_m2">2500.0</field>
+        <field name="annee_construction">1960</field>
+        <field name="coordonnees_gps">14.6928,-17.4467</field>
+        <field name="adresse">Place de l'Indépendance, Plateau, Dakar</field>
+        <field name="consommation_annuelle">45000.0</field>
+        <field name="facture_annuelle">5625000.0</field>
+    </record>
+    
+    <!-- Installation Énergie Démo -->
+    <record id="demo_installation_solaire_mairie" model="env.energie">
+        <field name="name">Installation Solaire Mairie</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="batiment_id" ref="demo_batiment_mairie"/>
+        <field name="type_energie">solaire_pv</field>
+        <field name="puissance_installee">50.0</field>
+        <field name="puissance_nominale">60.0</field>
+        <field name="rendement">18.0</field>
+        <field name="facteur_charge">20.0</field>
+        <field name="coordonnees_gps">14.6928,-17.4467</field>
+        <field name="consommation_avant">45000.0</field>
+        <field name="consommation_apres">35000.0</field>
+        <field name="prix_kwh_senelec">125.0</field>
+        <field name="cout_installation">15000000.0</field>
+        <field name="cout_maintenance_annuel">500000.0</field>
+        <field name="state">operationnel</field>
+        <field name="date_installation">2024-01-15</field>
+        <field name="date_mise_service">2024-02-01</field>
+    </record>
+    
+    <!-- Sites Biodiversité Démo -->
+    <record id="demo_biodiversite_corniche" model="env.biodiversite">
+        <field name="name">Parc Corniche Ouest</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="type_espace">parc</field>
+        <field name="coordonnees_gps">14.7200,-17.4800</field>
+        <field name="latitude">14.7200</field>
+        <field name="longitude">-17.4800</field>
+        <field name="surface_totale">15000.0</field>
+        <field name="surface_vegetalisee">12000.0</field>
+        <field name="surface_engazonnee">2000.0</field>
+        <field name="surface_minerale">1000.0</field>
+        <field name="adresse">Corniche Ouest, Fann, Dakar</field>
+        <field name="etat_sanitaire">bon</field>
+        <field name="statut_protection">public</field>
+        <field name="exposition_soleil">plein_soleil</field>
+        <field name="type_sol">lateritique</field>
+        <field name="frequence_monitoring">trimestriel</field>
+    </record>
+    
+    <!-- Espèces Végétales Démo -->
+    <record id="demo_espece_baobab" model="env.espece.vegetale">
+        <field name="nom_commun">Baobab</field>
+        <field name="nom_scientifique">Adansonia digitata</field>
+        <field name="nom_wolof">Gouy</field>
+        <field name="famille">Malvaceae</field>
+        <field name="biodiversite_id" ref="demo_biodiversite_corniche"/>
+        <field name="type_vegetal">arbre</field>
+        <field name="origine">indigene</field>
+        <field name="nombre_individus">3</field>
+        <field name="hauteur_moyenne">15.0</field>
+        <field name="diametre_moyen">80.0</field>
+        <field name="etat_sanitaire">excellent</field>
+        <field name="ombrage">True</field>
+        <field name="resistance_secheresse">True</field>
+        <field name="attire_oiseaux">True</field>
+    </record>
+    
+    <record id="demo_espece_flamboyant" model="env.espece.vegetale">
+        <field name="nom_commun">Flamboyant</field>
+        <field name="nom_scientifique">Delonix regia</field>
+        <field name="famille">Fabaceae</field>
+        <field name="biodiversite_id" ref="demo_biodiversite_corniche"/>
+        <field name="type_vegetal">arbre</field>
+        <field name="origine">introduite</field>
+        <field name="nombre_individus">12</field>
+        <field name="hauteur_moyenne">8.0</field>
+        <field name="diametre_moyen">25.0</field>
+        <field name="etat_sanitaire">bon</field>
+        <field name="periode_floraison">Mai-Juillet</field>
+        <field name="ombrage">True</field>
+        <field name="attire_pollinisateurs">True</field>
+    </record>
+    
+    <!-- Conteneurs Démo -->
+    <record id="demo_conteneur_medina_1" model="env.conteneur">
+        <field name="name">Conteneur Médina 001</field>
+        <field name="type_conteneur">bac_roulant</field>
+        <field name="capacite">240.0</field>
+        <field name="coordonnees_gps">14.6792,-17.4441</field>
+        <field name="adresse">Marché Tilène, Médina, Dakar</field>
+        <field name="capteur_id" ref="demo_capteur_dechet_medina"/>
+        <field name="niveau_actuel">65.0</field>
+        <field name="state">operationnel</field>
+        <field name="date_installation">2024-01-10</field>
+    </record>
+    
+    <!-- Gestion Déchets Démo -->
+    <record id="demo_gestion_dechets_medina" model="env.gestion.dechets">
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="type_dechet">menagers</field>
+        <field name="frequence_collecte">bi_hebdomadaire</field>
+        <field name="coordonnees_gps">14.6792,-17.4441</field>
+        <field name="latitude">14.6792</field>
+        <field name="longitude">-17.4441</field>
+        <field name="adresse">Marché Tilène, Médina, Dakar</field>
+        <field name="quartier">Médina</field>
+        <field name="capteur_niveau_id" ref="demo_capteur_dechet_medina"/>
+        <field name="niveau_remplissage">65.0</field>
+        <field name="seuil_alerte">80.0</field>
+        <field name="tonnage_collecte">150.0</field>
+        <field name="tonnage_recycle">45.0</field>
+        <field name="tonnage_composte">15.0</field>
+        <field name="cout_collecte">22500.0</field>
+        <field name="prix_unitaire_recyclage">50.0</field>
+        <field name="state">planifie</field>
+    </record>
+    
+    <!-- Mesures Pollution Démo -->
+    <record id="demo_pollution_air_plateau" model="env.pollution">
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="station_mesure_id" ref="demo_station_plateau"/>
+        <field name="capteur_id" ref="demo_capteur_air_plateau"/>
+        <field name="type_pollution">air</field>
+        <field name="coordonnees_gps">14.6928,-17.4467</field>
+        <field name="latitude">14.6928</field>
+        <field name="longitude">-17.4467</field>
+        <field name="adresse">Place de l'Indépendance, Plateau</field>
+        <field name="quartier">Plateau</field>
+        <field name="valeur_mesuree">35.0</field>
+        <field name="unite_mesure">µg/m³</field>
+        <field name="pm25">22.0</field>
+        <field name="pm10">35.0</field>
+        <field name="no2">28.0</field>
+        <field name="o3">85.0</field>
+        <field name="co">1.2</field>
+        <field name="seuil_info">20.0</field>
+        <field name="seuil_alerte">50.0</field>
+        <field name="seuil_urgence">100.0</field>
+        <field name="temperature">28.5</field>
+        <field name="humidite">65.0</field>
+        <field name="vitesse_vent">12.0</field>
+        <field name="source_principale">trafic</field>
+        <field name="donnee_validee">True</field>
+        <field name="public">True</field>
+    </record>
+    
+    <!-- Signalements Citoyens Démo -->
+    <record id="demo_signalement_pollution_bruit" model="env.signalement.citoyen">
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="nom_citoyen">Amadou Diallo</field>
+        <field name="email_citoyen">amadou.diallo@email.com</field>
+        <field name="telephone_citoyen">+221 77 123 45 67</field>
+        <field name="type_signalement">pollution_bruit</field>
+        <field name="description">Nuisances sonores importantes dues aux travaux de construction la nuit. Le bruit empêche le sommeil des riverains depuis plusieurs jours.</field>
+        <field name="urgence_percue">elevee</field>
+        <field name="localisation">Rue 10, Point E, Dakar</field>
+        <field name="coordonnees_gps">14.7058,-17.4677</field>
+        <field name="latitude">14.7058</field>
+        <field name="longitude">-17.4677</field>
+        <field name="quartier">Point E</field>
+        <field name="frequence_probleme">frequent</field>
+        <field name="state">nouveau</field>
+        <field name="priority">2</field>
+        <field name="source">portail_web</field>
+    </record>
+    
+    <record id="demo_signalement_dechets_sauvages" model="env.signalement.citoyen">
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="nom_citoyen">Fatou Seck</field>
+        <field name="email_citoyen">fatou.seck@email.com</field>
+        <field name="telephone_citoyen">+221 76 987 65 43</field>
+        <field name="type_signalement">dechets_sauvages</field>
+        <field name="description">Dépôt sauvage de déchets près de l'école primaire. Risque sanitaire pour les enfants. Présence de déchets médicaux.</field>
+        <field name="urgence_percue">critique</field>
+        <field name="localisation">École Primaire Liberté 2, Dakar</field>
+        <field name="coordonnees_gps">14.7500,-17.4200</field>
+        <field name="latitude">14.7500</field>
+        <field name="longitude">-17.4200</field>
+        <field name="quartier">Liberté 2</field>
+        <field name="frequence_probleme">ponctuel</field>
+        <field name="state">en_cours</field>
+        <field name="priority">3</field>
+        <field name="source">mobile_app</field>
+        <field name="responsable_id" ref="base.user_admin"/>
+        <field name="reponse_municipale">Nous avons pris note de votre signalement. Une équipe d'intervention sera dépêchée dans les 24h pour nettoyer la zone et sécuriser le site.</field>
+    </record>
+    
+    <!-- Workflows Démo -->
+    <record id="demo_workflow_alerte_pollution" model="env.workflow">
+        <field name="name">Workflow Alerte Pollution</field>
+        <field name="code">WF_ALERTE_POLL</field>
+        <field name="type_workflow">pollution_alerte</field>
+        <field name="declencheur">seuil</field>
+        <field name="description">Workflow automatique déclenché lors du dépassement de seuils de pollution</field>
+        <field name="delai_execution">30</field>
+        <field name="delai_escalade">60</field>
+        <field name="frequence_execution">unique</field>
+        <field name="notifications_actives">True</field>
+        <field name="responsable_id" ref="base.user_admin"/>
+    </record>
+    
+    <!-- Indicateurs Démo -->
+    <record id="demo_indicateurs_mensuel" model="env.indicateurs">
+        <field name="name">Indicateurs Environnementaux Décembre 2024</field>
+        <field name="commune_id" ref="base.main_company"/>
+        <field name="periode">mensuel</field>
+        <field name="tonnage_dechets_total">1250.0</field>
+        <field name="tonnage_dechets_recycles">450.0</field>
+        <field name="cout_gestion_dechets">1875000.0</field>
+        <field name="revenus_valorisation">225000.0</field>
+        <field name="indice_qualite_air_moyen">42.5</field>
+        <field name="nb_depassements_seuils">3</field>
+        <field name="nb_alertes_pollution">2</field>
+        <field name="surface_espaces_verts">125.5</field>
+        <field name="nb_arbres_plantes">45</field>
+        <field name="production_energie_renouvelable">8750.0</field>
+        <field name="economies_energie">6250.0</field>
+        <field name="reduction_co2">4.2</field>
+        <field name="nb_signalements_citoyens">18</field>
+        <field name="nb_projets_participatifs">3</field>
+        <field name="budget_environnement">12500000.0</field>
+        <field name="economies_totales">1250000.0</field>
+        <field name="score_odd_6">7.5</field>
+        <field name="score_odd_7">8.2</field>
+        <field name="score_odd_11">7.8</field>
+        <field name="score_odd_13">8.0</field>
+        <field name="score_odd_15">7.2</field>
+    </record>
+    
+</odoo>

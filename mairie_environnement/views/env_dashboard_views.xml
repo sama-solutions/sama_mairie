@@ -1,0 +1,645 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard Environnemental Temps Réel -->
+    
+    <!-- Vue Dashboard Principal -->
+    <record id="view_env_dashboard" model="ir.ui.view">
+        <field name="name">env.dashboard</field>
+        <field name="model">env.tableau.bord</field>
+        <field name="arch" type="xml">
+            <form string="Dashboard Environnemental" create="false" edit="false">
+                <sheet>
+                    <div class="o_dashboard">
+                        <!-- En-tête Dashboard -->
+                        <div class="row">
+                            <div class="col-12">
+                                <h1 class="text-center mb-4">
+                                    <i class="fa fa-leaf text-success"/> 
+                                    Dashboard Environnemental Temps Réel
+                                </h1>
+                                <div class="text-center text-muted mb-4">
+                                    Dernière mise à jour: <span id="last_update"></span>
+                                    <button class="btn btn-sm btn-outline-primary ml-2" onclick="refreshDashboard()">
+                                        <i class="fa fa-refresh"/> Actualiser
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- KPI Principaux -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="card border-primary">
+                                    <div class="card-body text-center">
+                                        <h3 class="text-primary mb-0" id="kpi_air_quality">--</h3>
+                                        <p class="card-text">Qualité Air</p>
+                                        <small class="text-muted">Indice moyen</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-warning">
+                                    <div class="card-body text-center">
+                                        <h3 class="text-warning mb-0" id="kpi_waste_level">--</h3>
+                                        <p class="card-text">Niveau Déchets</p>
+                                        <small class="text-muted">% remplissage moyen</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-success">
+                                    <div class="card-body text-center">
+                                        <h3 class="text-success mb-0" id="kpi_energy_production">--</h3>
+                                        <p class="card-text">Production Énergie</p>
+                                        <small class="text-muted">kWh aujourd'hui</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="card border-danger">
+                                    <div class="card-body text-center">
+                                        <h3 class="text-danger mb-0" id="kpi_active_alerts">--</h3>
+                                        <p class="card-text">Alertes Actives</p>
+                                        <small class="text-muted">Interventions requises</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Alertes Critiques -->
+                        <div class="row mb-4" id="critical_alerts_section" style="display: none;">
+                            <div class="col-12">
+                                <div class="alert alert-danger">
+                                    <h5><i class="fa fa-exclamation-triangle"/> Alertes Critiques</h5>
+                                    <div id="critical_alerts_list"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Graphiques Temps Réel -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-line-chart"/> Évolution Qualité Air (24h)</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="air_quality_chart" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-trash"/> Niveau Conteneurs Déchets</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <canvas id="waste_levels_chart" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Cartes et Monitoring -->
+                        <div class="row mb-4">
+                            <div class="col-md-8">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-map"/> Carte Pollution Temps Réel</h5>
+                                        <div class="float-right">
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="toggleMapLayer('pollution')">
+                                                Pollution
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="toggleMapLayer('waste')">
+                                                Déchets
+                                            </button>
+                                            <button class="btn btn-sm btn-outline-secondary" onclick="toggleMapLayer('sensors')">
+                                                Capteurs
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="card-body p-0">
+                                        <div id="environmental_map" style="height: 400px;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-wifi"/> État Capteurs IoT</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="row text-center">
+                                            <div class="col-4">
+                                                <h4 class="text-success mb-0" id="sensors_online">--</h4>
+                                                <small>En ligne</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <h4 class="text-warning mb-0" id="sensors_warning">--</h4>
+                                                <small>Attention</small>
+                                            </div>
+                                            <div class="col-4">
+                                                <h4 class="text-danger mb-0" id="sensors_offline">--</h4>
+                                                <small>Hors ligne</small>
+                                            </div>
+                                        </div>
+                                        <hr/>
+                                        <div id="sensors_list" style="max-height: 300px; overflow-y: auto;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Indicateurs Performance -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-recycle"/> Performance Déchets</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="progress mb-2">
+                                            <div class="progress-bar bg-success" id="recycling_rate_bar" 
+                                                 style="width: 0%"></div>
+                                        </div>
+                                        <small>Taux Recyclage: <span id="recycling_rate">0</span>%</small>
+                                        
+                                        <div class="progress mb-2 mt-3">
+                                            <div class="progress-bar bg-info" id="collection_efficiency_bar" 
+                                                 style="width: 0%"></div>
+                                        </div>
+                                        <small>Efficacité Collecte: <span id="collection_efficiency">0</span>%</small>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-leaf"/> Impact Environnemental</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="text-center">
+                                            <h4 class="text-success mb-0" id="co2_reduction">-- tonnes</h4>
+                                            <small>CO2 évité ce mois</small>
+                                        </div>
+                                        <hr/>
+                                        <div class="text-center">
+                                            <h4 class="text-primary mb-0" id="trees_equivalent">-- arbres</h4>
+                                            <small>Équivalent arbres plantés</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-bolt"/> Énergie Renouvelable</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="text-center">
+                                            <h4 class="text-warning mb-0" id="renewable_production">-- kWh</h4>
+                                            <small>Production aujourd'hui</small>
+                                        </div>
+                                        <hr/>
+                                        <div class="text-center">
+                                            <h4 class="text-success mb-0" id="energy_savings">-- FCFA</h4>
+                                            <small>Économies ce mois</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Interventions Récentes -->
+                        <div class="row">
+                            <div class="col-12">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h5><i class="fa fa-wrench"/> Interventions Récentes</h5>
+                                        <div class="float-right">
+                                            <a href="/web#action=mairie_services_techniques.action_st_intervention" 
+                                               class="btn btn-sm btn-primary">
+                                                Voir Toutes
+                                            </a>
+                                        </div>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="table-responsive">
+                                            <table class="table table-sm" id="recent_interventions">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Intervention</th>
+                                                        <th>Type</th>
+                                                        <th>Domaine</th>
+                                                        <th>État</th>
+                                                        <th>Date</th>
+                                                        <th>Priorité</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody></tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action Dashboard -->
+    <record id="action_env_dashboard" model="ir.actions.act_window">
+        <field name="name">Dashboard Environnemental</field>
+        <field name="res_model">env.tableau.bord</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_env_dashboard"/>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <!-- Template JavaScript Dashboard -->
+    <template id="env_dashboard_assets" name="Dashboard Environnemental Assets">
+        <script type="text/javascript">
+            // Variables globales
+            let airQualityChart, wasteLevelsChart;
+            let environmentalMap;
+            let dashboardRefreshInterval;
+            
+            // Initialisation dashboard
+            $(document).ready(function() {
+                initializeDashboard();
+                loadDashboardData();
+                
+                // Auto-refresh toutes les 30 secondes
+                dashboardRefreshInterval = setInterval(loadDashboardData, 30000);
+            });
+            
+            function initializeDashboard() {
+                // Initialisation graphiques
+                initializeCharts();
+                
+                // Initialisation carte
+                initializeMap();
+                
+                // Mise à jour timestamp
+                updateTimestamp();
+            }
+            
+            function initializeCharts() {
+                // Graphique qualité air
+                const airCtx = document.getElementById('air_quality_chart').getContext('2d');
+                airQualityChart = new Chart(airCtx, {
+                    type: 'line',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Indice Qualité Air',
+                            data: [],
+                            borderColor: 'rgb(75, 192, 192)',
+                            backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 200
+                            }
+                        }
+                    }
+                });
+                
+                // Graphique niveaux déchets
+                const wasteCtx = document.getElementById('waste_levels_chart').getContext('2d');
+                wasteLevelsChart = new Chart(wasteCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: [],
+                        datasets: [{
+                            label: 'Niveau Remplissage (%)',
+                            data: [],
+                            backgroundColor: function(context) {
+                                const value = context.parsed.y;
+                                if (value >= 80) return 'rgba(220, 53, 69, 0.8)';
+                                if (value >= 60) return 'rgba(255, 193, 7, 0.8)';
+                                return 'rgba(40, 167, 69, 0.8)';
+                            }
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100
+                            }
+                        }
+                    }
+                });
+            }
+            
+            function initializeMap() {
+                // Initialisation carte Leaflet
+                environmentalMap = L.map('environmental_map').setView([14.6928, -17.4467], 11);
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '© OpenStreetMap contributors'
+                }).addTo(environmentalMap);
+                
+                // Couches de données
+                window.pollutionLayer = L.layerGroup().addTo(environmentalMap);
+                window.wasteLayer = L.layerGroup().addTo(environmentalMap);
+                window.sensorsLayer = L.layerGroup().addTo(environmentalMap);
+            }
+            
+            function loadDashboardData() {
+                // Chargement données via AJAX
+                $.ajax({
+                    url: '/env/api/dashboard/data',
+                    method: 'GET',
+                    success: function(data) {
+                        updateKPIs(data.kpis);
+                        updateCharts(data.charts);
+                        updateMap(data.map_data);
+                        updateSensorsStatus(data.sensors);
+                        updateInterventions(data.interventions);
+                        updateAlerts(data.alerts);
+                        updateTimestamp();
+                    },
+                    error: function() {
+                        console.error('Erreur chargement données dashboard');
+                    }
+                });
+            }
+            
+            function updateKPIs(kpis) {
+                $('#kpi_air_quality').text(kpis.air_quality || '--');
+                $('#kpi_waste_level').text((kpis.waste_level || 0) + '%');
+                $('#kpi_energy_production').text((kpis.energy_production || 0) + ' kWh');
+                $('#kpi_active_alerts').text(kpis.active_alerts || 0);
+                
+                // Mise à jour indicateurs performance
+                $('#recycling_rate').text(kpis.recycling_rate || 0);
+                $('#recycling_rate_bar').css('width', (kpis.recycling_rate || 0) + '%');
+                
+                $('#collection_efficiency').text(kpis.collection_efficiency || 0);
+                $('#collection_efficiency_bar').css('width', (kpis.collection_efficiency || 0) + '%');
+                
+                $('#co2_reduction').text((kpis.co2_reduction || 0) + ' tonnes');
+                $('#trees_equivalent').text(kpis.trees_equivalent || 0);
+                $('#renewable_production').text((kpis.renewable_production || 0) + ' kWh');
+                $('#energy_savings').text((kpis.energy_savings || 0).toLocaleString() + ' FCFA');
+            }
+            
+            function updateCharts(chartsData) {
+                // Mise à jour graphique qualité air
+                if (chartsData.air_quality) {
+                    airQualityChart.data.labels = chartsData.air_quality.labels;
+                    airQualityChart.data.datasets[0].data = chartsData.air_quality.data;
+                    airQualityChart.update();
+                }
+                
+                // Mise à jour graphique déchets
+                if (chartsData.waste_levels) {
+                    wasteLevelsChart.data.labels = chartsData.waste_levels.labels;
+                    wasteLevelsChart.data.datasets[0].data = chartsData.waste_levels.data;
+                    wasteLevelsChart.update();
+                }
+            }
+            
+            function updateMap(mapData) {
+                // Nettoyage couches
+                window.pollutionLayer.clearLayers();
+                window.wasteLayer.clearLayers();
+                window.sensorsLayer.clearLayers();
+                
+                // Ajout points pollution
+                if (mapData.pollution) {
+                    mapData.pollution.forEach(function(point) {
+                        const color = getColorByPollutionLevel(point.level);
+                        const marker = L.circleMarker([point.lat, point.lng], {
+                            color: color,
+                            fillColor: color,
+                            fillOpacity: 0.7,
+                            radius: 8
+                        }).bindPopup(`
+                            <strong>Pollution ${point.type}</strong><br>
+                            Valeur: ${point.value} ${point.unit}<br>
+                            Indice: ${point.index}
+                        `);
+                        window.pollutionLayer.addLayer(marker);
+                    });
+                }
+                
+                // Ajout conteneurs déchets
+                if (mapData.waste_containers) {
+                    mapData.waste_containers.forEach(function(container) {
+                        const color = getColorByWasteLevel(container.fill_level);
+                        const marker = L.marker([container.lat, container.lng], {
+                            icon: L.divIcon({
+                                className: 'waste-container-icon',
+                                html: `<div style="background-color: ${color}; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;"></div>`,
+                                iconSize: [20, 20]
+                            })
+                        }).bindPopup(`
+                            <strong>${container.name}</strong><br>
+                            Remplissage: ${container.fill_level}%<br>
+                            Type: ${container.type}
+                        `);
+                        window.wasteLayer.addLayer(marker);
+                    });
+                }
+                
+                // Ajout capteurs
+                if (mapData.sensors) {
+                    mapData.sensors.forEach(function(sensor) {
+                        const color = getSensorStatusColor(sensor.status);
+                        const marker = L.marker([sensor.lat, sensor.lng], {
+                            icon: L.divIcon({
+                                className: 'sensor-icon',
+                                html: `<i class="fa fa-wifi" style="color: ${color}; font-size: 16px;"></i>`,
+                                iconSize: [20, 20]
+                            })
+                        }).bindPopup(`
+                            <strong>${sensor.name}</strong><br>
+                            Type: ${sensor.type}<br>
+                            État: ${sensor.status}<br>
+                            Batterie: ${sensor.battery}%
+                        `);
+                        window.sensorsLayer.addLayer(marker);
+                    });
+                }
+            }
+            
+            function updateSensorsStatus(sensorsData) {
+                $('#sensors_online').text(sensorsData.online || 0);
+                $('#sensors_warning').text(sensorsData.warning || 0);
+                $('#sensors_offline').text(sensorsData.offline || 0);
+                
+                // Liste détaillée capteurs
+                let sensorsList = '';
+                if (sensorsData.list) {
+                    sensorsData.list.forEach(function(sensor) {
+                        const statusClass = sensor.status === 'online' ? 'success' : 
+                                          sensor.status === 'warning' ? 'warning' : 'danger';
+                        sensorsList += `
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span>${sensor.name}</span>
+                                <span class="badge badge-${statusClass}">${sensor.status}</span>
+                            </div>
+                        `;
+                    });
+                }
+                $('#sensors_list').html(sensorsList);
+            }
+            
+            function updateInterventions(interventions) {
+                let tbody = '';
+                if (interventions && interventions.length > 0) {
+                    interventions.forEach(function(intervention) {
+                        const priorityClass = intervention.priority === '3' ? 'danger' :
+                                            intervention.priority === '2' ? 'warning' : 'info';
+                        const stateClass = intervention.state === 'termine' ? 'success' :
+                                         intervention.state === 'en_cours' ? 'warning' : 'secondary';
+                        
+                        tbody += `
+                            <tr>
+                                <td>${intervention.name}</td>
+                                <td>${intervention.type}</td>
+                                <td>${intervention.domain}</td>
+                                <td><span class="badge badge-${stateClass}">${intervention.state}</span></td>
+                                <td>${intervention.date}</td>
+                                <td><span class="badge badge-${priorityClass}">${intervention.priority_label}</span></td>
+                            </tr>
+                        `;
+                    });
+                }
+                $('#recent_interventions tbody').html(tbody);
+            }
+            
+            function updateAlerts(alerts) {
+                if (alerts && alerts.length > 0) {
+                    let alertsList = '';
+                    alerts.forEach(function(alert) {
+                        alertsList += `
+                            <div class="alert alert-sm alert-danger mb-2">
+                                <strong>${alert.title}</strong><br>
+                                ${alert.description}
+                            </div>
+                        `;
+                    });
+                    $('#critical_alerts_list').html(alertsList);
+                    $('#critical_alerts_section').show();
+                } else {
+                    $('#critical_alerts_section').hide();
+                }
+            }
+            
+            function updateTimestamp() {
+                const now = new Date();
+                $('#last_update').text(now.toLocaleString('fr-FR'));
+            }
+            
+            function refreshDashboard() {
+                loadDashboardData();
+            }
+            
+            function toggleMapLayer(layer) {
+                switch(layer) {
+                    case 'pollution':
+                        if (environmentalMap.hasLayer(window.pollutionLayer)) {
+                            environmentalMap.removeLayer(window.pollutionLayer);
+                        } else {
+                            environmentalMap.addLayer(window.pollutionLayer);
+                        }
+                        break;
+                    case 'waste':
+                        if (environmentalMap.hasLayer(window.wasteLayer)) {
+                            environmentalMap.removeLayer(window.wasteLayer);
+                        } else {
+                            environmentalMap.addLayer(window.wasteLayer);
+                        }
+                        break;
+                    case 'sensors':
+                        if (environmentalMap.hasLayer(window.sensorsLayer)) {
+                            environmentalMap.removeLayer(window.sensorsLayer);
+                        } else {
+                            environmentalMap.addLayer(window.sensorsLayer);
+                        }
+                        break;
+                }
+            }
+            
+            // Fonctions utilitaires couleurs
+            function getColorByPollutionLevel(level) {
+                if (level >= 150) return '#8B0000';  // Rouge foncé
+                if (level >= 100) return '#DC143C';  // Rouge
+                if (level >= 75) return '#FF8C00';   // Orange
+                if (level >= 50) return '#FFD700';   // Jaune
+                if (level >= 25) return '#9ACD32';   // Vert clair
+                return '#228B22';                     // Vert
+            }
+            
+            function getColorByWasteLevel(level) {
+                if (level >= 80) return '#DC3545';   // Rouge
+                if (level >= 60) return '#FFC107';   // Jaune
+                return '#28A745';                     // Vert
+            }
+            
+            function getSensorStatusColor(status) {
+                switch(status) {
+                    case 'online': return '#28A745';
+                    case 'warning': return '#FFC107';
+                    case 'offline': return '#DC3545';
+                    default: return '#6C757D';
+                }
+            }
+        </script>
+        
+        <style>
+            .o_dashboard {
+                padding: 20px;
+            }
+            
+            .card {
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                border: none;
+                margin-bottom: 20px;
+            }
+            
+            .card-header {
+                background-color: #f8f9fa;
+                border-bottom: 1px solid #dee2e6;
+            }
+            
+            .waste-container-icon, .sensor-icon {
+                text-align: center;
+                line-height: 20px;
+            }
+            
+            #environmental_map {
+                border-radius: 0.25rem;
+            }
+            
+            .progress {
+                height: 8px;
+            }
+            
+            .table-sm td, .table-sm th {
+                padding: 0.3rem;
+            }
+            
+            .alert-sm {
+                padding: 0.5rem;
+                margin-bottom: 0.5rem;
+            }
+        </style>
+    </template>
+    
+</odoo>

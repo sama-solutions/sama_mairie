@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Catégorie Services Techniques -->
+        <record id="module_category_services_techniques" model="ir.module.category">
+            <field name="name">Services Techniques Municipaux</field>
+            <field name="description">Gestion des services techniques municipaux</field>
+            <field name="sequence">20</field>
+        </record>
+        
+        <!-- Groupe Employé Services Techniques -->
+        <record id="group_st_employee" model="res.groups">
+            <field name="name">Employé Services Techniques</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="comment">Accès lecture aux informations services techniques de base</field>
+        </record>
+        
+        <!-- Groupe Agent Terrain -->
+        <record id="group_st_agent_terrain" model="res.groups">
+            <field name="name">Agent Terrain</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="implied_ids" eval="[(4, ref('group_st_employee'))]"/>
+            <field name="comment">Accès mobile et saisie interventions terrain, modification des interventions assignées</field>
+        </record>
+        
+        <!-- Groupe Superviseur -->
+        <record id="group_st_supervisor" model="res.groups">
+            <field name="name">Superviseur Services Techniques</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="implied_ids" eval="[(4, ref('group_st_agent_terrain'))]"/>
+            <field name="comment">Gestion équipes et planification interventions, validation des interventions</field>
+        </record>
+        
+        <!-- Groupe Chef de Service -->
+        <record id="group_st_manager" model="res.groups">
+            <field name="name">Chef Services Techniques</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="implied_ids" eval="[(4, ref('group_st_supervisor'))]"/>
+            <field name="comment">Gestion complète services techniques, budgets et rapports</field>
+        </record>
+        
+        <!-- Groupe Administrateur -->
+        <record id="group_st_admin" model="res.groups">
+            <field name="name">Administrateur Services Techniques</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="implied_ids" eval="[(4, ref('group_st_manager'))]"/>
+            <field name="comment">Configuration et administration complète du module</field>
+        </record>
+        
+        <!-- Groupe Citoyen (pour portail) -->
+        <record id="group_st_citizen" model="res.groups">
+            <field name="name">Citoyen - Services Techniques</field>
+            <field name="category_id" ref="module_category_services_techniques"/>
+            <field name="comment">Accès portail pour suivi des signalements et interventions</field>
+        </record>
+        
+    </data>
+</odoo>

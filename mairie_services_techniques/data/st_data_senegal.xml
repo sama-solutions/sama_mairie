@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Types de Voies Sénégalaises -->
+        <record id="type_voie_avenue" model="st.type.voie">
+            <field name="name">Avenue</field>
+            <field name="code">AV</field>
+            <field name="description">Grande voie de circulation urbaine</field>
+        </record>
+        
+        <record id="type_voie_rue" model="st.type.voie">
+            <field name="name">Rue</field>
+            <field name="code">RUE</field>
+            <field name="description">Voie de circulation standard</field>
+        </record>
+        
+        <record id="type_voie_boulevard" model="st.type.voie">
+            <field name="name">Boulevard</field>
+            <field name="code">BD</field>
+            <field name="description">Large voie de circulation avec terre-plein central</field>
+        </record>
+        
+        <record id="type_voie_impasse" model="st.type.voie">
+            <field name="name">Impasse</field>
+            <field name="code">IMP</field>
+            <field name="description">Voie sans issue</field>
+        </record>
+        
+        <record id="type_voie_place" model="st.type.voie">
+            <field name="name">Place</field>
+            <field name="code">PL</field>
+            <field name="description">Espace public ouvert</field>
+        </record>
+        
+        <record id="type_voie_rond_point" model="st.type.voie">
+            <field name="name">Rond-Point</field>
+            <field name="code">RP</field>
+            <field name="description">Carrefour giratoire</field>
+        </record>
+        
+        <!-- Zones Climatiques du Sénégal -->
+        <record id="zone_climatique_sahel" model="st.zone.climatique">
+            <field name="name">Zone Sahélienne</field>
+            <field name="code">SAHEL</field>
+            <field name="description">Nord du Sénégal - climat sec, pluviométrie 200-600mm/an</field>
+            <field name="temperature_moyenne">28</field>
+            <field name="pluviometrie_annuelle">400</field>
+            <field name="saison_seche_debut">10</field>
+            <field name="saison_seche_fin">5</field>
+        </record>
+        
+        <record id="zone_climatique_soudanien" model="st.zone.climatique">
+            <field name="name">Zone Soudanienne</field>
+            <field name="code">SOUDAN</field>
+            <field name="description">Centre du Sénégal - climat tropical, pluviométrie 600-1000mm/an</field>
+            <field name="temperature_moyenne">26</field>
+            <field name="pluviometrie_annuelle">800</field>
+            <field name="saison_seche_debut">11</field>
+            <field name="saison_seche_fin">5</field>
+        </record>
+        
+        <record id="zone_climatique_guineen" model="st.zone.climatique">
+            <field name="name">Zone Guinéenne</field>
+            <field name="code">GUINEE</field>
+            <field name="description">Sud du Sénégal - climat humide, pluviométrie >1000mm/an</field>
+            <field name="temperature_moyenne">25</field>
+            <field name="pluviometrie_annuelle">1200</field>
+            <field name="saison_seche_debut">12</field>
+            <field name="saison_seche_fin">4</field>
+        </record>
+        
+        <!-- Types d'Équipements Municipaux -->
+        <record id="type_equipement_eclairage_public" model="st.type.equipement">
+            <field name="name">Éclairage Public</field>
+            <field name="code">ECL</field>
+            <field name="categorie">voirie</field>
+            <field name="description">Lampadaires, projecteurs, éclairage urbain</field>
+            <field name="duree_vie_moyenne">10</field>
+            <field name="cout_maintenance_annuel">50000</field>
+        </record>
+        
+        <record id="type_equipement_fontaine_publique" model="st.type.equipement">
+            <field name="name">Fontaine Publique</field>
+            <field name="code">FONT</field>
+            <field name="categorie">assainissement</field>
+            <field name="description">Points d'eau publics</field>
+            <field name="duree_vie_moyenne">15</field>
+            <field name="cout_maintenance_annuel">75000</field>
+        </record>
+        
+        <record id="type_equipement_banc_public" model="st.type.equipement">
+            <field name="name">Banc Public</field>
+            <field name="code">BANC</field>
+            <field name="categorie">mobilier_urbain</field>
+            <field name="description">Mobilier urbain pour repos</field>
+            <field name="duree_vie_moyenne">8</field>
+            <field name="cout_maintenance_annuel">15000</field>
+        </record>
+        
+        <record id="type_equipement_poubelle" model="st.type.equipement">
+            <field name="name">Poubelle Publique</field>
+            <field name="code">POUB</field>
+            <field name="categorie">dechets</field>
+            <field name="description">Contenants pour déchets publics</field>
+            <field name="duree_vie_moyenne">5</field>
+            <field name="cout_maintenance_annuel">25000</field>
+        </record>
+        
+        <record id="type_equipement_aire_jeux" model="st.type.equipement">
+            <field name="name">Aire de Jeux</field>
+            <field name="code">JEUX</field>
+            <field name="categorie">espaces_verts</field>
+            <field name="description">Équipements de jeux pour enfants</field>
+            <field name="duree_vie_moyenne">12</field>
+            <field name="cout_maintenance_annuel">100000</field>
+        </record>
+        
+        <!-- Types de Déchets Sénégalais -->
+        <record id="type_dechet_menager" model="st.type.dechet">
+            <field name="name">Déchets Ménagers</field>
+            <field name="code">MEN</field>
+            <field name="description">Déchets domestiques ordinaires</field>
+            <field name="frequence_collecte">quotidienne</field>
+            <field name="mode_traitement">enfouissement</field>
+        </record>
+        
+        <record id="type_dechet_verts" model="st.type.dechet">
+            <field name="name">Déchets Verts</field>
+            <field name="code">VERT</field>
+            <field name="description">Résidus végétaux, feuilles, branches</field>
+            <field name="frequence_collecte">hebdomadaire</field>
+            <field name="mode_traitement">compostage</field>
+        </record>
+        
+        <record id="type_dechet_encombrants" model="st.type.dechet">
+            <field name="name">Encombrants</field>
+            <field name="code">ENC</field>
+            <field name="description">Gros objets, meubles usagés</field>
+            <field name="frequence_collecte">mensuelle</field>
+            <field name="mode_traitement">recyclage</field>
+        </record>
+        
+        <record id="type_dechet_marche" model="st.type.dechet">
+            <field name="name">Déchets de Marché</field>
+            <field name="code">MAR</field>
+            <field name="description">Déchets organiques des marchés</field>
+            <field name="frequence_collecte">quotidienne</field>
+            <field name="mode_traitement">compostage</field>
+        </record>
+        
+        <!-- Espèces Végétales Locales -->
+        <record id="espece_baobab" model="st.espece.vegetale">
+            <field name="name">Baobab</field>
+            <field name="nom_scientifique">Adansonia digitata</field>
+            <field name="type_vegetal">arbre</field>
+            <field name="resistance_secheresse">forte</field>
+            <field name="adaptation_locale">True</field>
+            <field name="periode_plantation">mai-juillet</field>
+            <field name="frequence_arrosage">mensuelle</field>
+            <field name="cout_plantation">25000</field>
+        </record>
+        
+        <record id="espece_flamboyant" model="st.espece.vegetale">
+            <field name="name">Flamboyant</field>
+            <field name="nom_scientifique">Delonix regia</field>
+            <field name="type_vegetal">arbre</field>
+            <field name="resistance_secheresse">moyenne</field>
+            <field name="adaptation_locale">True</field>
+            <field name="periode_plantation">juin-août</field>
+            <field name="frequence_arrosage">bi_hebdomadaire</field>
+            <field name="cout_plantation">15000</field>
+        </record>
+        
+        <record id="espece_neem" model="st.espece.vegetale">
+            <field name="name">Neem</field>
+            <field name="nom_scientifique">Azadirachta indica</field>
+            <field name="type_vegetal">arbre</field>
+            <field name="resistance_secheresse">forte</field>
+            <field name="adaptation_locale">True</field>
+            <field name="periode_plantation">mai-septembre</field>
+            <field name="frequence_arrosage">hebdomadaire</field>
+            <field name="cout_plantation">8000</field>
+        </record>
+        
+        <record id="espece_bougainvillier" model="st.espece.vegetale">
+            <field name="name">Bougainvillier</field>
+            <field name="nom_scientifique">Bougainvillea spectabilis</field>
+            <field name="type_vegetal">arbuste</field>
+            <field name="resistance_secheresse">forte</field>
+            <field name="adaptation_locale">True</field>
+            <field name="periode_plantation">octobre-décembre</field>
+            <field name="frequence_arrosage">bi_hebdomadaire</field>
+            <field name="cout_plantation">5000</field>
+        </record>
+        
+        <record id="espece_hibiscus" model="st.espece.vegetale">
+            <field name="name">Hibiscus</field>
+            <field name="nom_scientifique">Hibiscus rosa-sinensis</field>
+            <field name="type_vegetal">arbuste</field>
+            <field name="resistance_secheresse">moyenne</field>
+            <field name="adaptation_locale">True</field>
+            <field name="periode_plantation">avril-juin</field>
+            <field name="frequence_arrosage">quotidienne</field>
+            <field name="cout_plantation">3000</field>
+        </record>
+        
+        <!-- Types de Revêtements Routiers -->
+        <record id="revetement_bitume" model="st.type.revetement">
+            <field name="name">Bitume</field>
+            <field name="code">BIT</field>
+            <field name="description">Revêtement asphaltique standard</field>
+            <field name="duree_vie_moyenne">15</field>
+            <field name="cout_m2">8000</field>
+            <field name="resistance_climatique">moyenne</field>
+        </record>
+        
+        <record id="revetement_laterite" model="st.type.revetement">
+            <field name="name">Latérite</field>
+            <field name="code">LAT</field>
+            <field name="description">Sol latéritique compacté</field>
+            <field name="duree_vie_moyenne">5</field>
+            <field name="cout_m2">2000</field>
+            <field name="resistance_climatique">faible</field>
+        </record>
+        
+        <record id="revetement_pave" model="st.type.revetement">
+            <field name="name">Pavé</field>
+            <field name="code">PAV</field>
+            <field name="description">Pavés en béton ou pierre</field>
+            <field name="duree_vie_moyenne">25</field>
+            <field name="cout_m2">12000</field>
+            <field name="resistance_climatique">forte</field>
+        </record>
+        
+        <record id="revetement_beton" model="st.type.revetement">
+            <field name="name">Béton</field>
+            <field name="code">BET</field>
+            <field name="description">Dalle béton armé</field>
+            <field name="duree_vie_moyenne">30</field>
+            <field name="cout_m2">15000</field>
+            <field name="resistance_climatique">forte</field>
+        </record>
+        
+        <!-- Niveaux de Priorité Municipale -->
+        <record id="priorite_routine" model="st.priorite.municipale">
+            <field name="name">Routine</field>
+            <field name="code">ROUTINE</field>
+            <field name="niveau">1</field>
+            <field name="delai_max_heures">720</field>
+            <field name="couleur">#28a745</field>
+            <field name="description">Intervention de maintenance courante</field>
+        </record>
+        
+        <record id="priorite_normale" model="st.priorite.municipale">
+            <field name="name">Normale</field>
+            <field name="code">NORMALE</field>
+            <field name="niveau">2</field>
+            <field name="delai_max_heures">168</field>
+            <field name="couleur">#17a2b8</field>
+            <field name="description">Intervention standard</field>
+        </record>
+        
+        <record id="priorite_importante" model="st.priorite.municipale">
+            <field name="name">Importante</field>
+            <field name="code">IMPORTANTE</field>
+            <field name="niveau">3</field>
+            <field name="delai_max_heures">72</field>
+            <field name="couleur">#ffc107</field>
+            <field name="description">Intervention nécessitant attention rapide</field>
+        </record>
+        
+        <record id="priorite_urgente" model="st.priorite.municipale">
+            <field name="name">Urgente</field>
+            <field name="code">URGENTE</field>
+            <field name="niveau">4</field>
+            <field name="delai_max_heures">24</field>
+            <field name="couleur">#fd7e14</field>
+            <field name="description">Intervention urgente sous 24h</field>
+        </record>
+        
+        <record id="priorite_critique" model="st.priorite.municipale">
+            <field name="name">Critique</field>
+            <field name="code">CRITIQUE</field>
+            <field name="niveau">5</field>
+            <field name="delai_max_heures">4</field>
+            <field name="couleur">#dc3545</field>
+            <field name="description">Intervention critique immédiate</field>
+        </record>
+        
+    </data>
+</odoo>

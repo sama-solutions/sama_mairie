@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire compétences -->
+    <record id="hr_competence_view_form" model="ir.ui.view">
+        <field name="name">hr.competence.form</field>
+        <field name="model">hr.competence</field>
+        <field name="arch" type="xml">
+            <form string="Compétence">
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Nom de la compétence"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Informations Générales">
+                            <field name="code"/>
+                            <field name="categorie_id" options="{'no_create': False}"/>
+                            <field name="type_competence"/>
+                            <field name="niveau_requis_min"/>
+                            <field name="sequence"/>
+                            <field name="active" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Description" name="description">
+                            <field name="description" placeholder="Description détaillée de la compétence"/>
+                        </page>
+                        
+                        <page string="Postes Concernés" name="postes">
+                            <field name="poste_ids" widget="many2many_tags"/>
+                        </page>
+                        
+                        <page string="Formations Associées" name="formations">
+                            <field name="formation_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste compétences -->
+    <record id="hr_competence_view_tree" model="ir.ui.view">
+        <field name="name">hr.competence.tree</field>
+        <field name="model">hr.competence</field>
+        <field name="arch" type="xml">
+            <tree string="Compétences" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="categorie_id"/>
+                <field name="type_competence"/>
+                <field name="niveau_requis_min"/>
+                <field name="active" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue formulaire compétences employé -->
+    <record id="hr_employee_competence_view_form" model="ir.ui.view">
+        <field name="name">hr.employee.competence.form</field>
+        <field name="model">hr.employee.competence</field>
+        <field name="arch" type="xml">
+            <form string="Compétence Employé">
+                <sheet>
+                    <group>
+                        <group string="Compétence">
+                            <field name="employee_id" options="{'no_create': True}"/>
+                            <field name="competence_id" options="{'no_create': True}"/>
+                            <field name="niveau_requis" readonly="1"/>
+                        </group>
+                        
+                        <group string="Évaluation">
+                            <field name="niveau_actuel" widget="radio" options="{'horizontal': true}"/>
+                            <field name="ecart_niveau" readonly="1"/>
+                            <field name="is_competence_acquise" readonly="1" widget="boolean_toggle"/>
+                            <field name="date_evaluation"/>
+                            <field name="evaluateur_id" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Acquisition" name="acquisition">
+                            <group>
+                                <group string="Mode d'Acquisition">
+                                    <field name="mode_acquisition"/>
+                                    <field name="date_acquisition"/>
+                                </group>
+                                
+                                <group string="Certification">
+                                    <field name="certification"/>
+                                    <field name="date_expiration"/>
+                                    <field name="is_certification_expiree" readonly="1" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Notes" name="notes">
+                            <field name="notes" placeholder="Notes et observations"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste compétences employé -->
+    <record id="hr_employee_competence_view_tree" model="ir.ui.view">
+        <field name="name">hr.employee.competence.tree</field>
+        <field name="model">hr.employee.competence</field>
+        <field name="arch" type="xml">
+            <tree string="Compétences Employés" 
+                  decoration-success="is_competence_acquise == True"
+                  decoration-warning="ecart_niveau > 0"
+                  decoration-danger="is_certification_expiree == True">
+                
+                <field name="employee_id"/>
+                <field name="competence_id"/>
+                <field name="niveau_requis"/>
+                <field name="niveau_actuel"/>
+                <field name="ecart_niveau"/>
+                <field name="is_competence_acquise" widget="boolean_toggle"/>
+                <field name="date_evaluation"/>
+                <field name="evaluateur_id" optional="hide"/>
+                <field name="certification" optional="hide"/>
+                <field name="is_certification_expiree" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Actions -->
+    <record id="action_hr_competence" model="ir.actions.act_window">
+        <field name="name">Compétences</field>
+        <field name="res_model">hr.competence</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <record id="action_hr_competence_categorie" model="ir.actions.act_window">
+        <field name="name">Catégories de Compétences</field>
+        <field name="res_model">hr.competence.categorie</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+    <record id="action_hr_employee_competence" model="ir.actions.act_window">
+        <field name="name">Compétences des Employés</field>
+        <field name="res_model">hr.employee.competence</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+</odoo>

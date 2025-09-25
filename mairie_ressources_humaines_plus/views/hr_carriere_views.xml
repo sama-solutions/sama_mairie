@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire carrière municipale -->
+    <record id="hr_carriere_municipale_view_form" model="ir.ui.view">
+        <field name="name">hr.carriere.municipale.form</field>
+        <field name="model">hr.carriere.municipale</field>
+        <field name="arch" type="xml">
+            <form string="Mouvement de Carrière">
+                <header>
+                    <button name="action_proposer" 
+                            string="Proposer" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_valider" 
+                            string="Valider" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'propose')]}"/>
+                    <button name="action_executer" 
+                            string="Exécuter" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'valide')]}"/>
+                    <button name="action_annuler" 
+                            string="Annuler" 
+                            type="object" 
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', '=', 'execute')]}"/>
+                    
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,propose,valide,execute"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-user">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Employé</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-line-chart" 
+                                attrs="{'invisible': [('impact_indice', '=', 0)]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="impact_indice"/></span>
+                                <span class="o_stat_text">Impact Indice</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-calendar">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="duree_depuis_mouvement"/></span>
+                                <span class="o_stat_text">Jours</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                        </h2>
+                    </div>
+                    
+                    <!-- Alertes -->
+                    <div class="alert alert-success" role="alert" 
+                         attrs="{'invisible': [('is_promotion', '=', False)]}">
+                        <strong>🎉 Promotion !</strong> 
+                        Ce mouvement constitue une promotion pour l'employé.
+                    </div>
+                    
+                    <group>
+                        <group string="Type de Mouvement">
+                            <field name="type_mouvement" widget="radio" options="{'horizontal': false}"/>
+                            <field name="date_mouvement"/>
+                            <field name="date_effet"/>
+                        </group>
+                        
+                        <group string="Autorisation">
+                            <field name="numero_decision"/>
+                            <field name="autorite_decision"/>
+                            <field name="is_promotion" invisible="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Situation Avant" name="avant">
+                            <group>
+                                <group string="Poste et Département">
+                                    <field name="ancien_poste_id" options="{'no_create': True}"/>
+                                    <field name="ancien_departement_id" options="{'no_create': True}"/>
+                                </group>
+                                
+                                <group string="Fonction Publique">
+                                    <field name="ancienne_categorie_fp"/>
+                                    <field name="ancien_grade_fp"/>
+                                    <field name="ancien_echelon_fp"/>
+                                    <field name="ancien_indice_fp"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Situation Après" name="apres">
+                            <group>
+                                <group string="Nouveau Poste et Département">
+                                    <field name="nouveau_poste_id" options="{'no_create': True}"/>
+                                    <field name="nouveau_departement_id" options="{'no_create': True}"/>
+                                </group>
+                                
+                                <group string="Nouvelle Fonction Publique">
+                                    <field name="nouvelle_categorie_fp"/>
+                                    <field name="nouveau_grade_fp"/>
+                                    <field name="nouvel_echelon_fp"/>
+                                    <field name="nouvel_indice_fp"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Justification" name="justification">
+                            <group>
+                                <field name="motif_mouvement" placeholder="Motif détaillé du mouvement"/>
+                                <field name="observations" placeholder="Observations complémentaires"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Documents" name="documents">
+                            <field name="document_ids" widget="many2many_tags"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste carrière -->
+    <record id="hr_carriere_municipale_view_tree" model="ir.ui.view">
+        <field name="name">hr.carriere.municipale.tree</field>
+        <field name="model">hr.carriere.municipale</field>
+        <field name="arch" type="xml">
+            <tree string="Mouvements de Carrière" 
+                  decoration-success="is_promotion == True"
+                  decoration-info="state == 'execute'"
+                  decoration-warning="state in ['draft', 'propose']">
+                
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="type_mouvement"/>
+                <field name="date_mouvement"/>
+                <field name="date_effet"/>
+                <field name="ancien_grade_fp" optional="hide"/>
+                <field name="nouveau_grade_fp" optional="hide"/>
+                <field name="impact_indice" sum="Total Impact"/>
+                <field name="autorite_decision" optional="hide"/>
+                <field name="state" widget="badge" 
+                       decoration-success="state == 'execute'"
+                       decoration-info="state == 'valide'"
+                       decoration-warning="state == 'propose'"
+                       decoration-muted="state == 'draft'"/>
+                <field name="is_promotion" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban carrière par type -->
+    <record id="hr_carriere_municipale_view_kanban" model="ir.ui.view">
+        <field name="name">hr.carriere.municipale.kanban</field>
+        <field name="model">hr.carriere.municipale</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="type_mouvement" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="type_mouvement"/>
+                <field name="date_mouvement"/>
+                <field name="state"/>
+                <field name="is_promotion"/>
+                <field name="impact_indice"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="employee_id"/>
+                                        </strong>
+                                        <br/>
+                                        <span class="o_kanban_record_subtitle text-muted">
+                                            <field name="name"/>
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-if="record.is_promotion.raw_value" 
+                                              class="badge badge-success" title="Promotion">
+                                            🎉 PROMOTION
+                                        </span>
+                                        
+                                        <span t-if="record.impact_indice.raw_value > 0" 
+                                              class="badge badge-info" title="Augmentation Indice">
+                                            +<span t-esc="record.impact_indice.value"/>
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <strong>Date:</strong> <span t-esc="record.date_mouvement.value"/><br/>
+                                            <strong>État:</strong> <span t-esc="record.state.value"/>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue recherche carrière -->
+    <record id="hr_carriere_municipale_view_search" model="ir.ui.view">
+        <field name="name">hr.carriere.municipale.search</field>
+        <field name="model">hr.carriere.municipale</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Mouvements">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="type_mouvement"/>
+                
+                <filter string="Promotions" name="promotions" domain="[('is_promotion', '=', True)]"/>
+                <filter string="Recrutements" name="recrutements" domain="[('type_mouvement', '=', 'recrutement')]"/>
+                <filter string="Avancements" name="avancements" domain="[('type_mouvement', '=', 'avancement_echelon')]"/>
+                <filter string="Mutations" name="mutations" domain="[('type_mouvement', '=', 'mutation')]"/>
+                <filter string="Départs" name="departs" domain="[('type_mouvement', 'in', ['retraite', 'demission', 'licenciement'])]"/>
+                
+                <separator/>
+                <filter string="Brouillon" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="Proposé" name="propose" domain="[('state', '=', 'propose')]"/>
+                <filter string="Validé" name="valide" domain="[('state', '=', 'valide')]"/>
+                <filter string="Exécuté" name="execute" domain="[('state', '=', 'execute')]"/>
+                
+                <separator/>
+                <filter string="Cette Année" name="cette_annee" 
+                        domain="[('date_mouvement', '&gt;=', (context_today() - relativedelta(month=1, day=1)).strftime('%Y-%m-%d')),
+                                 ('date_mouvement', '&lt;=', (context_today() + relativedelta(month=12, day=31)).strftime('%Y-%m-%d'))]"/>
+                
+                <group expand="0" string="Grouper par">
+                    <filter string="Type Mouvement" name="group_type" context="{'group_by': 'type_mouvement'}"/>
+                    <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Employé" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Autorité" name="group_autorite" context="{'group_by': 'autorite_decision'}"/>
+                    <filter string="Mois" name="group_month" context="{'group_by': 'date_mouvement:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action carrière municipale -->
+    <record id="action_hr_carriere_municipale" model="ir.actions.act_window">
+        <field name="name">Carrière Municipale</field>
+        <field name="res_model">hr.carriere.municipale</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer un nouveau mouvement de carrière
+            </p>
+            <p>
+                Gérez les mouvements de carrière des employés municipaux :
+                recrutements, avancements, promotions, mutations, départs.
+                Suivez l'impact sur les indices et la progression professionnelle.
+            </p>
+        </field>
+    </record>
+    
+</odoo>

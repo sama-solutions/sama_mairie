@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Groupes de sécurité RH Municipal -->
+    <record id="group_hr_municipal_manager" model="res.groups">
+        <field name="name">RH Municipal Manager</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
+        <field name="comment">
+            Responsable RH Municipal avec accès complet :
+            - Gestion de tous les employés municipaux
+            - Configuration des formations obligatoires
+            - Gestion des évaluations et avancements
+            - Accès aux rapports et statistiques
+            - Configuration du module
+        </field>
+    </record>
+    
+    <record id="group_hr_municipal_user" model="res.groups">
+        <field name="name">RH Municipal User</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="comment">
+            Agent RH Municipal avec accès opérationnel :
+            - Gestion quotidienne des dossiers employés
+            - Traitement des demandes de congés
+            - Saisie des formations et évaluations
+            - Consultation des rapports
+            - Pas de suppression d'employés
+        </field>
+    </record>
+    
+    <record id="group_hr_municipal_manager_department" model="res.groups">
+        <field name="name">Chef de Service Municipal</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="implied_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+        <field name="comment">
+            Chef de Service Municipal :
+            - Accès aux employés de son service uniquement
+            - Validation des congés de son équipe
+            - Évaluation de ses collaborateurs
+            - Consultation des rapports de son service
+        </field>
+    </record>
+    
+    <record id="group_hr_municipal_employee" model="res.groups">
+        <field name="name">Employé Municipal</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="comment">
+            Employé Municipal :
+            - Consultation de sa fiche personnelle
+            - Demande de congés
+            - Consultation de ses formations et évaluations
+            - Accès au portail employé
+        </field>
+    </record>
+    
+    <!-- Groupe pour formations municipales -->
+    <record id="group_formation_manager" model="res.groups">
+        <field name="name">Gestionnaire Formations Municipales</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="implied_ids" eval="[(4, ref('group_hr_municipal_user'))]"/>
+        <field name="comment">
+            Gestionnaire des formations municipales :
+            - Planification des formations obligatoires
+            - Suivi de la conformité réglementaire
+            - Gestion des organismes formateurs
+            - Rapports de formation
+        </field>
+    </record>
+    
+    <!-- Groupe pour évaluations -->
+    <record id="group_evaluation_manager" model="res.groups">
+        <field name="name">Gestionnaire Évaluations Municipales</field>
+        <field name="category_id" ref="hr.module_hr"/>
+        <field name="implied_ids" eval="[(4, ref('group_hr_municipal_user'))]"/>
+        <field name="comment">
+            Gestionnaire des évaluations municipales :
+            - Planification des évaluations annuelles
+            - Suivi des échéances d'évaluation
+            - Validation des évaluations
+            - Rapports de performance
+        </field>
+    </record>
+    
+</odoo>

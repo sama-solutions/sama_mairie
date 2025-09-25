@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Règles pour Interventions -->
+        
+        <!-- Règle Agent Terrain - Ses interventions seulement -->
+        <record id="rule_st_intervention_agent_terrain" model="ir.rule">
+            <field name="name">Interventions Agent Terrain</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="domain_force">[
+                '|',
+                ('equipe_chef_id', '=', user.employee_id.id),
+                ('agents_ids', 'in', [user.employee_id.id])
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_agent_terrain'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règle Superviseur - Son service -->
+        <record id="rule_st_intervention_supervisor" model="ir.rule">
+            <field name="name">Interventions Superviseur</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="domain_force">[
+                ('commune_id', '=', user.employee_id.department_id.commune_id.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_supervisor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règle Manager - Toutes interventions de sa commune -->
+        <record id="rule_st_intervention_manager" model="ir.rule">
+            <field name="name">Interventions Manager</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="domain_force">[
+                ('commune_id', 'in', user.employee_id.commune_ids.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_manager'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="True"/>
+        </record>
+        
+        <!-- Règles pour Équipements -->
+        
+        <!-- Règle Équipements par Commune -->
+        <record id="rule_st_equipement_commune" model="ir.rule">
+            <field name="name">Équipements par Commune</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="domain_force">[
+                ('maint_commune_id', 'in', user.employee_id.commune_ids.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_supervisor'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="True"/>
+            <field name="perm_create" eval="True"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règles pour Véhicules -->
+        
+        <!-- Règle Véhicules par Service -->
+        <record id="rule_st_vehicule_service" model="ir.rule">
+            <field name="name">Véhicules par Service</field>
+            <field name="model_id" ref="fleet.model_fleet_vehicle"/>
+            <field name="domain_force">[
+                ('fleet_service_affectation', '=', user.employee_id.department_id.name.lower())
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_agent_terrain'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règles pour Voirie -->
+        
+        <!-- Règle Voies par Commune -->
+        <record id="rule_st_voie_commune" model="ir.rule">
+            <field name="name">Voies par Commune</field>
+            <field name="model_id" ref="model_st_voie"/>
+            <field name="domain_force">[
+                ('commune_id', 'in', user.employee_id.commune_ids.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_employee'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règles pour Zones de Collecte -->
+        
+        <!-- Règle Zones Collecte par Commune -->
+        <record id="rule_st_zone_collecte_commune" model="ir.rule">
+            <field name="name">Zones Collecte par Commune</field>
+            <field name="model_id" ref="model_st_zone_collecte"/>
+            <field name="domain_force">[
+                ('commune_id', 'in', user.employee_id.commune_ids.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_employee'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règles pour Espaces Verts -->
+        
+        <!-- Règle Espaces Verts par Commune -->
+        <record id="rule_st_espace_vert_commune" model="ir.rule">
+            <field name="name">Espaces Verts par Commune</field>
+            <field name="model_id" ref="model_st_espace_vert"/>
+            <field name="domain_force">[
+                ('commune_id', 'in', user.employee_id.commune_ids.ids)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_employee'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+        <!-- Règles pour Portail Citoyen -->
+        
+        <!-- Règle Citoyen - Ses signalements seulement -->
+        <record id="rule_st_intervention_citizen" model="ir.rule">
+            <field name="name">Interventions Citoyen</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="domain_force">[
+                ('citoyen_demandeur_id.user_id', '=', user.id)
+            ]</field>
+            <field name="groups" eval="[(4, ref('group_st_citizen'))]"/>
+            <field name="perm_read" eval="True"/>
+            <field name="perm_write" eval="False"/>
+            <field name="perm_create" eval="False"/>
+            <field name="perm_unlink" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

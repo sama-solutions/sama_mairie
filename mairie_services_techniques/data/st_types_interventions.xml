@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Types d'Interventions Voirie -->
+        <record id="type_intervention_voirie_nid_poule" model="st.type.intervention">
+            <field name="name">Réparation Nid de Poule</field>
+            <field name="code">VOIRIE_NID</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">2.0</field>
+            <field name="cout_moyen">15000</field>
+            <field name="materiel_requis">Bitume à froid, sable, compacteur manuel</field>
+            <field name="competences_requises">Maçonnerie routière</field>
+            <field name="priorite_defaut">importante</field>
+        </record>
+        
+        <record id="type_intervention_voirie_chaussee" model="st.type.intervention">
+            <field name="name">Réfection Chaussée</field>
+            <field name="code">VOIRIE_CHAUSSEE</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">8.0</field>
+            <field name="cout_moyen">75000</field>
+            <field name="materiel_requis">Bitume, granulats, compacteur, niveleuse</field>
+            <field name="competences_requises">Travaux routiers</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_voirie_marquage" model="st.type.intervention">
+            <field name="name">Marquage au Sol</field>
+            <field name="code">VOIRIE_MARQUAGE</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">4.0</field>
+            <field name="cout_moyen">25000</field>
+            <field name="materiel_requis">Peinture routière, machine de marquage</field>
+            <field name="competences_requises">Signalisation routière</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <!-- Types d'Interventions Éclairage -->
+        <record id="type_intervention_eclairage_lampe" model="st.type.intervention">
+            <field name="name">Remplacement Lampe</field>
+            <field name="code">ECL_LAMPE</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">0.5</field>
+            <field name="cout_moyen">5000</field>
+            <field name="materiel_requis">Lampe LED, échelle, outils électriques</field>
+            <field name="competences_requises">Électricité</field>
+            <field name="priorite_defaut">importante</field>
+        </record>
+        
+        <record id="type_intervention_eclairage_installation" model="st.type.intervention">
+            <field name="name">Installation Point Lumineux</field>
+            <field name="code">ECL_INSTALL</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">amenagement</field>
+            <field name="duree_estimee">6.0</field>
+            <field name="cout_moyen">150000</field>
+            <field name="materiel_requis">Lampadaire, câbles, béton, outils électriques</field>
+            <field name="competences_requises">Électricité, maçonnerie</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_eclairage_maintenance" model="st.type.intervention">
+            <field name="name">Maintenance Préventive Éclairage</field>
+            <field name="code">ECL_MAINT</field>
+            <field name="domaine">voirie</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">1.0</field>
+            <field name="cout_moyen">8000</field>
+            <field name="materiel_requis">Produits nettoyage, outils électriques</field>
+            <field name="competences_requises">Électricité</field>
+            <field name="priorite_defaut">routine</field>
+        </record>
+        
+        <!-- Types d'Interventions Déchets -->
+        <record id="type_intervention_dechets_collecte" model="st.type.intervention">
+            <field name="name">Collecte Déchets Ménagers</field>
+            <field name="code">DECH_COLLECTE</field>
+            <field name="domaine">dechets</field>
+            <field name="type_intervention">routine</field>
+            <field name="duree_estimee">4.0</field>
+            <field name="cout_moyen">20000</field>
+            <field name="materiel_requis">Camion benne, équipements protection</field>
+            <field name="competences_requises">Conduite, manutention</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_dechets_nettoyage" model="st.type.intervention">
+            <field name="name">Nettoyage Point de Collecte</field>
+            <field name="code">DECH_NETTOYAGE</field>
+            <field name="domaine">dechets</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">1.5</field>
+            <field name="cout_moyen">8000</field>
+            <field name="materiel_requis">Produits désinfectants, matériel nettoyage</field>
+            <field name="competences_requises">Nettoyage, hygiène</field>
+            <field name="priorite_defaut">importante</field>
+        </record>
+        
+        <record id="type_intervention_dechets_reparation" model="st.type.intervention">
+            <field name="name">Réparation Conteneur</field>
+            <field name="code">DECH_REPARATION</field>
+            <field name="domaine">dechets</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">2.0</field>
+            <field name="cout_moyen">12000</field>
+            <field name="materiel_requis">Outils soudure, pièces détachées</field>
+            <field name="competences_requises">Soudure, mécanique</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <!-- Types d'Interventions Espaces Verts -->
+        <record id="type_intervention_ev_tonte" model="st.type.intervention">
+            <field name="name">Tonte Espaces Verts</field>
+            <field name="code">EV_TONTE</field>
+            <field name="domaine">espaces_verts</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">3.0</field>
+            <field name="cout_moyen">15000</field>
+            <field name="materiel_requis">Tondeuse, débroussailleuse, outils jardinage</field>
+            <field name="competences_requises">Jardinage, mécanique</field>
+            <field name="priorite_defaut">routine</field>
+        </record>
+        
+        <record id="type_intervention_ev_plantation" model="st.type.intervention">
+            <field name="name">Plantation Arbres/Arbustes</field>
+            <field name="code">EV_PLANTATION</field>
+            <field name="domaine">espaces_verts</field>
+            <field name="type_intervention">amenagement</field>
+            <field name="duree_estimee">4.0</field>
+            <field name="cout_moyen">35000</field>
+            <field name="materiel_requis">Plants, terreau, outils jardinage, arrosoir</field>
+            <field name="competences_requises">Jardinage, horticulture</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_ev_arrosage" model="st.type.intervention">
+            <field name="name">Arrosage Espaces Verts</field>
+            <field name="code">EV_ARROSAGE</field>
+            <field name="domaine">espaces_verts</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">2.0</field>
+            <field name="cout_moyen">8000</field>
+            <field name="materiel_requis">Système arrosage, tuyaux, arrosoirs</field>
+            <field name="competences_requises">Jardinage</field>
+            <field name="priorite_defaut">routine</field>
+        </record>
+        
+        <record id="type_intervention_ev_elagage" model="st.type.intervention">
+            <field name="name">Élagage Arbres</field>
+            <field name="code">EV_ELAGAGE</field>
+            <field name="domaine">espaces_verts</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">5.0</field>
+            <field name="cout_moyen">25000</field>
+            <field name="materiel_requis">Tronçonneuse, échelle, équipements sécurité</field>
+            <field name="competences_requises">Élagage, sécurité hauteur</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <!-- Types d'Interventions Signalisation -->
+        <record id="type_intervention_sign_panneau" model="st.type.intervention">
+            <field name="name">Installation Panneau</field>
+            <field name="code">SIGN_PANNEAU</field>
+            <field name="domaine">signalisation</field>
+            <field name="type_intervention">amenagement</field>
+            <field name="duree_estimee">2.0</field>
+            <field name="cout_moyen">18000</field>
+            <field name="materiel_requis">Panneau, poteau, béton, outils</field>
+            <field name="competences_requises">Signalisation, maçonnerie</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_sign_reparation" model="st.type.intervention">
+            <field name="name">Réparation Signalisation</field>
+            <field name="code">SIGN_REPARATION</field>
+            <field name="domaine">signalisation</field>
+            <field name="type_intervention">curative</field>
+            <field name="duree_estimee">1.5</field>
+            <field name="cout_moyen">12000</field>
+            <field name="materiel_requis">Pièces détachées, outils réparation</field>
+            <field name="competences_requises">Signalisation, mécanique</field>
+            <field name="priorite_defaut">importante</field>
+        </record>
+        
+        <!-- Types d'Interventions Urgence -->
+        <record id="type_intervention_urgence_fuite" model="st.type.intervention">
+            <field name="name">Réparation Fuite d'Eau</field>
+            <field name="code">URG_FUITE</field>
+            <field name="domaine">urgence</field>
+            <field name="type_intervention">urgence</field>
+            <field name="duree_estimee">3.0</field>
+            <field name="cout_moyen">30000</field>
+            <field name="materiel_requis">Tuyaux, raccords, outils plomberie</field>
+            <field name="competences_requises">Plomberie, soudure</field>
+            <field name="priorite_defaut">critique</field>
+        </record>
+        
+        <record id="type_intervention_urgence_chaussee" model="st.type.intervention">
+            <field name="name">Sécurisation Chaussée Dangereuse</field>
+            <field name="code">URG_CHAUSSEE</field>
+            <field name="domaine">urgence</field>
+            <field name="type_intervention">urgence</field>
+            <field name="duree_estimee">2.0</field>
+            <field name="cout_moyen">20000</field>
+            <field name="materiel_requis">Signalisation temporaire, matériaux comblement</field>
+            <field name="competences_requises">Sécurité routière</field>
+            <field name="priorite_defaut">urgente</field>
+        </record>
+        
+        <record id="type_intervention_urgence_arbre" model="st.type.intervention">
+            <field name="name">Évacuation Arbre Dangereux</field>
+            <field name="code">URG_ARBRE</field>
+            <field name="domaine">urgence</field>
+            <field name="type_intervention">urgence</field>
+            <field name="duree_estimee">4.0</field>
+            <field name="cout_moyen">40000</field>
+            <field name="materiel_requis">Tronçonneuse, camion, équipements sécurité</field>
+            <field name="competences_requises">Élagage, sécurité</field>
+            <field name="priorite_defaut">urgente</field>
+        </record>
+        
+        <!-- Types d'Interventions Maintenance -->
+        <record id="type_intervention_maint_batiment" model="st.type.intervention">
+            <field name="name">Maintenance Bâtiment Municipal</field>
+            <field name="code">MAINT_BATIMENT</field>
+            <field name="domaine">maintenance</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">6.0</field>
+            <field name="cout_moyen">50000</field>
+            <field name="materiel_requis">Outils divers, matériaux réparation</field>
+            <field name="competences_requises">Bâtiment, électricité, plomberie</field>
+            <field name="priorite_defaut">normale</field>
+        </record>
+        
+        <record id="type_intervention_maint_equipement" model="st.type.intervention">
+            <field name="name">Maintenance Équipement Public</field>
+            <field name="code">MAINT_EQUIPEMENT</field>
+            <field name="domaine">maintenance</field>
+            <field name="type_intervention">preventive</field>
+            <field name="duree_estimee">3.0</field>
+            <field name="cout_moyen">25000</field>
+            <field name="materiel_requis">Outils spécialisés, lubrifiants, pièces</field>
+            <field name="competences_requises">Mécanique, électricité</field>
+            <field name="priorite_defaut">routine</field>
+        </record>
+        
+    </data>
+</odoo>

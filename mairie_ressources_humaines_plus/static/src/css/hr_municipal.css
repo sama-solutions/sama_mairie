@@ -1,0 +1,450 @@
+/* CSS pour le module RH Municipal SAMA MAIRIE */
+
+/* ========== COULEURS THÉMATIQUES ========== */
+:root {
+    --sama-primary: #2E7D32;      /* Vert SAMA */
+    --sama-secondary: #FFC107;     /* Jaune/Or */
+    --sama-success: #4CAF50;       /* Vert succès */
+    --sama-warning: #FF9800;       /* Orange alerte */
+    --sama-danger: #F44336;        /* Rouge erreur */
+    --sama-info: #2196F3;          /* Bleu info */
+    --sama-light: #F5F5F5;         /* Gris clair */
+    --sama-dark: #212121;          /* Gris foncé */
+}
+
+/* ========== BADGES ET INDICATEURS ========== */
+
+/* Badge CNI expirée */
+.badge-cni-expire {
+    background-color: var(--sama-danger);
+    color: white;
+    font-weight: bold;
+    animation: pulse 2s infinite;
+}
+
+/* Badge CNI expire bientôt */
+.badge-cni-expire-bientot {
+    background-color: var(--sama-warning);
+    color: white;
+    font-weight: bold;
+}
+
+/* Badge formations conformes */
+.badge-formations-conformes {
+    background-color: var(--sama-success);
+    color: white;
+}
+
+/* Badge formations non conformes */
+.badge-formations-non-conformes {
+    background-color: var(--sama-danger);
+    color: white;
+    animation: pulse 2s infinite;
+}
+
+/* Badge évaluation en retard */
+.badge-evaluation-retard {
+    background-color: var(--sama-warning);
+    color: white;
+    font-weight: bold;
+}
+
+/* Animation pulse pour les alertes */
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+/* ========== CARTES KANBAN EMPLOYÉS ========== */
+
+/* Carte employé catégorie A */
+.o_kanban_card.categorie-a {
+    border-left: 4px solid #1976D2;
+    background: linear-gradient(135deg, #E3F2FD 0%, #FFFFFF 100%);
+}
+
+/* Carte employé catégorie B */
+.o_kanban_card.categorie-b {
+    border-left: 4px solid #388E3C;
+    background: linear-gradient(135deg, #E8F5E8 0%, #FFFFFF 100%);
+}
+
+/* Carte employé catégorie C */
+.o_kanban_card.categorie-c {
+    border-left: 4px solid #F57C00;
+    background: linear-gradient(135deg, #FFF3E0 0%, #FFFFFF 100%);
+}
+
+/* Carte avec alerte CNI */
+.o_kanban_card.alerte-cni {
+    border: 2px solid var(--sama-danger);
+    box-shadow: 0 0 10px rgba(244, 67, 54, 0.3);
+}
+
+/* Carte avec formations non conformes */
+.o_kanban_card.formations-non-conformes {
+    border-top: 3px solid var(--sama-warning);
+}
+
+/* ========== FORMULAIRES ========== */
+
+/* Section Fonction Publique */
+.fonction-publique-section {
+    background-color: #F8F9FA;
+    border: 1px solid #DEE2E6;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+/* Champs matricule */
+.field-matricule {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    color: var(--sama-primary);
+    background-color: #F0F8F0;
+    border: 1px solid var(--sama-primary);
+    border-radius: 4px;
+    padding: 5px;
+}
+
+/* Champs indice */
+.field-indice {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--sama-primary);
+    text-align: center;
+}
+
+/* Champs note évaluation */
+.field-note-evaluation {
+    font-size: 1.5em;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.field-note-evaluation.excellent {
+    background-color: #E8F5E8;
+    color: #2E7D32;
+    border: 2px solid #4CAF50;
+}
+
+.field-note-evaluation.tres-bien {
+    background-color: #E3F2FD;
+    color: #1976D2;
+    border: 2px solid #2196F3;
+}
+
+.field-note-evaluation.bien {
+    background-color: #FFF3E0;
+    color: #F57C00;
+    border: 2px solid #FF9800;
+}
+
+.field-note-evaluation.passable {
+    background-color: #FFF8E1;
+    color: #F9A825;
+    border: 2px solid #FFC107;
+}
+
+.field-note-evaluation.insuffisant {
+    background-color: #FFEBEE;
+    color: #D32F2F;
+    border: 2px solid #F44336;
+}
+
+/* ========== ALERTES PERSONNALISÉES ========== */
+
+/* Alerte CNI expirée */
+.alert-cni-expire {
+    background-color: #FFEBEE;
+    border-color: #F44336;
+    color: #B71C1C;
+    border-left: 4px solid #F44336;
+}
+
+/* Alerte formation en retard */
+.alert-formation-retard {
+    background-color: #FFF3E0;
+    border-color: #FF9800;
+    color: #E65100;
+    border-left: 4px solid #FF9800;
+}
+
+/* Alerte évaluation en retard */
+.alert-evaluation-retard {
+    background-color: #FFF8E1;
+    border-color: #FFC107;
+    color: #F57F17;
+    border-left: 4px solid #FFC107;
+}
+
+/* Alerte succès */
+.alert-success-sama {
+    background-color: #E8F5E8;
+    border-color: #4CAF50;
+    color: #1B5E20;
+    border-left: 4px solid #4CAF50;
+}
+
+/* ========== BOUTONS SPÉCIALISÉS ========== */
+
+/* Bouton avancement échelon */
+.btn-avancement {
+    background: linear-gradient(45deg, #4CAF50, #66BB6A);
+    border: none;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-avancement:hover {
+    background: linear-gradient(45deg, #388E3C, #4CAF50);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.3);
+}
+
+/* Bouton nouvelle évaluation */
+.btn-evaluation {
+    background: linear-gradient(45deg, #2196F3, #42A5F5);
+    border: none;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-evaluation:hover {
+    background: linear-gradient(45deg, #1976D2, #2196F3);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(33, 150, 243, 0.3);
+}
+
+/* Bouton formation */
+.btn-formation {
+    background: linear-gradient(45deg, #FF9800, #FFB74D);
+    border: none;
+    color: white;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-formation:hover {
+    background: linear-gradient(45deg, #F57C00, #FF9800);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(255, 152, 0, 0.3);
+}
+
+/* ========== STATISTIQUES ET WIDGETS ========== */
+
+/* Widget statistique */
+.stat-widget {
+    background: white;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.stat-widget:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.stat-widget .stat-value {
+    font-size: 2.5em;
+    font-weight: bold;
+    color: var(--sama-primary);
+    display: block;
+}
+
+.stat-widget .stat-label {
+    font-size: 0.9em;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Widget alerte */
+.alert-widget {
+    background: linear-gradient(135deg, #FFEBEE 0%, #FFFFFF 100%);
+    border-left: 4px solid var(--sama-danger);
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+}
+
+.alert-widget .alert-count {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--sama-danger);
+}
+
+/* ========== TABLEAUX ========== */
+
+/* Ligne avec alerte CNI */
+.table tr.cni-expire {
+    background-color: #FFEBEE;
+    border-left: 4px solid var(--sama-danger);
+}
+
+/* Ligne avec formation en retard */
+.table tr.formation-retard {
+    background-color: #FFF3E0;
+    border-left: 4px solid var(--sama-warning);
+}
+
+/* Ligne avec évaluation en retard */
+.table tr.evaluation-retard {
+    background-color: #FFF8E1;
+    border-left: 4px solid var(--sama-warning);
+}
+
+/* Ligne formations conformes */
+.table tr.formations-conformes {
+    background-color: #E8F5E8;
+    border-left: 4px solid var(--sama-success);
+}
+
+/* ========== RESPONSIVE ========== */
+
+/* Mobile */
+@media (max-width: 768px) {
+    .o_kanban_card {
+        margin-bottom: 10px;
+    }
+    
+    .stat-widget {
+        margin-bottom: 15px;
+    }
+    
+    .field-note-evaluation {
+        font-size: 1.2em;
+    }
+    
+    .btn-avancement,
+    .btn-evaluation,
+    .btn-formation {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+
+/* Tablette */
+@media (max-width: 992px) {
+    .fonction-publique-section {
+        padding: 10px;
+    }
+    
+    .stat-widget .stat-value {
+        font-size: 2em;
+    }
+}
+
+/* ========== ANIMATIONS ========== */
+
+/* Animation d'apparition */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.5s ease-out;
+}
+
+/* Animation de notification */
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(100px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.notification-slide {
+    animation: slideInRight 0.3s ease-out;
+}
+
+/* ========== ICÔNES SPÉCIALISÉES ========== */
+
+/* Icône fonction publique */
+.icon-fp::before {
+    content: "🏛️";
+    margin-right: 5px;
+}
+
+/* Icône formation */
+.icon-formation::before {
+    content: "🎓";
+    margin-right: 5px;
+}
+
+/* Icône évaluation */
+.icon-evaluation::before {
+    content: "⭐";
+    margin-right: 5px;
+}
+
+/* Icône alerte */
+.icon-alerte::before {
+    content: "⚠️";
+    margin-right: 5px;
+}
+
+/* ========== THÈME SOMBRE (OPTIONNEL) ========== */
+
+@media (prefers-color-scheme: dark) {
+    .fonction-publique-section {
+        background-color: #2E2E2E;
+        border-color: #444;
+        color: #E0E0E0;
+    }
+    
+    .field-matricule {
+        background-color: #1E3A1E;
+        border-color: #4CAF50;
+        color: #81C784;
+    }
+    
+    .stat-widget {
+        background-color: #2E2E2E;
+        color: #E0E0E0;
+    }
+}
+
+/* ========== IMPRESSION ========== */
+
+@media print {
+    .btn-avancement,
+    .btn-evaluation,
+    .btn-formation,
+    .oe_button_box {
+        display: none !important;
+    }
+    
+    .o_kanban_card {
+        border: 1px solid #000;
+        break-inside: avoid;
+        margin-bottom: 10px;
+    }
+    
+    .alert-cni-expire,
+    .alert-formation-retard,
+    .alert-evaluation-retard {
+        border: 2px solid #000;
+        background-color: #F0F0F0;
+    }
+}

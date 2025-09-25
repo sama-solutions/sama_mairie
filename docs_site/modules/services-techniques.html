@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Services Techniques - SAMA MAIRIE</title>
+    <meta name="description" content="Documentation complète du module Services Techniques SAMA MAIRIE - Gestion des infrastructures municipales">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .breadcrumb {
+            background: var(--light-bg);
+            padding: 1rem 0;
+        }
+        .breadcrumb .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid #34495e;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #34495e;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50 !important;
+            font-weight: 500;
+        }
+        .service-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .service-card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 2px solid #34495e;
+        }
+        .service-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #34495e;
+        }
+        .intervention-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .flow-step {
+            background: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 2px solid #34495e;
+        }
+        .flow-number {
+            background: #34495e;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a> > <a href="../index.html#modules">Modules</a> > Services Techniques
+        </div>
+    </nav>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+        <div class="container">
+            <h1>🔧 SERVICES TECHNIQUES</h1>
+            <p>Gestion Complète des Infrastructures et Services Techniques Municipaux</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">13,000+</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Réduction Coûts</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Amélioration Réactivité</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">Économies Énergétiques</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <!-- Présentation -->
+        <section id="presentation">
+            <h2>🏗️ Optimisez la Gestion Technique de votre Municipalité</h2>
+            <p>Le module <strong>MAIRIE_SERVICES_TECHNIQUES</strong> révolutionne la gestion des infrastructures municipales avec des outils modernes de planification, maintenance et optimisation des services techniques.</p>
+            
+            <h3>🎯 Objectifs Principaux</h3>
+            <ul>
+                <li><strong>Maintenance préventive</strong> des infrastructures</li>
+                <li><strong>Optimisation</strong> des interventions</li>
+                <li><strong>Gestion intelligente</strong> des ressources</li>
+                <li><strong>Monitoring temps réel</strong> des équipements</li>
+                <li><strong>Planification</strong> des travaux</li>
+                <li><strong>Coordination</strong> inter-services</li>
+            </ul>
+        </section>
+
+        <!-- Types de Services -->
+        <section id="services">
+            <h2>🛠️ Services Techniques Gérés</h2>
+            
+            <div class="service-types">
+                <div class="service-card">
+                    <div class="service-icon">🛣️</div>
+                    <h3>Voirie</h3>
+                    <ul>
+                        <li>Entretien routes et rues</li>
+                        <li>Réparation nids-de-poule</li>
+                        <li>Marquage au sol</li>
+                        <li>Gestion signalisation</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3>Éclairage Public</h3>
+                    <ul>
+                        <li>Maintenance lampadaires</li>
+                        <li>Modernisation LED</li>
+                        <li>Gestion pannes</li>
+                        <li>Optimisation énergétique</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🗑️</div>
+                    <h3>Gestion Déchets</h3>
+                    <ul>
+                        <li>Collecte ordures ménagères</li>
+                        <li>Nettoyage voirie</li>
+                        <li>Gestion déchetteries</li>
+                        <li>Tri sélectif</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🌳</div>
+                    <h3>Espaces Verts</h3>
+                    <ul>
+                        <li>Entretien parcs et jardins</li>
+                        <li>Élagage arbres</li>
+                        <li>Plantation végétaux</li>
+                        <li>Arrosage automatique</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🚧</div>
+                    <h3>Signalisation</h3>
+                    <ul>
+                        <li>Pose panneaux signalisation</li>
+                        <li>Maintenance équipements</li>
+                        <li>Sécurité routière</li>
+                        <li>Marquage temporaire</li>
+                    </ul>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Bâtiments Municipaux</h3>
+                    <ul>
+                        <li>Maintenance préventive</li>
+                        <li>Réparations urgentes</li>
+                        <li>Gestion énergétique</li>
+                        <li>Sécurité incendie</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processus d'Intervention -->
+        <section id="processus">
+            <h2>⚙️ Processus d'Intervention</h2>
+            
+            <div class="intervention-flow">
+                <div class="flow-step">
+                    <div class="flow-number">1</div>
+                    <h4>Signalement</h4>
+                    <p>Détection automatique ou signalement citoyen</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">2</div>
+                    <h4>Qualification</h4>
+                    <p>Analyse et priorisation de l'intervention</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">3</div>
+                    <h4>Planification</h4>
+                    <p>Attribution équipe et programmation</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">4</div>
+                    <h4>Intervention</h4>
+                    <p>Exécution des travaux sur terrain</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">5</div>
+                    <h4>Contrôle</h4>
+                    <p>Vérification qualité et conformité</p>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-number">6</div>
+                    <h4>Clôture</h4>
+                    <p>Validation et archivage intervention</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="fonctionnalites">
+            <h2>🌟 Fonctionnalités Principales</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🛣️ Gestion Voirie</h3>
+                    <ul>
+                        <li>Cartographie réseau routier</li>
+                        <li>Planification travaux</li>
+                        <li>Suivi interventions</li>
+                        <li>Maintenance préventive</li>
+                        <li>Gestion signalisation</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💡 Éclairage Public</h3>
+                    <ul>
+                        <li>Inventaire points lumineux</li>
+                        <li>Gestion pannes</li>
+                        <li>Optimisation énergétique</li>
+                        <li>Modernisation LED</li>
+                        <li>Contrôle automatique</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🗑️ Gestion Déchets</h3>
+                    <ul>
+                        <li>Circuits collecte</li>
+                        <li>Planning tournées</li>
+                        <li>Suivi tonnages</li>
+                        <li>Optimisation coûts</li>
+                        <li>Gestion véhicules</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🌳 Espaces Verts</h3>
+                    <ul>
+                        <li>Inventaire espaces</li>
+                        <li>Planification entretien</li>
+                        <li>Gestion plantations</li>
+                        <li>Suivi sanitaire</li>
+                        <li>Arrosage automatique</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🚧 Signalisation Urbaine</h3>
+                    <ul>
+                        <li>Inventaire signalétique</li>
+                        <li>Maintenance panneaux</li>
+                        <li>Conformité réglementaire</li>
+                        <li>Renouvellement programmé</li>
+                        <li>Sécurité routière</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⚡ Interventions d'Urgence</h3>
+                    <ul>
+                        <li>Gestion alertes</li>
+                        <li>Dispatch équipes</li>
+                        <li>Suivi temps réel</li>
+                        <li>Coordination services</li>
+                        <li>Reporting automatique</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'Utilisation -->
+        <section id="utilisation">
+            <h2>🔧 Guide d'Utilisation</h2>
+            
+            <h3>👨‍🔧 Pour les Techniciens</h3>
+            <h4>1. Gestion d'une Intervention</h4>
+            <ol>
+                <li>Menu <strong>Services Techniques → Interventions</strong></li>
+                <li>Consulter interventions assignées</li>
+                <li>Prendre en charge intervention</li>
+                <li>Saisir détails exécution</li>
+                <li>Joindre photos avant/après</li>
+                <li>Clôturer intervention</li>
+            </ol>
+
+            <h4>2. Maintenance Préventive</h4>
+            <ol>
+                <li>Accès <strong>Planning Maintenance</strong></li>
+                <li>Consulter équipements à maintenir</li>
+                <li>Planifier interventions</li>
+                <li>Exécuter maintenance</li>
+                <li>Mettre à jour état équipement</li>
+            </ol>
+
+            <h3>👨‍💼 Pour les Responsables</h3>
+            <h4>Pilotage des Équipes</h4>
+            <ol>
+                <li>Dashboard <strong>Services Techniques</strong></li>
+                <li>Consulter charge de travail</li>
+                <li>Affecter interventions</li>
+                <li>Suivre performance équipes</li>
+                <li>Analyser indicateurs</li>
+            </ol>
+        </section>
+
+        <!-- Performance -->
+        <section id="performance">
+            <h2>📈 Performance Opérationnelle</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Réduction Coûts Maintenance</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Amélioration Réactivité</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">30%</span>
+                    <span class="stat-label">Économies Énergétiques</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Monitoring Continu</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Satisfaction Citoyens</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50%</span>
+                    <span class="stat-label">Gain Productivité</span>
+                </div>
+            </div>
+
+            <h3>💰 Bénéfices Économiques</h3>
+            <ul>
+                <li><strong>Réduction coûts</strong> : -40% frais maintenance</li>
+                <li><strong>Optimisation ressources</strong> : +50% efficacité équipes</li>
+                <li><strong>Économies énergie</strong> : -30% consommation</li>
+                <li><strong>Prévention pannes</strong> : -60% interventions urgentes</li>
+                <li><strong>ROI</strong> : 180% en 18 mois</li>
+            </ul>
+        </section>
+
+        <!-- Intégrations -->
+        <section id="integrations">
+            <h2>🔗 Intégrations</h2>
+            
+            <h3>🏛️ Modules SAMA MAIRIE</h3>
+            <ul>
+                <li><strong>Environnement</strong> : Coordination gestion déchets et espaces verts</li>
+                <li><strong>Urbanisme</strong> : Suivi travaux et conformité</li>
+                <li><strong>Services Citoyens</strong> : Signalements et demandes</li>
+                <li><strong>Fiscalité</strong> : Facturation services techniques</li>
+            </ul>
+
+            <h3>🌐 Systèmes Externes</h3>
+            <ul>
+                <li><strong>SIG</strong> : Cartographie et géolocalisation</li>
+                <li><strong>IoT</strong> : Capteurs équipements et infrastructures</li>
+                <li><strong>GMAO</strong> : Gestion maintenance assistée</li>
+                <li><strong>GPS</strong> : Suivi véhicules et équipes</li>
+            </ul>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>🆘 Support et Assistance</h2>
+            
+            <h3>📞 Contacts</h3>
+            <ul>
+                <li><strong>Support technique</strong> : support@sama-solutions.com</li>
+                <li><strong>Formation équipes</strong> : formation@sama-solutions.com</li>
+                <li><strong>Assistance terrain</strong> : terrain@sama-solutions.com</li>
+                <li><strong>Urgence</strong> : +221 XX XXX XX XX</li>
+            </ul>
+
+            <h3>📚 Ressources</h3>
+            <ul>
+                <li><strong>Manuel technique</strong> : Guide complet 350+ pages</li>
+                <li><strong>Formations terrain</strong> : Sessions pratiques</li>
+                <li><strong>App mobile</strong> : Application terrain dédiée</li>
+                <li><strong>Support 24h/7j</strong> : Assistance continue</li>
+            </ul>
+
+            <h3>🔄 Maintenance</h3>
+            <ul>
+                <li><strong>Mises à jour</strong> : Évolutions mensuelles</li>
+                <li><strong>Monitoring</strong> : Surveillance système continue</li>
+                <li><strong>Optimisations</strong> : Améliorations performance</li>
+                <li><strong>Formation continue</strong> : Montée en compétences</li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="../index.html" class="btn btn-outline">← Retour Accueil</a>
+            <a href="mailto:contact@sama-solutions.com" class="btn btn-primary">Demander une Démo</a>
+            <a href="tel:+221XXXXXXXXX" class="btn btn-outline">Nous Contacter</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAMA Solutions. Module Services Techniques - Gestion Complète des Infrastructures Municipales</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

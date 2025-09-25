@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Séquence Interventions Techniques -->
+        <record id="seq_st_intervention" model="ir.sequence">
+            <field name="name">Intervention Technique</field>
+            <field name="code">st.intervention</field>
+            <field name="prefix">INT-</field>
+            <field name="suffix">-%(year)s</field>
+            <field name="padding">5</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Voies Municipales -->
+        <record id="seq_st_voie" model="ir.sequence">
+            <field name="name">Voie Municipale</field>
+            <field name="code">st.voie</field>
+            <field name="prefix">VOIE-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Points Lumineux -->
+        <record id="seq_st_point_lumineux" model="ir.sequence">
+            <field name="name">Point Lumineux</field>
+            <field name="code">st.point.lumineux</field>
+            <field name="prefix">ECL-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Zones de Collecte -->
+        <record id="seq_st_zone_collecte" model="ir.sequence">
+            <field name="name">Zone de Collecte</field>
+            <field name="code">st.zone.collecte</field>
+            <field name="prefix">ZC-</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Points de Collecte -->
+        <record id="seq_st_point_collecte" model="ir.sequence">
+            <field name="name">Point de Collecte</field>
+            <field name="code">st.point.collecte</field>
+            <field name="prefix">PC-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Tournées de Collecte -->
+        <record id="seq_st_tournee_collecte" model="ir.sequence">
+            <field name="name">Tournée de Collecte</field>
+            <field name="code">st.tournee.collecte</field>
+            <field name="prefix">TC-</field>
+            <field name="suffix">-%(year)s%(month)s%(day)s</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Espaces Verts -->
+        <record id="seq_st_espace_vert" model="ir.sequence">
+            <field name="name">Espace Vert</field>
+            <field name="code">st.espace.vert</field>
+            <field name="prefix">EV-</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Panneaux de Signalisation -->
+        <record id="seq_st_panneau_signalisation" model="ir.sequence">
+            <field name="name">Panneau Signalisation</field>
+            <field name="code">st.panneau.signalisation</field>
+            <field name="prefix">PAN-</field>
+            <field name="padding">4</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Alertes d'Urgence -->
+        <record id="seq_st_alerte_urgence" model="ir.sequence">
+            <field name="name">Alerte Urgence</field>
+            <field name="code">st.alerte.urgence</field>
+            <field name="prefix">URG-</field>
+            <field name="suffix">-%(year)s%(month)s%(day)s</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence Rapports -->
+        <record id="seq_st_rapport" model="ir.sequence">
+            <field name="name">Rapport Services Techniques</field>
+            <field name="code">st.rapport</field>
+            <field name="prefix">RPT-ST-</field>
+            <field name="suffix">-%(year)s%(month)s</field>
+            <field name="padding">3</field>
+            <field name="number_next">1</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

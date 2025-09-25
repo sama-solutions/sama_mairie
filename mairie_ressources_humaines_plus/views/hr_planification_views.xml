@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire planification effectifs -->
+    <record id="hr_planification_effectifs_view_form" model="ir.ui.view">
+        <field name="name">hr.planification.effectifs.form</field>
+        <field name="model">hr.planification.effectifs</field>
+        <field name="arch" type="xml">
+            <form string="Planification des Effectifs">
+                <header>
+                    <button name="action_commencer_planification" 
+                            string="Commencer" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_valider_departement" 
+                            string="Valider (Département)" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'en_cours')]}"/>
+                    <button name="action_valider_rh" 
+                            string="Valider (RH)" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'valide_departement')]}"/>
+                    <button name="action_valider_direction" 
+                            string="Valider (Direction)" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'valide_rh')]}"/>
+                    <button name="action_approuver" 
+                            string="Approuver" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'valide_direction')]}"/>
+                    
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,en_cours,valide_departement,valide_rh,valide_direction,approuve"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button class="oe_stat_button" icon="fa-users">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="effectif_actuel_total"/></span>
+                                <span class="o_stat_text">Effectif Actuel</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-target">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="effectif_previsionnel_total"/></span>
+                                <span class="o_stat_text">Effectif Prévisionnel</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-line-chart">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="ecart_total"/></span>
+                                <span class="o_stat_text">Écart</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group string="Informations Générales">
+                            <field name="annee"/>
+                            <field name="departement_id" options="{'no_create': True}"/>
+                            <field name="responsable_id" options="{'no_create': True}"/>
+                            <field name="date_creation" readonly="1"/>
+                        </group>
+                        
+                        <group string="Budget Prévisionnel">
+                            <field name="budget_masse_salariale" widget="monetary"/>
+                            <field name="budget_recrutement" widget="monetary"/>
+                            <field name="budget_formation" widget="monetary"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Effectifs par Catégorie" name="effectifs">
+                            <group>
+                                <group string="Effectifs Actuels">
+                                    <field name="effectif_actuel_a" readonly="1"/>
+                                    <field name="effectif_actuel_b" readonly="1"/>
+                                    <field name="effectif_actuel_c" readonly="1"/>
+                                    <field name="effectif_actuel_total" readonly="1"/>
+                                </group>
+                                
+                                <group string="Effectifs Prévisionnels">
+                                    <field name="effectif_previsionnel_a"/>
+                                    <field name="effectif_previsionnel_b"/>
+                                    <field name="effectif_previsionnel_c"/>
+                                    <field name="effectif_previsionnel_total" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group string="Écarts">
+                                    <field name="ecart_a" readonly="1"/>
+                                    <field name="ecart_b" readonly="1"/>
+                                    <field name="ecart_c" readonly="1"/>
+                                    <field name="ecart_total" readonly="1"/>
+                                </group>
+                                
+                                <group string="Mouvements Prévus">
+                                    <field name="departs_retraite_prevus"/>
+                                    <field name="autres_departs_prevus"/>
+                                    <field name="recrutements_prevus"/>
+                                    <field name="promotions_prevues"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Détail par Poste" name="lignes">
+                            <field name="ligne_ids" nolabel="1">
+                                <tree editable="bottom">
+                                    <field name="poste_id"/>
+                                    <field name="effectif_actuel" readonly="1"/>
+                                    <field name="effectif_previsionnel"/>
+                                    <field name="ecart" readonly="1"/>
+                                    <field name="priorite"/>
+                                    <field name="justification"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Justifications" name="justifications">
+                            <group>
+                                <field name="justification_ecarts"/>
+                                <field name="objectifs_departement"/>
+                                <field name="contraintes_budgetaires"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action planification effectifs -->
+    <record id="action_hr_planification_effectifs" model="ir.actions.act_window">
+        <field name="name">Planification des Effectifs</field>
+        <field name="res_model">hr.planification.effectifs</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+</odoo>

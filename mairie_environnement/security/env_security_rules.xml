@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Règles de Sécurité Environnementales -->
+    
+    <!-- Règle Gestion Déchets - Multi-Commune -->
+    <record id="env_gestion_dechets_rule" model="ir.rule">
+        <field name="name">Gestion Déchets Multi-Commune</field>
+        <field name="model_id" ref="model_env_gestion_dechets"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Biodiversité - Multi-Commune -->
+    <record id="env_biodiversite_rule" model="ir.rule">
+        <field name="name">Biodiversité Multi-Commune</field>
+        <field name="model_id" ref="model_env_biodiversite"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Pollution - Multi-Commune -->
+    <record id="env_pollution_rule" model="ir.rule">
+        <field name="name">Pollution Multi-Commune</field>
+        <field name="model_id" ref="model_env_pollution"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Énergie - Multi-Commune -->
+    <record id="env_energie_rule" model="ir.rule">
+        <field name="name">Énergie Multi-Commune</field>
+        <field name="model_id" ref="model_env_energie"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Projets - Multi-Commune -->
+    <record id="env_projets_rule" model="ir.rule">
+        <field name="name">Projets Environnementaux Multi-Commune</field>
+        <field name="model_id" ref="model_env_projets"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Capteurs IoT - Multi-Commune -->
+    <record id="env_capteurs_rule" model="ir.rule">
+        <field name="name">Capteurs IoT Multi-Commune</field>
+        <field name="model_id" ref="model_env_capteurs"/>
+        <field name="domain_force">[('commune_id', 'in', user.commune_ids.ids)]</field>
+        <field name="groups" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Règle Configuration - Administrateurs Seulement -->
+    <record id="env_configuration_rule" model="ir.rule">
+        <field name="name">Configuration Environnement - Admin</field>
+        <field name="model_id" ref="model_env_configuration"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_env_admin'))]"/>
+    </record>
+    
+    <!-- Règle Données Publiques - Citoyens -->
+    <record id="env_donnees_publiques_rule" model="ir.rule">
+        <field name="name">Données Environnementales Publiques</field>
+        <field name="model_id" ref="model_env_pollution"/>
+        <field name="domain_force">[('public', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_env_citoyen'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Règle Signalements Citoyens -->
+    <record id="env_signalements_citoyens_rule" model="ir.rule">
+        <field name="name">Signalements Citoyens</field>
+        <field name="model_id" ref="model_env_signalement_citoyen"/>
+        <field name="domain_force">[('citoyen_id', '=', user.partner_id.id)]</field>
+        <field name="groups" eval="[(4, ref('group_env_citoyen'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+</odoo>

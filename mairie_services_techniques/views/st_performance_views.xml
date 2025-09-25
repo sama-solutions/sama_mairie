@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ===== VUES PERFORMANCE ===== -->
+    
+    <!-- Vue Liste Performance -->
+    <record id="st_performance_tree_view" model="ir.ui.view">
+        <field name="name">st.performance.tree</field>
+        <field name="model">st.performance</field>
+        <field name="arch" type="xml">
+            <tree string="Performance Services Techniques" decoration-success="score_performance_global &gt;= 80" 
+                  decoration-warning="score_performance_global &gt;= 60" decoration-danger="score_performance_global &lt; 60">
+                <field name="designation_complete"/>
+                <field name="commune_id"/>
+                <field name="date_mesure"/>
+                <field name="periode_type"/>
+                <field name="nb_interventions_total"/>
+                <field name="taux_completion" widget="progressbar"/>
+                <field name="satisfaction_moyenne" widget="float" digits="[16,1]"/>
+                <field name="cout_total_interventions" widget="monetary"/>
+                <field name="score_performance_global" widget="progressbar"/>
+                <field name="niveau_performance" widget="badge"/>
+                <field name="evolution_vs_periode_precedente" widget="percentage"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Performance -->
+    <record id="st_performance_form_view" model="ir.ui.view">
+        <field name="name">st.performance.form</field>
+        <field name="model">st.performance</field>
+        <field name="arch" type="xml">
+            <form string="Performance Services Techniques">
+                <header>
+                    <button name="action_generer_plan_amelioration" type="object" string="Plan d'Amélioration" 
+                            class="btn-primary" attrs="{'invisible': [('score_performance_global', '&gt;=', 85)]}"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_analytics" type="object" class="oe_stat_button" icon="fa-line-chart">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Analytics</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="designation_complete" readonly="1"/>
+                        </h1>
+                    </div>
+                    
+                    <group>
+                        <group name="identification">
+                            <field name="commune_id"/>
+                            <field name="date_mesure"/>
+                            <field name="periode_type"/>
+                        </group>
+                        <group name="comparaison">
+                            <field name="position_benchmarking"/>
+                            <field name="ecart_vs_moyenne_regionale" widget="percentage"/>
+                            <field name="tendance_prevue"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="KPI Interventions" name="kpi_interventions">
+                            <group>
+                                <group name="volume">
+                                    <field name="nb_interventions_total"/>
+                                    <field name="nb_interventions_terminees"/>
+                                    <field name="taux_completion" widget="progressbar"/>
+                                </group>
+                                <group name="delais">
+                                    <field name="duree_moyenne_intervention" widget="float_time"/>
+                                    <field name="delai_moyen_planification" widget="float_time"/>
+                                    <field name="taux_respect_delais" widget="progressbar"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="KPI Qualité" name="kpi_qualite">
+                            <group>
+                                <group name="satisfaction">
+                                    <field name="satisfaction_moyenne" widget="float" digits="[16,1]"/>
+                                    <field name="note_qualite_moyenne" widget="float" digits="[16,1]"/>
+                                </group>
+                                <group name="problemes">
+                                    <field name="taux_reclamations" widget="progressbar"/>
+                                    <field name="taux_reintervention" widget="progressbar"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="KPI Financiers" name="kpi_financiers">
+                            <group>
+                                <group name="couts">
+                                    <field name="cout_total_interventions" widget="monetary"/>
+                                    <field name="cout_moyen_intervention" widget="monetary"/>
+                                    <field name="budget_alloue_total" widget="monetary"/>
+                                </group>
+                                <group name="budget">
+                                    <field name="taux_utilisation_budget" widget="progressbar"/>
+                                    <field name="economies_realisees" widget="monetary"/>
+                                    <field name="roi_pourcentage" widget="percentage"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Performance Domaines" name="performance_domaines">
+                            <group>
+                                <group name="domaines_1">
+                                    <field name="performance_voirie" widget="progressbar"/>
+                                    <field name="performance_eclairage" widget="progressbar"/>
+                                    <field name="performance_dechets" widget="progressbar"/>
+                                </group>
+                                <group name="domaines_2">
+                                    <field name="performance_espaces_verts" widget="progressbar"/>
+                                    <field name="performance_signalisation" widget="progressbar"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Prédictions IA" name="predictions">
+                            <group>
+                                <field name="score_prevu_periode_suivante" widget="progressbar"/>
+                                <field name="recommandations_ia" widget="text"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- ===== ACTIONS ===== -->
+    
+    <!-- Action Performance -->
+    <record id="st_performance_action" model="ir.actions.act_window">
+        <field name="name">Performance Services Techniques</field>
+        <field name="res_model">st.performance</field>
+        <field name="view_mode">tree,form,graph,pivot</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Analyser la performance des services techniques
+            </p>
+            <p>
+                Suivez les KPI de performance, qualité et efficacité de vos services municipaux.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Analytics -->
+    <record id="st_analytics_action" model="ir.actions.act_window">
+        <field name="name">Analytics Services Techniques</field>
+        <field name="res_model">st.analytics</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Lancer une nouvelle analyse
+            </p>
+            <p>
+                Utilisez l'intelligence artificielle pour analyser vos données et obtenir des insights.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Optimisation -->
+    <record id="st_optimisation_action" model="ir.actions.act_window">
+        <field name="name">Optimisations Services Techniques</field>
+        <field name="res_model">st.optimisation</field>
+        <field name="view_mode">tree,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Optimiser vos processus
+            </p>
+            <p>
+                Utilisez des algorithmes d'optimisation pour améliorer l'efficacité de vos services.
+            </p>
+        </field>
+    </record>
+    
+</odoo>

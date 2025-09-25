@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Extension vue formulaire notes de frais -->
+    <record id="hr_expense_view_form_inherit_municipal" model="ir.ui.view">
+        <field name="name">hr.expense.form.inherit.municipal</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.hr_expense_view_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter onglet Municipal après l'onglet principal -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Spécificités Municipales" name="municipal" 
+                      attrs="{'invisible': [('is_expense_municipal', '=', False)]}">
+                    <group>
+                        <group string="Mission">
+                            <field name="is_expense_municipal" invisible="1"/>
+                            <field name="type_mission"/>
+                            <field name="numero_ordre_mission"/>
+                            <field name="date_ordre_mission"/>
+                            <field name="lieu_mission"/>
+                            <field name="autorite_approbation"/>
+                        </group>
+                        
+                        <group string="Budget Municipal">
+                            <field name="imputation_budgetaire"/>
+                            <field name="exercice_budgetaire"/>
+                            <field name="chapitre_budgetaire"/>
+                            <field name="article_budgetaire"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Contrôles">
+                            <field name="plafond_autorise" readonly="1" widget="monetary"/>
+                            <field name="depasse_plafond" readonly="1" widget="boolean_toggle"/>
+                            <field name="justification_depassement" 
+                                   attrs="{'invisible': [('depasse_plafond', '=', False)], 'required': [('depasse_plafond', '=', True)]}"/>
+                        </group>
+                        
+                        <group string="Workflow Municipal">
+                            <field name="state_municipal"/>
+                            <field name="duree_traitement" readonly="1"/>
+                            <field name="en_retard_traitement" readonly="1" widget="boolean_toggle"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Objet de la Mission">
+                        <field name="objet_mission" nolabel="1" placeholder="Description détaillée de l'objet de la mission"/>
+                    </group>
+                    
+                    <group string="Pièces Justificatives">
+                        <group>
+                            <field name="facture_originale" widget="boolean_toggle"/>
+                            <field name="recu_paiement" widget="boolean_toggle"/>
+                        </group>
+                        <group>
+                            <field name="rapport_mission" widget="boolean_toggle"/>
+                            <field name="pieces_complementaires"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Validation Municipal" 
+                           attrs="{'invisible': [('state_municipal', 'in', ['draft', 'soumis'])]}">
+                        <group>
+                            <field name="date_verification_comptable" readonly="1"/>
+                            <field name="verificateur_comptable_id" readonly="1"/>
+                            <field name="date_approbation_hierarchie" readonly="1"/>
+                            <field name="approbateur_hierarchie_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_validation_ordonnateur" readonly="1"/>
+                            <field name="ordonnateur_id" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            
+            <!-- Ajouter boutons workflow municipal dans l'en-tête -->
+            <xpath expr="//header" position="inside">
+                <button name="action_soumettre_municipal" 
+                        string="Soumettre Municipal" 
+                        type="object" 
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('state_municipal', '!=', 'draft')]}"/>
+                <button name="action_verifier_comptable" 
+                        string="Vérifier Comptable" 
+                        type="object" 
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('state_municipal', '!=', 'soumis')]}"/>
+                <button name="action_approuver_hierarchie" 
+                        string="Approuver Hiérarchie" 
+                        type="object" 
+                        class="btn-primary"
+                        attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('state_municipal', '!=', 'verifie_comptable')]}"/>
+                <button name="action_valider_ordonnateur" 
+                        string="Valider Ordonnateur" 
+                        type="object" 
+                        class="btn-success"
+                        attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('state_municipal', '!=', 'approuve_hierarchie')]}"/>
+                <button name="action_rejeter_municipal" 
+                        string="Rejeter" 
+                        type="object" 
+                        class="btn-warning"
+                        attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('state_municipal', 'in', ['paye', 'rejete'])]}"/>
+            </xpath>
+            
+            <!-- Alertes dépassement plafond -->
+            <xpath expr="//sheet" position="before">
+                <div class="alert alert-warning" role="alert" 
+                     attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('depasse_plafond', '=', False)]}">
+                    <strong>⚠️ Dépassement de Plafond !</strong> 
+                    Cette note dépasse le plafond autorisé de <field name="plafond_autorise" readonly="1"/> FCFA.
+                </div>
+                
+                <div class="alert alert-danger" role="alert" 
+                     attrs="{'invisible': ['|', ('is_expense_municipal', '=', False), ('en_retard_traitement', '=', False)]}">
+                    <strong>🕐 Traitement en Retard !</strong> 
+                    Le traitement de cette note dépasse les délais réglementaires.
+                </div>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- Extension vue liste notes de frais -->
+    <record id="hr_expense_view_tree_inherit_municipal" model="ir.ui.view">
+        <field name="name">hr.expense.tree.inherit.municipal</field>
+        <field name="model">hr.expense</field>
+        <field name="inherit_id" ref="hr_expense.view_expenses_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter colonnes municipales -->
+            <xpath expr="//field[@name='total_amount']" position="after">
+                <field name="is_expense_municipal" optional="hide"/>
+                <field name="type_mission" optional="show"/>
+                <field name="state_municipal" optional="show" widget="badge"/>
+                <field name="depasse_plafond" optional="hide" widget="boolean_toggle"/>
+                <field name="en_retard_traitement" invisible="1"/>
+            </xpath>
+            
+            <!-- Ajouter décoration visuelle -->
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-warning">depasse_plafond == True</attribute>
+                <attribute name="decoration-danger">en_retard_traitement == True</attribute>
+                <attribute name="decoration-success">state_municipal == 'paye'</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+    
+</odoo>

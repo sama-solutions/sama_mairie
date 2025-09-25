@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMA Mairie - Services Techniques</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #34495e;
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .feature h3 {
+            color: #34495e;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .stats {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .cta {
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .cta h2 {
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #27ae60;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 SAMA MAIRIE - SERVICES TECHNIQUES</h1>
+            <p>Gestion Complète des Infrastructures et Services Techniques Municipaux</p>
+        </div>
+
+        <div class="content">
+            <h2>🏗️ Optimisez la Gestion Technique de votre Municipalité</h2>
+            <p>Le module <strong>MAIRIE_SERVICES_TECHNIQUES</strong> révolutionne la gestion des infrastructures municipales avec des outils modernes de planification, maintenance et optimisation des services techniques.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🛣️</div>
+                    <h3>Gestion Voirie</h3>
+                    <ul>
+                        <li>Cartographie réseau routier</li>
+                        <li>Planification travaux</li>
+                        <li>Suivi interventions</li>
+                        <li>Maintenance préventive</li>
+                        <li>Gestion signalisation</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">💡</div>
+                    <h3>Éclairage Public</h3>
+                    <ul>
+                        <li>Inventaire points lumineux</li>
+                        <li>Gestion pannes</li>
+                        <li>Optimisation énergétique</li>
+                        <li>Modernisation LED</li>
+                        <li>Contrôle automatique</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>Gestion Déchets</h3>
+                    <ul>
+                        <li>Circuits collecte</li>
+                        <li>Planning tournées</li>
+                        <li>Suivi tonnages</li>
+                        <li>Optimisation coûts</li>
+                        <li>Gestion véhicules</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🌳</div>
+                    <h3>Espaces Verts</h3>
+                    <ul>
+                        <li>Inventaire espaces</li>
+                        <li>Planification entretien</li>
+                        <li>Gestion plantations</li>
+                        <li>Suivi sanitaire</li>
+                        <li>Arrosage automatique</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🚧</div>
+                    <h3>Signalisation Urbaine</h3>
+                    <ul>
+                        <li>Inventaire signalétique</li>
+                        <li>Maintenance panneaux</li>
+                        <li>Conformité réglementaire</li>
+                        <li>Renouvellement programmé</li>
+                        <li>Sécurité routière</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Interventions d'Urgence</h3>
+                    <ul>
+                        <li>Gestion alertes</li>
+                        <li>Dispatch équipes</li>
+                        <li>Suivi temps réel</li>
+                        <li>Coordination services</li>
+                        <li>Reporting automatique</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats">
+                <h2>📈 Performance Opérationnelle</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-number">40%</span>
+                        <span class="stat-label">Réduction coûts maintenance</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">60%</span>
+                        <span class="stat-label">Amélioration réactivité</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30%</span>
+                        <span class="stat-label">Économies énergétiques</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Monitoring continu</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta">
+                <h2>🚀 Modernisez vos Services Techniques</h2>
+                <p>Optimisez la gestion de vos infrastructures municipales</p>
+                <a href="mailto:contact@sama-solutions.com" class="btn">Demander une Démo</a>
+                <a href="tel:+221XXXXXXXXX" class="btn">Nous Contacter</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>SAMA Solutions</strong> - Innovation Technologique pour l'Afrique</p>
+            <p>📧 support@sama-solutions.com | 🌐 www.sama-solutions.com</p>
+            <p>© 2024 SAMA Solutions. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Urbanisme - SAMA MAIRIE</title>
+    <meta name="description" content="Documentation complète du module Urbanisme SAMA MAIRIE - Gestion urbanisme et planification urbaine">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .breadcrumb {
+            background: var(--light-bg);
+            padding: 1rem 0;
+        }
+        .breadcrumb .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid #9b59b6;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #9b59b6;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50 !important;
+            font-weight: 500;
+        }
+        .permit-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .permit-card {
+            background: #f3e5f5;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 2px solid #9b59b6;
+        }
+        .permit-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #9b59b6;
+        }
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .workflow-step {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 2px solid #9b59b6;
+        }
+        .step-number {
+            background: #9b59b6;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a> > <a href="../index.html#modules">Modules</a> > Urbanisme
+        </div>
+    </nav>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+        <div class="container">
+            <h1>🏗️ MODULE URBANISME</h1>
+            <p>Gestion Complète de l'Urbanisme et Planification Urbaine</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">14,000+</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">75%</span>
+                    <span class="stat-label">Réduction Délais</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Conformité Réglementaire</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80%</span>
+                    <span class="stat-label">Dématérialisation</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <!-- Présentation -->
+        <section id="presentation">
+            <h2>🏙️ Modernisez la Gestion Urbanistique</h2>
+            <p>Le module <strong>MAIRIE_URBANISME</strong> révolutionne la gestion de l'urbanisme municipal avec des outils modernes de planification, de gestion des permis et de contrôle de la conformité urbaine.</p>
+            
+            <h3>🎯 Objectifs Principaux</h3>
+            <ul>
+                <li><strong>Dématérialisation</strong> des procédures urbanistiques</li>
+                <li><strong>Accélération</strong> des délais d'instruction</li>
+                <li><strong>Planification urbaine</strong> intelligente</li>
+                <li><strong>Contrôle conformité</strong> automatisé</li>
+                <li><strong>SIG intégré</strong> pour la cartographie</li>
+                <li><strong>Transparence</strong> pour les citoyens</li>
+            </ul>
+        </section>
+
+        <!-- Types de Permis -->
+        <section id="permis">
+            <h2>📋 Permis et Autorisations</h2>
+            
+            <div class="permit-types">
+                <div class="permit-card">
+                    <div class="permit-icon">🏠</div>
+                    <h3>Permis de Construire</h3>
+                    <ul>
+                        <li>Constructions neuves</li>
+                        <li>Extensions et modifications</li>
+                        <li>Changements de destination</li>
+                        <li>Contrôle conformité plans</li>
+                    </ul>
+                </div>
+                
+                <div class="permit-card">
+                    <div class="permit-icon">🔨</div>
+                    <h3>Déclaration Préalable</h3>
+                    <ul>
+                        <li>Travaux de faible importance</li>
+                        <li>Modifications façades</li>
+                        <li>Clôtures et portails</li>
+                        <li>Abris de jardin</li>
+                    </ul>
+                </div>
+                
+                <div class="permit-card">
+                    <div class="permit-icon">🏗️</div>
+                    <h3>Permis de Démolir</h3>
+                    <ul>
+                        <li>Démolitions totales</li>
+                        <li>Démolitions partielles</li>
+                        <li>Contrôle sécurité</li>
+                        <li>Gestion déchets</li>
+                    </ul>
+                </div>
+                
+                <div class="permit-card">
+                    <div class="permit-icon">🛣️</div>
+                    <h3>Autorisations Voirie</h3>
+                    <ul>
+                        <li>Occupation domaine public</li>
+                        <li>Raccordements réseaux</li>
+                        <li>Stationnement chantier</li>
+                        <li>Modifications voirie</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow -->
+        <section id="workflow">
+            <h2>⚙️ Processus d'Instruction</h2>
+            
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h4>Dépôt Demande</h4>
+                    <p>Dossier complet en ligne ou guichet</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h4>Vérification</h4>
+                    <p>Contrôle complétude et conformité</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h4>Instruction</h4>
+                    <p>Analyse technique et réglementaire</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h4>Consultation</h4>
+                    <p>Services techniques et partenaires</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">5</div>
+                    <h4>Décision</h4>
+                    <p>Accord, refus ou demande compléments</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">6</div>
+                    <h4>Notification</h4>
+                    <p>Information automatique demandeur</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="fonctionnalites">
+            <h2>🌟 Fonctionnalités Principales</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>📋 Gestion des Demandes</h3>
+                    <ul>
+                        <li>Dépôt dématérialisé complet</li>
+                        <li>Suivi temps réel des dossiers</li>
+                        <li>Workflow configurable</li>
+                        <li>Notifications automatiques</li>
+                        <li>Gestion des pièces jointes</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🗺️ SIG Intégré</h3>
+                    <ul>
+                        <li>Cartographie interactive</li>
+                        <li>Localisation précise parcelles</li>
+                        <li>Superposition plans urbanisme</li>
+                        <li>Calculs automatiques surfaces</li>
+                        <li>Visualisation 3D projets</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📐 Contrôle Conformité</h3>
+                    <ul>
+                        <li>Vérification automatique règles</li>
+                        <li>Contrôle PLU/POS</li>
+                        <li>Validation contraintes techniques</li>
+                        <li>Alertes non-conformités</li>
+                        <li>Rapports de contrôle</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🏙️ Planification Urbaine</h3>
+                    <ul>
+                        <li>Élaboration PLU/POS</li>
+                        <li>Zonage interactif</li>
+                        <li>Simulation développement</li>
+                        <li>Analyse impact projets</li>
+                        <li>Concertation publique</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📊 Tableaux de Bord</h3>
+                    <ul>
+                        <li>Statistiques temps réel</li>
+                        <li>Délais d'instruction moyens</li>
+                        <li>Taux d'acceptation</li>
+                        <li>Charge de travail équipes</li>
+                        <li>Indicateurs performance</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔍 Contrôle Terrain</h3>
+                    <ul>
+                        <li>Planification visites</li>
+                        <li>Application mobile terrain</li>
+                        <li>Géolocalisation interventions</li>
+                        <li>Photos géoréférencées</li>
+                        <li>Rapports de visite</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'Utilisation -->
+        <section id="utilisation">
+            <h2>🔧 Guide d'Utilisation</h2>
+            
+            <h3>👨‍💼 Pour les Instructeurs</h3>
+            <h4>1. Instruction d'un Permis</h4>
+            <ol>
+                <li>Menu <strong>Urbanisme → Demandes</strong></li>
+                <li>Sélectionner dossier à instruire</li>
+                <li>Vérifier complétude pièces</li>
+                <li>Analyser conformité réglementaire</li>
+                <li>Consulter services techniques</li>
+                <li>Rendre décision motivée</li>
+            </ol>
+
+            <h4>2. Contrôle Conformité</h4>
+            <ol>
+                <li>Accès <strong>SIG Urbanisme</strong></li>
+                <li>Localiser parcelle concernée</li>
+                <li>Vérifier zonage PLU</li>
+                <li>Contrôler règles applicables</li>
+                <li>Valider ou signaler non-conformité</li>
+            </ol>
+
+            <h3>👥 Pour les Demandeurs</h3>
+            <h4>Dépôt de Demande</h4>
+            <ol>
+                <li>Accès <strong>Portail Urbanisme</strong></li>
+                <li>Sélectionner type autorisation</li>
+                <li>Remplir formulaire en ligne</li>
+                <li>Joindre pièces obligatoires</li>
+                <li>Valider et soumettre</li>
+                <li>Suivre avancement dossier</li>
+            </ol>
+        </section>
+
+        <!-- Performance -->
+        <section id="performance">
+            <h2>📈 Performance et Efficacité</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">75%</span>
+                    <span class="stat-label">Réduction Délais</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Conformité Réglementaire</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80%</span>
+                    <span class="stat-label">Dématérialisation</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <span class="stat-label">Satisfaction Usagers</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Gain Productivité</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Traçabilité Dossiers</span>
+                </div>
+            </div>
+
+            <h3>💰 Bénéfices Économiques</h3>
+            <ul>
+                <li><strong>Réduction coûts</strong> : -40% frais instruction</li>
+                <li><strong>Gain temps</strong> : -75% délais moyens</li>
+                <li><strong>Productivité</strong> : +60% efficacité équipes</li>
+                <li><strong>Qualité</strong> : -80% erreurs instruction</li>
+                <li><strong>ROI</strong> : 200% en 24 mois</li>
+            </ul>
+        </section>
+
+        <!-- Conformité -->
+        <section id="conformite">
+            <h2>⚖️ Conformité Réglementaire</h2>
+            
+            <h3>📋 Textes de Référence</h3>
+            <ul>
+                <li><strong>Code de l'Urbanisme</strong> sénégalais</li>
+                <li><strong>Loi sur l'aménagement</strong> du territoire</li>
+                <li><strong>Décrets d'application</strong> urbanisme</li>
+                <li><strong>Normes de construction</strong> nationales</li>
+                <li><strong>Réglementations environnementales</strong></li>
+            </ul>
+
+            <h3>🔐 Sécurité Juridique</h3>
+            <ul>
+                <li><strong>Valeur légale</strong> : Autorisations dématérialisées</li>
+                <li><strong>Archivage</strong> : Conservation réglementaire</li>
+                <li><strong>Traçabilité</strong> : Historique complet</li>
+                <li><strong>Signature électronique</strong> : Validité juridique</li>
+                <li><strong>Audit</strong> : Contrôles réguliers</li>
+            </ul>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>🆘 Support et Assistance</h2>
+            
+            <h3>📞 Contacts</h3>
+            <ul>
+                <li><strong>Support technique</strong> : support@sama-solutions.com</li>
+                <li><strong>Formation urbanisme</strong> : formation@sama-solutions.com</li>
+                <li><strong>Conseil juridique</strong> : juridique@sama-solutions.com</li>
+                <li><strong>Urgence</strong> : +221 XX XXX XX XX</li>
+            </ul>
+
+            <h3>📚 Ressources</h3>
+            <ul>
+                <li><strong>Manuel urbanisme</strong> : Guide complet 400+ pages</li>
+                <li><strong>Formations SIG</strong> : Sessions cartographie</li>
+                <li><strong>Veille réglementaire</strong> : Mises à jour automatiques</li>
+                <li><strong>Support 24h/7j</strong> : Assistance continue</li>
+            </ul>
+
+            <h3>🔄 Évolutions</h3>
+            <ul>
+                <li><strong>Réglementation</strong> : Mise à jour automatique</li>
+                <li><strong>Fonctionnalités</strong> : Évolutions trimestrielles</li>
+                <li><strong>SIG</strong> : Nouvelles couches cartographiques</li>
+                <li><strong>Performance</strong> : Optimisations continues</li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="../index.html" class="btn btn-outline">← Retour Accueil</a>
+            <a href="mailto:contact@sama-solutions.com" class="btn btn-primary">Demander une Démo</a>
+            <a href="tel:+221XXXXXXXXX" class="btn btn-outline">Nous Contacter</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAMA Solutions. Module Urbanisme - Gestion Complète de l'Urbanisme Municipal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Services Citoyens - SAMA MAIRIE</title>
+    <meta name="description" content="Documentation complète du module Services Citoyens SAMA MAIRIE - Guichet unique numérique municipal">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .breadcrumb {
+            background: var(--light-bg);
+            padding: 1rem 0;
+        }
+        .breadcrumb .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid #3498db;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #3498db;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50 !important;
+            font-weight: 500;
+        }
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .workflow-step {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 2px solid #3498db;
+        }
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a> > <a href="../index.html#modules">Modules</a> > Services Citoyens
+        </div>
+    </nav>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+        <div class="container">
+            <h1>🏛️ SERVICES CITOYENS</h1>
+            <p>Guichet Unique Numérique Municipal avec Identifiant National</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">15,000+</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Services Dématérialisés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <span class="stat-label">Satisfaction Citoyens</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">200%</span>
+                    <span class="stat-label">ROI en 12 Mois</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <!-- Présentation -->
+        <section id="presentation">
+            <h2>🌟 Révolutionnez la Relation Citoyen-Municipalité</h2>
+            <p>Le module <strong>MAIRIE_SERVICES_CITOYENS</strong> transforme l'administration municipale sénégalaise avec un guichet unique numérique, un identifiant unique national et une gestion multi-commune innovante.</p>
+            
+            <h3>🎯 Objectifs Principaux</h3>
+            <ul>
+                <li><strong>Guichet unique</strong> numérique pour tous les services municipaux</li>
+                <li><strong>Identifiant unique national</strong> avec QR Code sécurisé</li>
+                <li><strong>Gestion multi-commune</strong> des citoyens et services</li>
+                <li><strong>Portail citoyen</strong> avec demandes en ligne</li>
+                <li><strong>Workflow intelligent</strong> des demandes administratives</li>
+                <li><strong>Notifications multi-canal</strong> (SMS, Email, Push)</li>
+            </ul>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="fonctionnalites">
+            <h2>🌟 Fonctionnalités Principales</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>👤 Identifiant Unique National</h3>
+                    <ul>
+                        <li>QR Code sécurisé par citoyen</li>
+                        <li>Cryptage avancé anti-fraude</li>
+                        <li>Validation instantanée mobile</li>
+                        <li>Interopérabilité municipalités</li>
+                        <li>Profil citoyen unifié</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🏛️ Gestion Multi-Commune</h3>
+                    <ul>
+                        <li>Présence communale flexible</li>
+                        <li>Services transversaux</li>
+                        <li>Demandes croisées autorisées</li>
+                        <li>Coordination inter-municipale</li>
+                        <li>Mobilité citoyenne facilitée</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📱 Portail Citoyen Avancé</h3>
+                    <ul>
+                        <li>Interface responsive mobile-first</li>
+                        <li>50+ services dématérialisés</li>
+                        <li>Suivi temps réel demandes</li>
+                        <li>Paiement mobile intégré</li>
+                        <li>Rendez-vous en ligne</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>⚙️ Workflow Intelligent</h3>
+                    <ul>
+                        <li>Processus configurables</li>
+                        <li>Validation automatique</li>
+                        <li>Escalade intelligente</li>
+                        <li>Approbations multi-niveaux</li>
+                        <li>Archivage automatique</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔔 Notifications Multi-Canal</h3>
+                    <ul>
+                        <li>SMS, Email, Push, Portail</li>
+                        <li>Personnalisées par citoyen</li>
+                        <li>Déclenchement automatique</li>
+                        <li>Rappels intelligents</li>
+                        <li>Accusés de réception</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔄 Réplication Inter-Municipale</h3>
+                    <ul>
+                        <li>Synchronisation temps réel</li>
+                        <li>Sécurité bout en bout</li>
+                        <li>API versioning avancé</li>
+                        <li>Migration automatique</li>
+                        <li>Audit complet</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Processus Citoyen -->
+        <section id="processus">
+            <h2>🚀 Processus Citoyen Simplifié</h2>
+            <div class="workflow-steps">
+                <div class="workflow-step">
+                    <div class="step-number">1</div>
+                    <h4>Inscription</h4>
+                    <p>Création compte avec pièce identité</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">2</div>
+                    <h4>Vérification</h4>
+                    <p>Validation par agent municipal</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">3</div>
+                    <h4>QR Code</h4>
+                    <p>Génération identifiant unique</p>
+                </div>
+                <div class="workflow-step">
+                    <div class="step-number">4</div>
+                    <h4>Services</h4>
+                    <p>Accès tous services municipaux</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'Utilisation -->
+        <section id="utilisation">
+            <h2>🔧 Guide d'Utilisation</h2>
+            
+            <h3>👥 Pour les Citoyens</h3>
+            <h4>Portail Citoyen</h4>
+            <ol>
+                <li><strong>Accès</strong> : [URL_MUNICIPALITE]/portal</li>
+                <li><strong>Fonctionnalités disponibles</strong> :
+                    <ul>
+                        <li>Consultation qualité air temps réel</li>
+                        <li>Signalement problèmes environnementaux</li>
+                        <li>Suivi interventions municipales</li>
+                        <li>Conseils éco-citoyens</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h4>Demandes en Ligne</h4>
+            <ol>
+                <li>Sélectionner type service</li>
+                <li>Remplir formulaire</li>
+                <li>Joindre documents requis</li>
+                <li>Valider et soumettre</li>
+                <li>Suivre progression temps réel</li>
+            </ol>
+
+            <h3>🏛️ Pour les Agents Municipaux</h3>
+            <h4>Gestion Demandes</h4>
+            <ol>
+                <li><strong>Tableau de bord</strong> : Vue d'ensemble demandes</li>
+                <li><strong>Traitement</strong> :
+                    <ul>
+                        <li>Consulter demande complète</li>
+                        <li>Vérifier documents joints</li>
+                        <li>Valider ou demander compléments</li>
+                        <li>Approuver ou rejeter</li>
+                        <li>Notifier citoyen automatiquement</li>
+                    </ul>
+                </li>
+            </ol>
+        </section>
+
+        <!-- KPI -->
+        <section id="kpi">
+            <h2>📊 Impact Transformationnel</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <span class="stat-label">Satisfaction Citoyens</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">50%</span>
+                    <span class="stat-label">Réduction Délais</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">80%</span>
+                    <span class="stat-label">Demandes Dématérialisées</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Moins de Déplacements</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Gain Productivité</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">200%</span>
+                    <span class="stat-label">ROI en 12 Mois</span>
+                </div>
+            </div>
+
+            <h3>🎯 Bénéfices pour Tous</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>👥 Pour les Citoyens</h4>
+                    <ul>
+                        <li>Services 24h/7j accessibles</li>
+                        <li>Démarches simplifiées</li>
+                        <li>Suivi transparent</li>
+                        <li>Gain de temps considérable</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🏛️ Pour les Municipalités</h4>
+                    <ul>
+                        <li>Efficacité administrative</li>
+                        <li>Réduction coûts</li>
+                        <li>Transparence renforcée</li>
+                        <li>Image modernisée</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>👨‍💼 Pour les Agents</h4>
+                    <ul>
+                        <li>Outils modernes</li>
+                        <li>Processus automatisés</li>
+                        <li>Moins de tâches répétitives</li>
+                        <li>Focus sur valeur ajoutée</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🌍 Pour le Sénégal</h4>
+                    <ul>
+                        <li>Administration digitale</li>
+                        <li>Inclusion numérique</li>
+                        <li>Gouvernance moderne</li>
+                        <li>Développement durable</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>🆘 Support et Assistance</h2>
+            
+            <h3>📞 Contacts</h3>
+            <ul>
+                <li><strong>Support technique</strong> : support@sama-solutions.com</li>
+                <li><strong>Formation utilisateurs</strong> : formation@sama-solutions.com</li>
+                <li><strong>Assistance urgente</strong> : +221 XX XXX XX XX</li>
+            </ul>
+
+            <h3>📚 Ressources</h3>
+            <ul>
+                <li><strong>Documentation technique</strong> : /mairie_services_citoyens/</li>
+                <li><strong>Code source</strong> : GitHub SAMA MAIRIE</li>
+                <li><strong>APIs</strong> : Documentation Swagger</li>
+                <li><strong>Tests</strong> : Suite complète intégrée</li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="../index.html" class="btn btn-outline">← Retour Accueil</a>
+            <a href="mailto:contact@sama-solutions.com" class="btn btn-primary">Demander une Démo</a>
+            <a href="tel:+221XXXXXXXXX" class="btn btn-outline">Nous Contacter</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAMA Solutions. Module Services Citoyens - Guichet Unique Numérique Municipal</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

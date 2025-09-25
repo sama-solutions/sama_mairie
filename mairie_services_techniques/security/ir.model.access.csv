@@ -1,0 +1,113 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+# Modèle principal Intervention
+access_st_intervention_employee,st.intervention.employee,model_st_intervention,group_st_employee,1,0,0,0
+access_st_intervention_agent,st.intervention.agent,model_st_intervention,group_st_agent_terrain,1,1,0,0
+access_st_intervention_supervisor,st.intervention.supervisor,model_st_intervention,group_st_supervisor,1,1,1,0
+access_st_intervention_manager,st.intervention.manager,model_st_intervention,group_st_manager,1,1,1,1
+access_st_intervention_admin,st.intervention.admin,model_st_intervention,group_st_admin,1,1,1,1
+access_st_intervention_citizen,st.intervention.citizen,model_st_intervention,group_st_citizen,1,0,0,0
+
+# Modèle Configuration
+access_st_configuration_employee,st.configuration.employee,model_st_configuration,group_st_employee,1,0,0,0
+access_st_configuration_manager,st.configuration.manager,model_st_configuration,group_st_manager,1,1,0,0
+access_st_configuration_admin,st.configuration.admin,model_st_configuration,group_st_admin,1,1,1,1
+
+# Modèles Voirie
+access_st_voie_employee,st.voie.employee,model_st_voie,group_st_employee,1,0,0,0
+access_st_voie_supervisor,st.voie.supervisor,model_st_voie,group_st_supervisor,1,1,1,0
+access_st_voie_manager,st.voie.manager,model_st_voie,group_st_manager,1,1,1,1
+access_st_voie_admin,st.voie.admin,model_st_voie,group_st_admin,1,1,1,1
+
+access_st_point_lumineux_employee,st.point.lumineux.employee,model_st_point_lumineux,group_st_employee,1,0,0,0
+access_st_point_lumineux_agent,st.point.lumineux.agent,model_st_point_lumineux,group_st_agent_terrain,1,1,0,0
+access_st_point_lumineux_supervisor,st.point.lumineux.supervisor,model_st_point_lumineux,group_st_supervisor,1,1,1,0
+access_st_point_lumineux_manager,st.point.lumineux.manager,model_st_point_lumineux,group_st_manager,1,1,1,1
+
+access_st_troncon_employee,st.troncon.employee,model_st_troncon,group_st_employee,1,0,0,0
+access_st_troncon_supervisor,st.troncon.supervisor,model_st_troncon,group_st_supervisor,1,1,1,0
+access_st_troncon_manager,st.troncon.manager,model_st_troncon,group_st_manager,1,1,1,1
+
+# Modèles Déchets
+access_st_zone_collecte_employee,st.zone.collecte.employee,model_st_zone_collecte,group_st_employee,1,0,0,0
+access_st_zone_collecte_supervisor,st.zone.collecte.supervisor,model_st_zone_collecte,group_st_supervisor,1,1,1,0
+access_st_zone_collecte_manager,st.zone.collecte.manager,model_st_zone_collecte,group_st_manager,1,1,1,1
+
+access_st_point_collecte_employee,st.point.collecte.employee,model_st_point_collecte,group_st_employee,1,0,0,0
+access_st_point_collecte_agent,st.point.collecte.agent,model_st_point_collecte,group_st_agent_terrain,1,1,0,0
+access_st_point_collecte_supervisor,st.point.collecte.supervisor,model_st_point_collecte,group_st_supervisor,1,1,1,0
+access_st_point_collecte_manager,st.point.collecte.manager,model_st_point_collecte,group_st_manager,1,1,1,1
+
+access_st_tournee_collecte_employee,st.tournee.collecte.employee,model_st_tournee_collecte,group_st_employee,1,0,0,0
+access_st_tournee_collecte_agent,st.tournee.collecte.agent,model_st_tournee_collecte,group_st_agent_terrain,1,1,1,0
+access_st_tournee_collecte_supervisor,st.tournee.collecte.supervisor,model_st_tournee_collecte,group_st_supervisor,1,1,1,0
+access_st_tournee_collecte_manager,st.tournee.collecte.manager,model_st_tournee_collecte,group_st_manager,1,1,1,1
+
+# Modèles Espaces Verts
+access_st_espace_vert_employee,st.espace.vert.employee,model_st_espace_vert,group_st_employee,1,0,0,0
+access_st_espace_vert_supervisor,st.espace.vert.supervisor,model_st_espace_vert,group_st_supervisor,1,1,1,0
+access_st_espace_vert_manager,st.espace.vert.manager,model_st_espace_vert,group_st_manager,1,1,1,1
+
+access_st_zone_vegetale_employee,st.zone.vegetale.employee,model_st_zone_vegetale,group_st_employee,1,0,0,0
+access_st_zone_vegetale_agent,st.zone.vegetale.agent,model_st_zone_vegetale,group_st_agent_terrain,1,1,0,0
+access_st_zone_vegetale_supervisor,st.zone.vegetale.supervisor,model_st_zone_vegetale,group_st_supervisor,1,1,1,0
+access_st_zone_vegetale_manager,st.zone.vegetale.manager,model_st_zone_vegetale,group_st_manager,1,1,1,1
+
+access_st_espece_vegetale_employee,st.espece.vegetale.employee,model_st_espece_vegetale,group_st_employee,1,0,0,0
+access_st_espece_vegetale_supervisor,st.espece.vegetale.supervisor,model_st_espece_vegetale,group_st_supervisor,1,1,1,0
+access_st_espece_vegetale_manager,st.espece.vegetale.manager,model_st_espece_vegetale,group_st_manager,1,1,1,1
+
+# Modèles Signalisation
+access_st_panneau_signalisation_employee,st.panneau.signalisation.employee,model_st_panneau_signalisation,group_st_employee,1,0,0,0
+access_st_panneau_signalisation_agent,st.panneau.signalisation.agent,model_st_panneau_signalisation,group_st_agent_terrain,1,1,0,0
+access_st_panneau_signalisation_supervisor,st.panneau.signalisation.supervisor,model_st_panneau_signalisation,group_st_supervisor,1,1,1,0
+access_st_panneau_signalisation_manager,st.panneau.signalisation.manager,model_st_panneau_signalisation,group_st_manager,1,1,1,1
+
+access_st_feu_circulation_employee,st.feu.circulation.employee,model_st_feu_circulation,group_st_employee,1,0,0,0
+access_st_feu_circulation_agent,st.feu.circulation.agent,model_st_feu_circulation,group_st_agent_terrain,1,1,0,0
+access_st_feu_circulation_supervisor,st.feu.circulation.supervisor,model_st_feu_circulation,group_st_supervisor,1,1,1,0
+access_st_feu_circulation_manager,st.feu.circulation.manager,model_st_feu_circulation,group_st_manager,1,1,1,1
+
+# Modèles Urgence
+access_st_alerte_urgence_employee,st.alerte.urgence.employee,model_st_alerte_urgence,group_st_employee,1,0,0,0
+access_st_alerte_urgence_agent,st.alerte.urgence.agent,model_st_alerte_urgence,group_st_agent_terrain,1,1,1,0
+access_st_alerte_urgence_supervisor,st.alerte.urgence.supervisor,model_st_alerte_urgence,group_st_supervisor,1,1,1,0
+access_st_alerte_urgence_manager,st.alerte.urgence.manager,model_st_alerte_urgence,group_st_manager,1,1,1,1
+
+access_st_intervention_urgence_employee,st.intervention.urgence.employee,model_st_intervention_urgence,group_st_employee,1,0,0,0
+access_st_intervention_urgence_agent,st.intervention.urgence.agent,model_st_intervention_urgence,group_st_agent_terrain,1,1,1,0
+access_st_intervention_urgence_supervisor,st.intervention.urgence.supervisor,model_st_intervention_urgence,group_st_supervisor,1,1,1,0
+access_st_intervention_urgence_manager,st.intervention.urgence.manager,model_st_intervention_urgence,group_st_manager,1,1,1,1
+
+# Modèles Utilitaires
+access_st_geolocation_employee,st.geolocation.employee,model_st_geolocation,group_st_employee,1,0,0,0
+access_st_geolocation_agent,st.geolocation.agent,model_st_geolocation,group_st_agent_terrain,1,0,0,0
+access_st_geolocation_supervisor,st.geolocation.supervisor,model_st_geolocation,group_st_supervisor,1,1,0,0
+access_st_geolocation_manager,st.geolocation.manager,model_st_geolocation,group_st_manager,1,1,1,0
+access_st_geolocation_admin,st.geolocation.admin,model_st_geolocation,group_st_admin,1,1,1,1
+
+access_st_notifications_employee,st.notifications.employee,model_st_notifications,group_st_employee,1,0,0,0
+access_st_notifications_supervisor,st.notifications.supervisor,model_st_notifications,group_st_supervisor,1,1,1,0
+access_st_notifications_manager,st.notifications.manager,model_st_notifications,group_st_manager,1,1,1,1
+
+access_st_performance_employee,st.performance.employee,model_st_performance,group_st_employee,1,0,0,0
+access_st_performance_supervisor,st.performance.supervisor,model_st_performance,group_st_supervisor,1,0,0,0
+access_st_performance_manager,st.performance.manager,model_st_performance,group_st_manager,1,1,1,0
+access_st_performance_admin,st.performance.admin,model_st_performance,group_st_admin,1,1,1,1
+
+access_st_mobile_sync_agent,st.mobile.sync.agent,model_st_mobile_sync,group_st_agent_terrain,1,1,1,0
+access_st_mobile_sync_supervisor,st.mobile.sync.supervisor,model_st_mobile_sync,group_st_supervisor,1,1,1,0
+access_st_mobile_sync_manager,st.mobile.sync.manager,model_st_mobile_sync,group_st_manager,1,1,1,1
+
+# Modèles Rapports
+access_st_reports_supervisor,st.reports.supervisor,model_st_reports,group_st_supervisor,1,0,0,0
+access_st_reports_manager,st.reports.manager,model_st_reports,group_st_manager,1,1,1,0
+access_st_reports_admin,st.reports.admin,model_st_reports,group_st_admin,1,1,1,1
+
+# Intégrations SAMA
+access_st_sama_integration_manager,st.sama.integration.manager,model_st_sama_integration,group_st_manager,1,1,0,0
+access_st_sama_integration_admin,st.sama.integration.admin,model_st_sama_integration,group_st_admin,1,1,1,1
+
+# Modèles de référence (lecture pour tous)
+access_st_type_intervention_all,st.type.intervention.all,model_st_type_intervention,,1,0,0,0
+access_st_type_equipement_all,st.type.equipement.all,model_st_type_equipement,,1,0,0,0
+access_st_zone_climatique_all,st.zone.climatique.all,model_st_zone_climatique,,1,0,0,0

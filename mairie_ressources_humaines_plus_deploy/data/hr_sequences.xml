@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Séquences pour les matricules fonction publique -->
+        <record id="seq_matricule_fp_a_2024" model="ir.sequence">
+            <field name="name">Matricule FP Catégorie A 2024</field>
+            <field name="code">hr.employee.matricule.fp.a.2024</field>
+            <field name="prefix">FPA2024</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_matricule_fp_b_2024" model="ir.sequence">
+            <field name="name">Matricule FP Catégorie B 2024</field>
+            <field name="code">hr.employee.matricule.fp.b.2024</field>
+            <field name="prefix">FPB2024</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <record id="seq_matricule_fp_c_2024" model="ir.sequence">
+            <field name="name">Matricule FP Catégorie C 2024</field>
+            <field name="code">hr.employee.matricule.fp.c.2024</field>
+            <field name="prefix">FPC2024</field>
+            <field name="padding">3</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les évaluations municipales -->
+        <record id="seq_hr_evaluation_municipale" model="ir.sequence">
+            <field name="name">Évaluation Municipale</field>
+            <field name="code">hr.evaluation.municipale</field>
+            <field name="prefix">EVAL</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+        <!-- Séquence pour les formations municipales -->
+        <record id="seq_hr_formation_municipale" model="ir.sequence">
+            <field name="name">Formation Municipale</field>
+            <field name="code">hr.formation.municipale</field>
+            <field name="prefix">FORM</field>
+            <field name="padding">5</field>
+            <field name="number_increment">1</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        
+    </data>
+</odoo>

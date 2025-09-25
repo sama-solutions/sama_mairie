@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ===== MENU PRINCIPAL SERVICES TECHNIQUES ===== -->
+    
+    <!-- Menu Racine -->
+    <menuitem id="st_main_menu" 
+              name="Services Techniques" 
+              sequence="10"
+              web_icon="mairie_services_techniques,static/description/icon.png"/>
+    
+    <!-- ===== DASHBOARDS ===== -->
+    
+    <!-- Menu Dashboards -->
+    <menuitem id="st_dashboard_menu" 
+              name="Tableaux de Bord" 
+              parent="st_main_menu" 
+              sequence="10"/>
+    
+    <!-- Dashboard Opérationnel -->
+    <menuitem id="st_dashboard_operationnel_menu" 
+              name="Dashboard Opérationnel" 
+              parent="st_dashboard_menu" 
+              action="st_dashboard_operationnel_action" 
+              sequence="10"/>
+    
+    <!-- Dashboard Managérial -->
+    <menuitem id="st_dashboard_managerial_menu" 
+              name="Dashboard Managérial" 
+              parent="st_dashboard_menu" 
+              action="st_dashboard_managerial_action" 
+              sequence="20"/>
+    
+    <!-- Dashboard Citoyen -->
+    <menuitem id="st_dashboard_citoyen_menu" 
+              name="Services Municipaux" 
+              parent="st_dashboard_menu" 
+              action="st_dashboard_citoyen_action" 
+              sequence="30"/>
+    
+    <!-- Dashboard Mobile -->
+    <menuitem id="st_dashboard_mobile_menu" 
+              name="Dashboard Terrain" 
+              parent="st_dashboard_menu" 
+              action="st_dashboard_mobile_action" 
+              sequence="40"/>
+    
+    <!-- ===== INTERVENTIONS ===== -->
+    
+    <!-- Menu Interventions -->
+    <menuitem id="st_interventions_menu" 
+              name="Interventions" 
+              parent="st_main_menu" 
+              sequence="20"/>
+    
+    <!-- Toutes Interventions -->
+    <menuitem id="st_interventions_all_menu" 
+              name="Toutes les Interventions" 
+              parent="st_interventions_menu" 
+              action="st_intervention_action" 
+              sequence="10"/>
+    
+    <!-- Interventions Urgentes -->
+    <menuitem id="st_interventions_urgentes_menu" 
+              name="Interventions Urgentes" 
+              parent="st_interventions_menu" 
+              action="st_intervention_urgente_action" 
+              sequence="20"/>
+    
+    <!-- Planning Interventions -->
+    <menuitem id="st_interventions_planning_menu" 
+              name="Planning Interventions" 
+              parent="st_interventions_menu" 
+              action="st_intervention_planning_action" 
+              sequence="30"/>
+    
+    <!-- ===== INFRASTRUCTURE URBAINE ===== -->
+    
+    <!-- Menu Infrastructure -->
+    <menuitem id="st_infrastructure_menu" 
+              name="Infrastructure Urbaine" 
+              parent="st_main_menu" 
+              sequence="30"/>
+    
+    <!-- Voirie -->
+    <menuitem id="st_voirie_menu" 
+              name="Voirie Municipale" 
+              parent="st_infrastructure_menu" 
+              action="st_voie_action" 
+              sequence="10"/>
+    
+    <!-- Éclairage Public -->
+    <menuitem id="st_eclairage_menu" 
+              name="Éclairage Public" 
+              parent="st_infrastructure_menu" 
+              action="st_point_lumineux_action" 
+              sequence="20"/>
+    
+    <!-- Gestion Déchets -->
+    <menuitem id="st_dechets_menu" 
+              name="Gestion Déchets" 
+              parent="st_infrastructure_menu" 
+              action="st_zone_collecte_action" 
+              sequence="30"/>
+    
+    <!-- Espaces Verts -->
+    <menuitem id="st_espaces_verts_menu" 
+              name="Espaces Verts" 
+              parent="st_infrastructure_menu" 
+              action="st_espace_vert_action" 
+              sequence="40"/>
+    
+    <!-- Signalisation -->
+    <menuitem id="st_signalisation_menu" 
+              name="Signalisation Urbaine" 
+              parent="st_infrastructure_menu" 
+              action="st_panneau_signalisation_action" 
+              sequence="50"/>
+    
+    <!-- ===== RESSOURCES ===== -->
+    
+    <!-- Menu Ressources -->
+    <menuitem id="st_ressources_menu" 
+              name="Ressources" 
+              parent="st_main_menu" 
+              sequence="40"/>
+    
+    <!-- Équipes -->
+    <menuitem id="st_equipes_menu" 
+              name="Équipes Techniques" 
+              parent="st_ressources_menu" 
+              action="hr.open_view_employee_list_my" 
+              sequence="10"/>
+    
+    <!-- Véhicules -->
+    <menuitem id="st_vehicules_menu" 
+              name="Véhicules Municipaux" 
+              parent="st_ressources_menu" 
+              action="fleet.fleet_vehicle_action" 
+              sequence="20"/>
+    
+    <!-- Équipements -->
+    <menuitem id="st_equipements_menu" 
+              name="Équipements" 
+              parent="st_ressources_menu" 
+              action="maintenance.hr_equipment_action" 
+              sequence="30"/>
+    
+    <!-- Projets -->
+    <menuitem id="st_projets_menu" 
+              name="Projets Municipaux" 
+              parent="st_ressources_menu" 
+              action="project.open_view_project_all" 
+              sequence="40"/>
+    
+    <!-- ===== CONFIGURATION ===== -->
+    
+    <!-- Menu Configuration -->
+    <menuitem id="st_configuration_menu" 
+              name="Configuration" 
+              parent="st_main_menu" 
+              sequence="50"
+              groups="base.group_system"/>
+    
+    <!-- Configuration Système -->
+    <menuitem id="st_config_systeme_menu" 
+              name="Configuration Système" 
+              parent="st_configuration_menu" 
+              action="st_configuration_action" 
+              sequence="10"/>
+    
+    <!-- Gestion Dashboards -->
+    <menuitem id="st_config_dashboards_menu" 
+              name="Gestion Dashboards" 
+              parent="st_configuration_menu" 
+              action="st_dashboard_action" 
+              sequence="20"/>
+    
+    <!-- Workflow -->
+    <menuitem id="st_config_workflow_menu" 
+              name="Workflow" 
+              parent="st_configuration_menu" 
+              action="st_workflow_action" 
+              sequence="30"/>
+    
+    <!-- Notifications -->
+    <menuitem id="st_config_notifications_menu" 
+              name="Notifications" 
+              parent="st_configuration_menu" 
+              action="st_notification_action" 
+              sequence="40"/>
+    
+    <!-- ===== RAPPORTS ET ANALYSES ===== -->
+    
+    <!-- Menu Rapports -->
+    <menuitem id="st_rapports_menu" 
+              name="Rapports &amp; Analyses" 
+              parent="st_main_menu" 
+              sequence="60"/>
+    
+    <!-- Rapports Interventions -->
+    <menuitem id="st_rapports_interventions_menu" 
+              name="Rapports Interventions" 
+              parent="st_rapports_menu" 
+              action="st_rapports_action" 
+              sequence="10"/>
+    
+    <!-- Performance -->
+    <menuitem id="st_analyses_performance_menu" 
+              name="Performance" 
+              parent="st_rapports_menu" 
+              action="st_performance_action" 
+              sequence="20"/>
+    
+    <!-- Analytics IA -->
+    <menuitem id="st_analytics_ia_menu" 
+              name="Analytics IA" 
+              parent="st_rapports_menu" 
+              action="st_analytics_action" 
+              sequence="25"/>
+    
+    <!-- Optimisations -->
+    <menuitem id="st_optimisations_menu" 
+              name="Optimisations" 
+              parent="st_rapports_menu" 
+              action="st_optimisation_action" 
+              sequence="30"/>
+    
+    <!-- Statistiques Infrastructure -->
+    <menuitem id="st_stats_infrastructure_menu" 
+              name="Statistiques Infrastructure" 
+              parent="st_rapports_menu" 
+              sequence="40"/>
+    
+    <!-- ===== MENUS SPÉCIALISÉS PAR RÔLE ===== -->
+    
+    <!-- Menu Chef d'Équipe -->
+    <menuitem id="st_chef_equipe_menu" 
+              name="Chef d'Équipe" 
+              parent="st_main_menu" 
+              sequence="70"
+              groups="mairie_services_techniques.group_st_chef_equipe"/>
+    
+    <!-- Mes Interventions -->
+    <menuitem id="st_mes_interventions_menu" 
+              name="Mes Interventions" 
+              parent="st_chef_equipe_menu" 
+              action="st_intervention_action" 
+              sequence="10"/>
+    
+    <!-- Mon Équipe -->
+    <menuitem id="st_mon_equipe_menu" 
+              name="Mon Équipe" 
+              parent="st_chef_equipe_menu" 
+              sequence="20"/>
+    
+    <!-- Mes Véhicules -->
+    <menuitem id="st_mes_vehicules_menu" 
+              name="Mes Véhicules" 
+              parent="st_chef_equipe_menu" 
+              sequence="30"/>
+    
+    <!-- Menu Agent Terrain -->
+    <menuitem id="st_agent_terrain_menu" 
+              name="Agent Terrain" 
+              parent="st_main_menu" 
+              sequence="80"
+              groups="mairie_services_techniques.group_st_agent_terrain"/>
+    
+    <!-- Dashboard Mobile -->
+    <menuitem id="st_agent_dashboard_menu" 
+              name="Mon Dashboard" 
+              parent="st_agent_terrain_menu" 
+              action="st_dashboard_mobile_action" 
+              sequence="10"/>
+    
+    <!-- Mes Tâches -->
+    <menuitem id="st_mes_taches_menu" 
+              name="Mes Tâches" 
+              parent="st_agent_terrain_menu" 
+              sequence="20"/>
+    
+    <!-- Signaler Problème -->
+    <menuitem id="st_signaler_probleme_menu" 
+              name="Signaler Problème" 
+              parent="st_agent_terrain_menu" 
+              sequence="30"/>
+    
+    <!-- ===== MENUS CONTEXTUELS ===== -->
+    
+    <!-- Menu Urgences -->
+    <menuitem id="st_urgences_menu" 
+              name="🚨 Urgences" 
+              parent="st_main_menu" 
+              sequence="5"
+              action="st_intervention_urgente_action"/>
+    
+    <!-- Menu Aujourd'hui -->
+    <menuitem id="st_aujourdhui_menu" 
+              name="📅 Aujourd'hui" 
+              parent="st_main_menu" 
+              sequence="6"
+              action="st_intervention_planning_action"/>
+    
+    <!-- ===== ACTIONS RAPIDES ===== -->
+    
+    <!-- Action Nouvelle Intervention -->
+    <record id="st_nouvelle_intervention_action" model="ir.actions.act_window">
+        <field name="name">Nouvelle Intervention</field>
+        <field name="res_model">st.intervention</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{
+            'default_type_intervention': 'curative',
+            'default_priorite_municipale': 'normale',
+            'default_date_planifiee': context_today()
+        }</field>
+    </record>
+    
+    <!-- Menu Action Rapide -->
+    <menuitem id="st_nouvelle_intervention_menu" 
+              name="➕ Nouvelle Intervention" 
+              parent="st_main_menu" 
+              sequence="1"
+              action="st_nouvelle_intervention_action"/>
+    
+    <!-- ===== MENUS FAVORIS ===== -->
+    
+    <!-- Menu Favoris -->
+    <menuitem id="st_favoris_menu" 
+              name="⭐ Favoris" 
+              parent="st_main_menu" 
+              sequence="2"/>
+    
+    <!-- Interventions En Cours -->
+    <menuitem id="st_favoris_en_cours_menu" 
+              name="Interventions En Cours" 
+              parent="st_favoris_menu" 
+              action="st_intervention_action" 
+              sequence="10"/>
+    
+    <!-- Points Lumineux Défaillants -->
+    <menuitem id="st_favoris_eclairage_defaillant_menu" 
+              name="Éclairage Défaillant" 
+              parent="st_favoris_menu" 
+              sequence="20"/>
+    
+    <!-- Voies en Mauvais État -->
+    <menuitem id="st_favoris_voies_mauvais_etat_menu" 
+              name="Voies en Mauvais État" 
+              parent="st_favoris_menu" 
+              sequence="30"/>
+    
+    <!-- ===== MENUS SAISONNIERS (SÉNÉGAL) ===== -->
+    
+    <!-- Menu Saison -->
+    <menuitem id="st_saison_menu" 
+              name="🌦️ Gestion Saisonnière" 
+              parent="st_main_menu" 
+              sequence="90"/>
+    
+    <!-- Préparation Hivernage -->
+    <menuitem id="st_preparation_hivernage_menu" 
+              name="Préparation Hivernage" 
+              parent="st_saison_menu" 
+              sequence="10"/>
+    
+    <!-- Gestion Inondations -->
+    <menuitem id="st_gestion_inondations_menu" 
+              name="Gestion Inondations" 
+              parent="st_saison_menu" 
+              sequence="20"/>
+    
+    <!-- Adaptation Harmattan -->
+    <menuitem id="st_adaptation_harmattan_menu" 
+              name="Adaptation Harmattan" 
+              parent="st_saison_menu" 
+              sequence="30"/>
+    
+    <!-- ===== MENUS AIDE ET SUPPORT ===== -->
+    
+    <!-- Menu Aide -->
+    <menuitem id="st_aide_menu" 
+              name="❓ Aide &amp; Support" 
+              parent="st_main_menu" 
+              sequence="100"/>
+    
+    <!-- Documentation -->
+    <menuitem id="st_documentation_menu" 
+              name="Documentation" 
+              parent="st_aide_menu" 
+              sequence="10"/>
+    
+    <!-- Formation -->
+    <menuitem id="st_formation_menu" 
+              name="Formation" 
+              parent="st_aide_menu" 
+              sequence="20"/>
+    
+    <!-- Support Technique -->
+    <menuitem id="st_support_menu" 
+              name="Support Technique" 
+              parent="st_aide_menu" 
+              sequence="30"/>
+    
+</odoo>

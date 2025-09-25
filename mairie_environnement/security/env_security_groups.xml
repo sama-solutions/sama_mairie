@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Groupes de Sécurité Environnementaux -->
+    
+    <!-- Catégorie Environnement -->
+    <record id="module_category_environnement" model="ir.module.category">
+        <field name="name">Environnement Municipal</field>
+        <field name="description">Gestion environnementale municipale</field>
+        <field name="sequence">20</field>
+    </record>
+    
+    <!-- Groupe Utilisateur Environnement -->
+    <record id="group_env_user" model="res.groups">
+        <field name="name">Utilisateur Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Accès lecture aux données environnementales</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    
+    <!-- Groupe Agent Environnement -->
+    <record id="group_env_agent" model="res.groups">
+        <field name="name">Agent Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Gestion opérationnelle environnementale</field>
+        <field name="implied_ids" eval="[(4, ref('group_env_user'))]"/>
+    </record>
+    
+    <!-- Groupe Responsable Environnement -->
+    <record id="group_env_responsable" model="res.groups">
+        <field name="name">Responsable Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Supervision et validation environnementale</field>
+        <field name="implied_ids" eval="[(4, ref('group_env_agent'))]"/>
+    </record>
+    
+    <!-- Groupe Directeur Environnement -->
+    <record id="group_env_directeur" model="res.groups">
+        <field name="name">Directeur Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Direction stratégique environnementale</field>
+        <field name="implied_ids" eval="[(4, ref('group_env_responsable'))]"/>
+    </record>
+    
+    <!-- Groupe Administrateur Environnement -->
+    <record id="group_env_admin" model="res.groups">
+        <field name="name">Administrateur Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Administration complète système environnemental</field>
+        <field name="implied_ids" eval="[(4, ref('group_env_directeur'))]"/>
+    </record>
+    
+    <!-- Groupe Citoyen Environnement (Portail) -->
+    <record id="group_env_citoyen" model="res.groups">
+        <field name="name">Citoyen Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Accès portail citoyen environnemental</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_portal'))]"/>
+    </record>
+    
+    <!-- Groupe API IoT -->
+    <record id="group_env_iot_api" model="res.groups">
+        <field name="name">API IoT Environnement</field>
+        <field name="category_id" ref="module_category_environnement"/>
+        <field name="comment">Accès APIs capteurs IoT environnementaux</field>
+    </record>
+    
+</odoo>

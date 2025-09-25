@@ -1,0 +1,580 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vues Monitoring Pollution -->
+    
+    <!-- Vue Liste Pollution -->
+    <record id="view_env_pollution_tree" model="ir.ui.view">
+        <field name="name">env.pollution.tree</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <tree string="Monitoring Pollution" decoration-danger="niveau_alerte in ['urgence', 'critique']" 
+                  decoration-warning="niveau_alerte=='alerte'" decoration-info="niveau_alerte=='attention'">
+                <field name="name"/>
+                <field name="type_pollution"/>
+                <field name="date_mesure"/>
+                <field name="valeur_mesuree"/>
+                <field name="unite_mesure"/>
+                <field name="indice_numerique"/>
+                <field name="indice_qualite" widget="badge" 
+                       decoration-success="indice_qualite in ['excellent', 'bon']"
+                       decoration-warning="indice_qualite=='moyen'"
+                       decoration-danger="indice_qualite in ['mauvais', 'tres_mauvais', 'dangereux']"/>
+                <field name="niveau_alerte" widget="badge"
+                       decoration-info="niveau_alerte=='info'"
+                       decoration-warning="niveau_alerte in ['attention', 'alerte']"
+                       decoration-danger="niveau_alerte in ['urgence', 'critique']"/>
+                <field name="alerte_active" widget="boolean_toggle"/>
+                <field name="station_mesure_id"/>
+                <field name="quartier"/>
+                <field name="donnee_validee" widget="boolean_toggle"/>
+                <field name="public" widget="boolean_toggle"/>
+                <button name="valider_donnee" type="object" string="Valider" 
+                        class="btn-sm btn-success" attrs="{'invisible': [('donnee_validee', '=', True)]}"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Pollution -->
+    <record id="view_env_pollution_form" model="ir.ui.view">
+        <field name="name">env.pollution.form</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <form string="Mesure Pollution">
+                <header>
+                    <button name="valider_donnee" type="object" string="Valider Donnée" 
+                            class="btn-primary" attrs="{'invisible': [('donnee_validee', '=', True)]}"/>
+                    <button name="generer_alerte_pollution" type="object" string="Générer Alerte" 
+                            class="btn-warning" attrs="{'invisible': [('alerte_active', '=', False)]}"/>
+                    <button name="action_generer_rapport_pollution" type="object" 
+                            string="Générer Rapport" class="btn-info"/>
+                    <field name="niveau_alerte" widget="statusbar" 
+                           statusbar_visible="info,attention,alerte,urgence,critique"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_interventions" type="object" 
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="nb_interventions" widget="statinfo" 
+                                   string="Interventions"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="type_pollution" widget="selection"/>
+                        </h3>
+                    </div>
+                    
+                    <!-- Alertes -->
+                    <div class="alert alert-danger" role="alert" 
+                         attrs="{'invisible': [('niveau_alerte', 'not in', ['urgence', 'critique'])]}">
+                        <strong>🚨 ALERTE POLLUTION CRITIQUE!</strong> 
+                        Valeur: <field name="valeur_mesuree"/> <field name="unite_mesure"/> 
+                        - Indice: <field name="indice_numerique"/>
+                    </div>
+                    
+                    <div class="alert alert-warning" role="alert" 
+                         attrs="{'invisible': [('niveau_alerte', '!=', 'alerte')]}">
+                        <strong>⚠️ Alerte Pollution</strong> 
+                        Seuil dépassé - Action requise
+                    </div>
+                    
+                    <notebook>
+                        <!-- Onglet Mesure -->
+                        <page string="Mesure Pollution" name="measurement">
+                            <group>
+                                <group string="Identification">
+                                    <field name="commune_id"/>
+                                    <field name="station_mesure_id"/>
+                                    <field name="capteur_id"/>
+                                    <field name="sous_type"/>
+                                </group>
+                                <group string="Mesure Principale">
+                                    <field name="date_mesure"/>
+                                    <field name="duree_mesure"/>
+                                    <field name="valeur_mesuree" class="oe_inline"/>
+                                    <field name="unite_mesure" class="oe_inline"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group string="Qualité et Seuils">
+                                    <field name="indice_numerique" readonly="1"/>
+                                    <field name="indice_qualite" readonly="1"/>
+                                    <field name="seuil_info"/>
+                                    <field name="seuil_alerte"/>
+                                    <field name="seuil_urgence"/>
+                                </group>
+                                <group string="Alertes">
+                                    <field name="alerte_active" widget="boolean_toggle"/>
+                                    <field name="alerte_envoyee" readonly="1"/>
+                                    <field name="date_alerte" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Paramètres Spécifiques -->
+                        <page string="Paramètres Détaillés" name="parameters">
+                            <!-- Pollution Air -->
+                            <group string="Pollution Atmosphérique" 
+                                   attrs="{'invisible': [('type_pollution', '!=', 'air')]}">
+                                <group>
+                                    <field name="pm25"/>
+                                    <field name="pm10"/>
+                                    <field name="no2"/>
+                                    <field name="o3"/>
+                                </group>
+                                <group>
+                                    <field name="co"/>
+                                    <field name="so2"/>
+                                    <field name="nh3"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Pollution Eau -->
+                            <group string="Pollution Hydrique" 
+                                   attrs="{'invisible': [('type_pollution', '!=', 'eau')]}">
+                                <group>
+                                    <field name="ph_eau"/>
+                                    <field name="turbidite"/>
+                                    <field name="conductivite"/>
+                                    <field name="oxygene_dissous"/>
+                                </group>
+                                <group>
+                                    <field name="dbo5"/>
+                                    <field name="dco"/>
+                                    <field name="nitrates"/>
+                                    <field name="phosphates"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Pollution Sol -->
+                            <group string="Pollution Sols" 
+                                   attrs="{'invisible': [('type_pollution', '!=', 'sol')]}">
+                                <group>
+                                    <field name="ph_sol"/>
+                                    <field name="metaux_lourds"/>
+                                </group>
+                                <group>
+                                    <field name="hydrocarbures"/>
+                                    <field name="pesticides"/>
+                                </group>
+                            </group>
+                            
+                            <!-- Pollution Sonore -->
+                            <group string="Pollution Sonore" 
+                                   attrs="{'invisible': [('type_pollution', '!=', 'bruit')]}">
+                                <group>
+                                    <field name="niveau_bruit_db"/>
+                                    <field name="frequence_dominante"/>
+                                </group>
+                                <group>
+                                    <field name="type_bruit"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Localisation -->
+                        <page string="Localisation" name="location">
+                            <group>
+                                <group string="Coordonnées GPS">
+                                    <field name="coordonnees_gps"/>
+                                    <field name="latitude" readonly="1"/>
+                                    <field name="longitude" readonly="1"/>
+                                    <field name="altitude"/>
+                                </group>
+                                <group string="Adresse">
+                                    <field name="adresse"/>
+                                    <field name="quartier"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Météo -->
+                        <page string="Conditions Météo" name="weather">
+                            <group>
+                                <group string="Conditions Atmosphériques">
+                                    <field name="temperature"/>
+                                    <field name="humidite"/>
+                                    <field name="pression_atmospherique"/>
+                                </group>
+                                <group string="Vent et Précipitations">
+                                    <field name="vitesse_vent"/>
+                                    <field name="direction_vent"/>
+                                    <field name="precipitation"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Sources -->
+                        <page string="Sources Pollution" name="sources">
+                            <group>
+                                <group string="Sources Identifiées">
+                                    <field name="source_principale"/>
+                                    <field name="sources_secondaires" widget="text"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Impact Santé -->
+                        <page string="Impact Santé" name="health">
+                            <group>
+                                <group string="Évaluation Santé">
+                                    <field name="impact_sante" readonly="1"/>
+                                    <field name="populations_sensibles" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Recommandations Santé">
+                                <field name="recommandations_sante" widget="text" nolabel="1"/>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Actions -->
+                        <page string="Actions et Interventions" name="actions">
+                            <group>
+                                <group string="Actions Correctives">
+                                    <field name="actions_correctives" widget="text"/>
+                                    <field name="mesures_urgence" widget="text"/>
+                                </group>
+                                <group string="Recommandations">
+                                    <field name="recommandations" widget="text"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Interventions Liées">
+                                <field name="interventions_ids" nolabel="1">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_intervention"/>
+                                        <field name="state"/>
+                                        <field name="date_prevue"/>
+                                        <field name="priority"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Validation -->
+                        <page string="Validation et Qualité" name="validation">
+                            <group>
+                                <group string="Validation Données">
+                                    <field name="donnee_validee" widget="boolean_toggle"/>
+                                    <field name="validee_par" readonly="1"/>
+                                    <field name="date_validation" readonly="1"/>
+                                    <field name="qualite_donnee"/>
+                                </group>
+                                <group string="Diffusion">
+                                    <field name="public" widget="boolean_toggle"/>
+                                    <field name="diffusion_autorisee" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban Pollution -->
+    <record id="view_env_pollution_kanban" model="ir.ui.view">
+        <field name="name">env.pollution.kanban</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="niveau_alerte" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="type_pollution"/>
+                <field name="valeur_mesuree"/>
+                <field name="unite_mesure"/>
+                <field name="indice_numerique"/>
+                <field name="indice_qualite"/>
+                <field name="niveau_alerte"/>
+                <field name="date_mesure"/>
+                <field name="quartier"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="type_pollution"/>
+                                    </strong>
+                                    <small class="o_kanban_record_subtitle text-muted">
+                                        <field name="quartier"/> - <field name="date_mesure"/>
+                                    </small>
+                                </div>
+                                <div class="o_kanban_record_top_right">
+                                    <span t-att-class="'badge badge-' + (record.niveau_alerte.raw_value == 'critique' ? 'danger' : 
+                                                       record.niveau_alerte.raw_value == 'urgence' ? 'danger' :
+                                                       record.niveau_alerte.raw_value == 'alerte' ? 'warning' :
+                                                       record.niveau_alerte.raw_value == 'attention' ? 'info' : 'secondary')">
+                                        <field name="niveau_alerte"/>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="o_kanban_record_body">
+                                <div class="row">
+                                    <div class="col-12 text-center">
+                                        <h2 class="mb-0" 
+                                            t-att-style="'color: ' + (record.indice_numerique.raw_value > 100 ? '#dc3545' : 
+                                                        record.indice_numerique.raw_value > 75 ? '#fd7e14' :
+                                                        record.indice_numerique.raw_value > 50 ? '#ffc107' : '#28a745')">
+                                            <field name="valeur_mesuree"/> <small><field name="unite_mesure"/></small>
+                                        </h2>
+                                        <small class="text-muted">
+                                            Indice: <field name="indice_numerique"/>
+                                        </small>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-2">
+                                    <div class="col-12 text-center">
+                                        <span t-att-class="'badge badge-' + (record.indice_qualite.raw_value == 'excellent' ? 'success' :
+                                                          record.indice_qualite.raw_value == 'bon' ? 'success' :
+                                                          record.indice_qualite.raw_value == 'moyen' ? 'warning' :
+                                                          record.indice_qualite.raw_value == 'mauvais' ? 'danger' :
+                                                          record.indice_qualite.raw_value == 'tres_mauvais' ? 'danger' : 'dark')">
+                                            <field name="indice_qualite"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue Graphique Pollution -->
+    <record id="view_env_pollution_graph" model="ir.ui.view">
+        <field name="name">env.pollution.graph</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <graph string="Évolution Pollution" type="line">
+                <field name="date_mesure" type="row" interval="day"/>
+                <field name="type_pollution" type="col"/>
+                <field name="indice_numerique" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Vue Pivot Pollution -->
+    <record id="view_env_pollution_pivot" model="ir.ui.view">
+        <field name="name">env.pollution.pivot</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse Pollution">
+                <field name="type_pollution" type="row"/>
+                <field name="date_mesure" interval="month" type="col"/>
+                <field name="indice_numerique" type="measure"/>
+                <field name="valeur_mesuree" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- Vue Recherche Pollution -->
+    <record id="view_env_pollution_search" model="ir.ui.view">
+        <field name="name">env.pollution.search</field>
+        <field name="model">env.pollution</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Pollution">
+                <field name="name"/>
+                <field name="type_pollution"/>
+                <field name="station_mesure_id"/>
+                <field name="quartier"/>
+                <field name="adresse"/>
+                
+                <filter name="alerte_active" string="Alertes Actives" 
+                        domain="[('alerte_active', '=', True)]"/>
+                <filter name="critique" string="Critique" 
+                        domain="[('niveau_alerte', '=', 'critique')]"/>
+                <filter name="urgence" string="Urgence" 
+                        domain="[('niveau_alerte', '=', 'urgence')]"/>
+                <filter name="alerte" string="Alerte" 
+                        domain="[('niveau_alerte', '=', 'alerte')]"/>
+                
+                <separator/>
+                <filter name="air" string="Pollution Air" 
+                        domain="[('type_pollution', '=', 'air')]"/>
+                <filter name="eau" string="Pollution Eau" 
+                        domain="[('type_pollution', '=', 'eau')]"/>
+                <filter name="bruit" string="Pollution Sonore" 
+                        domain="[('type_pollution', '=', 'bruit')]"/>
+                <filter name="sol" string="Pollution Sol" 
+                        domain="[('type_pollution', '=', 'sol')]"/>
+                
+                <separator/>
+                <filter name="validee" string="Données Validées" 
+                        domain="[('donnee_validee', '=', True)]"/>
+                <filter name="non_validee" string="Non Validées" 
+                        domain="[('donnee_validee', '=', False)]"/>
+                <filter name="public" string="Données Publiques" 
+                        domain="[('public', '=', True)]"/>
+                
+                <separator/>
+                <filter name="aujourd_hui" string="Aujourd'hui" 
+                        domain="[('date_mesure', '&gt;=', datetime.datetime.combine(context_today(), datetime.time(0,0,0))),
+                                ('date_mesure', '&lt;', datetime.datetime.combine(context_today() + datetime.timedelta(days=1), datetime.time(0,0,0)))]"/>
+                <filter name="cette_semaine" string="Cette Semaine" 
+                        domain="[('date_mesure', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')),
+                                ('date_mesure', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                <filter name="ce_mois" string="Ce Mois" 
+                        domain="[('date_mesure', '&gt;=', context_today().strftime('%Y-%m-01'))]"/>
+                
+                <group expand="0" string="Grouper par">
+                    <filter name="group_type" string="Type Pollution" 
+                            context="{'group_by': 'type_pollution'}"/>
+                    <filter name="group_niveau" string="Niveau Alerte" 
+                            context="{'group_by': 'niveau_alerte'}"/>
+                    <filter name="group_station" string="Station Mesure" 
+                            context="{'group_by': 'station_mesure_id'}"/>
+                    <filter name="group_quartier" string="Quartier" 
+                            context="{'group_by': 'quartier'}"/>
+                    <filter name="group_date" string="Date Mesure" 
+                            context="{'group_by': 'date_mesure:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action Pollution -->
+    <record id="action_env_pollution" model="ir.actions.act_window">
+        <field name="name">Monitoring Pollution</field>
+        <field name="res_model">env.pollution</field>
+        <field name="view_mode">kanban,tree,form,graph,pivot</field>
+        <field name="search_view_id" ref="view_env_pollution_search"/>
+        <field name="context">{
+            'search_default_alerte_active': 1,
+            'search_default_aujourd_hui': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle mesure de pollution
+            </p>
+            <p>
+                Surveillez la qualité environnementale en temps réel avec des capteurs IoT,
+                des alertes automatiques et des analyses prédictives.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Vues Stations Mesure -->
+    <record id="view_env_station_mesure_tree" model="ir.ui.view">
+        <field name="name">env.station.mesure.tree</field>
+        <field name="model">env.station.mesure</field>
+        <field name="arch" type="xml">
+            <tree string="Stations Mesure">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="commune_id"/>
+                <field name="types_pollution"/>
+                <field name="nb_capteurs"/>
+                <field name="nb_mesures"/>
+                <field name="derniere_mesure"/>
+                <field name="state" widget="badge"/>
+                <button name="action_test_capteurs" type="object" 
+                        string="Test Capteurs" class="btn-sm btn-info"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_env_station_mesure_form" model="ir.ui.view">
+        <field name="name">env.station.mesure.form</field>
+        <field name="model">env.station.mesure</field>
+        <field name="arch" type="xml">
+            <form string="Station Mesure">
+                <header>
+                    <button name="action_test_capteurs" type="object" 
+                            string="Test Capteurs" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_capteurs" type="object" 
+                                class="oe_stat_button" icon="fa-wifi">
+                            <field name="nb_capteurs" widget="statinfo" 
+                                   string="Capteurs"/>
+                        </button>
+                        <button name="action_view_mesures" type="object" 
+                                class="oe_stat_button" icon="fa-line-chart">
+                            <field name="nb_mesures" widget="statinfo" 
+                                   string="Mesures"/>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group string="Identification">
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="commune_id"/>
+                            <field name="types_pollution"/>
+                        </group>
+                        <group string="Localisation">
+                            <field name="coordonnees_gps"/>
+                            <field name="latitude" readonly="1"/>
+                            <field name="longitude" readonly="1"/>
+                            <field name="altitude"/>
+                            <field name="adresse"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Maintenance">
+                            <field name="date_installation"/>
+                            <field name="date_derniere_maintenance"/>
+                            <field name="derniere_mesure" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Capteurs" name="sensors">
+                            <field name="capteurs_ids" nolabel="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="reference"/>
+                                    <field name="type_capteur"/>
+                                    <field name="state"/>
+                                    <field name="derniere_mesure"/>
+                                    <field name="niveau_batterie"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Mesures Récentes" name="measurements">
+                            <field name="mesures_ids" nolabel="1">
+                                <tree limit="50">
+                                    <field name="name"/>
+                                    <field name="type_pollution"/>
+                                    <field name="date_mesure"/>
+                                    <field name="valeur_mesuree"/>
+                                    <field name="indice_numerique"/>
+                                    <field name="niveau_alerte"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_env_station_mesure" model="ir.actions.act_window">
+        <field name="name">Stations Mesure</field>
+        <field name="res_model">env.station.mesure</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+</odoo>

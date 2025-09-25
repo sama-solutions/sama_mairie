@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Citoyen - SAMA MAIRIE</title>
+    <meta name="description" content="Documentation complète du module Citoyen SAMA MAIRIE - Socle fondamental de l'écosystème">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .breadcrumb {
+            background: var(--light-bg);
+            padding: 1rem 0;
+        }
+        .breadcrumb .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid #f39c12;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f39c12;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50 !important;
+            font-weight: 500;
+        }
+        .architecture-diagram {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .module-dependencies {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .dependency-card {
+            background: white;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border: 2px solid #f39c12;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a> > <a href="../index.html#modules">Modules</a> > Module Citoyen
+        </div>
+    </nav>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+        <div class="container">
+            <h1>👥 MODULE CITOYEN</h1>
+            <p>Socle Fondamental de l'Écosystème SAMA MAIRIE</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">8,000+</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100K+</span>
+                    <span class="stat-label">Citoyens Supportés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Disponibilité</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Accès Données</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <!-- Présentation -->
+        <section id="presentation">
+            <h2>🏛️ Base de l'Écosystème SAMA MAIRIE</h2>
+            <p>Le module <strong>MAIRIE_CITOYEN</strong> constitue le socle fondamental de l'écosystème SAMA MAIRIE, offrant une gestion complète et unifiée des citoyens avec conformité totale à la réglementation sénégalaise.</p>
+            
+            <div class="architecture-diagram">
+                <h3>🏗️ Architecture Fondamentale</h3>
+                <p><strong>MAIRIE_CITOYEN</strong> est le module de base dont dépendent tous les autres modules de l'écosystème SAMA MAIRIE.</p>
+                <div style="font-family: monospace; background: white; padding: 1rem; border-radius: 8px; margin: 1rem 0;">
+                    <div>📦 MAIRIE_CITOYEN (Base)</div>
+                    <div style="margin-left: 2rem;">├── 🏛️ Services Citoyens</div>
+                    <div style="margin-left: 2rem;">├── 📋 État Civil</div>
+                    <div style="margin-left: 2rem;">├── 💰 Fiscalité</div>
+                    <div style="margin-left: 2rem;">├── 🏗️ Urbanisme</div>
+                    <div style="margin-left: 2rem;">├── 🔧 Services Techniques</div>
+                    <div style="margin-left: 2rem;">├── 🌱 Environnement</div>
+                    <div style="margin-left: 2rem;">└── 👨‍💼 RH Plus</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="fonctionnalites">
+            <h2>🌟 Fonctionnalités Principales</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>👤 Gestion Citoyens Complète</h3>
+                    <ul>
+                        <li>Profils citoyens détaillés</li>
+                        <li>Informations personnelles sécurisées</li>
+                        <li>Historique complet interactions</li>
+                        <li>Documents numériques</li>
+                        <li>Validation identité</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🏠 Adresses et Localisation</h3>
+                    <ul>
+                        <li>Géolocalisation précise</li>
+                        <li>Adresses multiples</li>
+                        <li>Quartiers et zones</li>
+                        <li>Cartographie intégrée</li>
+                        <li>Validation GPS</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📱 Contact Multi-Canal</h3>
+                    <ul>
+                        <li>Téléphones multiples</li>
+                        <li>Emails validés</li>
+                        <li>Réseaux sociaux</li>
+                        <li>Préférences communication</li>
+                        <li>Historique contacts</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>👨‍👩‍👧‍👦 Relations Familiales</h3>
+                    <ul>
+                        <li>Liens familiaux</li>
+                        <li>Foyers fiscaux</li>
+                        <li>Représentants légaux</li>
+                        <li>Contacts d'urgence</li>
+                        <li>Arbre généalogique</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔒 Sécurité et Conformité</h3>
+                    <ul>
+                        <li>Protection données RGPD</li>
+                        <li>Conformité réglementation</li>
+                        <li>Audit et traçabilité</li>
+                        <li>Chiffrement données</li>
+                        <li>Accès contrôlé</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔗 Intégration Écosystème</h3>
+                    <ul>
+                        <li>Base tous modules SAMA</li>
+                        <li>APIs standardisées</li>
+                        <li>Synchronisation temps réel</li>
+                        <li>Extensibilité garantie</li>
+                        <li>Évolutivité assurée</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modules Dépendants -->
+        <section id="dependances">
+            <h2>🔗 Modules Dépendants</h2>
+            <p>Tous les modules de l'écosystème SAMA MAIRIE s'appuient sur le module Citoyen :</p>
+            
+            <div class="module-dependencies">
+                <div class="dependency-card">
+                    <h4>🏛️ Services Citoyens</h4>
+                    <p>Utilise les profils citoyens pour le guichet unique</p>
+                </div>
+                <div class="dependency-card">
+                    <h4>📋 État Civil</h4>
+                    <p>Gère les actes liés aux citoyens</p>
+                </div>
+                <div class="dependency-card">
+                    <h4>💰 Fiscalité</h4>
+                    <p>Calcule les taxes par citoyen/foyer</p>
+                </div>
+                <div class="dependency-card">
+                    <h4>🏗️ Urbanisme</h4>
+                    <p>Associe les permis aux citoyens</p>
+                </div>
+                <div class="dependency-card">
+                    <h4>🔧 Services Techniques</h4>
+                    <p>Traite les demandes citoyennes</p>
+                </div>
+                <div class="dependency-card">
+                    <h4>🌱 Environnement</h4>
+                    <p>Gère la participation citoyenne</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'Utilisation -->
+        <section id="utilisation">
+            <h2>🔧 Guide d'Utilisation</h2>
+            
+            <h3>👨‍💼 Pour les Administrateurs</h3>
+            <h4>Configuration Initiale</h4>
+            <ol>
+                <li><strong>Installation</strong> : Module obligatoire, installé en premier</li>
+                <li><strong>Configuration commune</strong> : Paramétrage municipalité</li>
+                <li><strong>Import citoyens</strong> : Migration données existantes</li>
+                <li><strong>Validation</strong> : Tests intégrité données</li>
+            </ol>
+
+            <h4>Gestion Quotidienne</h4>
+            <ol>
+                <li><strong>Nouveaux citoyens</strong> : Enregistrement profils</li>
+                <li><strong>Mise à jour</strong> : Modification informations</li>
+                <li><strong>Validation</strong> : Contrôle qualité données</li>
+                <li><strong>Archivage</strong> : Gestion cycle de vie</li>
+            </ol>
+
+            <h3>👥 Pour les Agents Municipaux</h3>
+            <h4>Consultation Citoyens</h4>
+            <ol>
+                <li>Accès menu <strong>Citoyens</strong></li>
+                <li>Recherche par nom, adresse, téléphone</li>
+                <li>Consultation profil complet</li>
+                <li>Historique interactions</li>
+            </ol>
+
+            <h4>Mise à Jour Informations</h4>
+            <ol>
+                <li>Sélection citoyen</li>
+                <li>Modification données autorisées</li>
+                <li>Validation changements</li>
+                <li>Notification automatique</li>
+            </ol>
+        </section>
+
+        <!-- APIs et Intégrations -->
+        <section id="apis">
+            <h2>🔌 APIs et Intégrations</h2>
+            
+            <h3>📡 APIs Disponibles</h3>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🔍 API Recherche</h4>
+                    <ul>
+                        <li>Recherche citoyens multi-critères</li>
+                        <li>Filtrage avancé</li>
+                        <li>Pagination résultats</li>
+                        <li>Export données</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📝 API Gestion</h4>
+                    <ul>
+                        <li>CRUD complet citoyens</li>
+                        <li>Validation données</li>
+                        <li>Gestion relations</li>
+                        <li>Historique modifications</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>🔐 API Authentification</h4>
+                    <ul>
+                        <li>Validation identité</li>
+                        <li>Gestion sessions</li>
+                        <li>Contrôle accès</li>
+                        <li>Audit connexions</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 API Statistiques</h4>
+                    <ul>
+                        <li>Démographie temps réel</li>
+                        <li>Analyses géographiques</li>
+                        <li>Tendances population</li>
+                        <li>Rapports automatiques</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Performance -->
+        <section id="performance">
+            <h2>📈 Performance et Fiabilité</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">100K+</span>
+                    <span class="stat-label">Citoyens Supportés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Disponibilité Système</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">&lt;100ms</span>
+                    <span class="stat-label">Temps Réponse API</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">24/7</span>
+                    <span class="stat-label">Monitoring Continu</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Modules Dépendants</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Perte de Données</span>
+                </div>
+            </div>
+
+            <h3>🔧 Optimisations Techniques</h3>
+            <ul>
+                <li><strong>Indexation avancée</strong> : Recherches ultra-rapides</li>
+                <li><strong>Cache intelligent</strong> : Données fréquentes en mémoire</li>
+                <li><strong>Réplication</strong> : Haute disponibilité garantie</li>
+                <li><strong>Sauvegarde automatique</strong> : Protection données 24h/7j</li>
+                <li><strong>Monitoring proactif</strong> : Détection anomalies temps réel</li>
+            </ul>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>🆘 Support et Assistance</h2>
+            
+            <h3>📞 Contacts</h3>
+            <ul>
+                <li><strong>Support technique</strong> : support@sama-solutions.com</li>
+                <li><strong>Formation utilisateurs</strong> : formation@sama-solutions.com</li>
+                <li><strong>Assistance urgente</strong> : +221 XX XXX XX XX</li>
+            </ul>
+
+            <h3>📚 Ressources</h3>
+            <ul>
+                <li><strong>Documentation technique</strong> : /mairie_citoyen/</li>
+                <li><strong>APIs documentation</strong> : Swagger intégré</li>
+                <li><strong>Code source</strong> : GitHub SAMA MAIRIE</li>
+                <li><strong>Tests</strong> : Suite complète automatisée</li>
+            </ul>
+
+            <h3>🔄 Maintenance</h3>
+            <ul>
+                <li><strong>Mises à jour</strong> : Automatiques et transparentes</li>
+                <li><strong>Monitoring</strong> : 24h/7j surveillance système</li>
+                <li><strong>Sauvegarde</strong> : Quotidienne avec rétention 30 jours</li>
+                <li><strong>Support</strong> : Équipe dédiée disponible</li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="../index.html" class="btn btn-outline">← Retour Accueil</a>
+            <a href="mailto:contact@sama-solutions.com" class="btn btn-primary">Demander une Démo</a>
+            <a href="tel:+221XXXXXXXXX" class="btn btn-outline">Nous Contacter</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAMA Solutions. Module Citoyen - Socle Fondamental de l'Écosystème SAMA MAIRIE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

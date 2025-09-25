@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Règles de sécurité pour les formations municipales -->
+    <record id="hr_formation_municipale_rule_manager" model="ir.rule">
+        <field name="name">Formation Municipale: Manager accès complet</field>
+        <field name="model_id" ref="model_hr_formation_municipale"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <record id="hr_formation_municipale_rule_user" model="ir.rule">
+        <field name="name">Formation Municipale: User accès complet</field>
+        <field name="model_id" ref="model_hr_formation_municipale"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_formation_municipale_rule_department_manager" model="ir.rule">
+        <field name="name">Formation Municipale: Chef service - son équipe</field>
+        <field name="model_id" ref="model_hr_formation_municipale"/>
+        <field name="domain_force">[('employee_id.department_id.manager_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager_department'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_formation_municipale_rule_employee" model="ir.rule">
+        <field name="name">Formation Municipale: Employé - ses formations</field>
+        <field name="model_id" ref="model_hr_formation_municipale"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Règles de sécurité pour les évaluations municipales -->
+    <record id="hr_evaluation_municipale_rule_manager" model="ir.rule">
+        <field name="name">Évaluation Municipale: Manager accès complet</field>
+        <field name="model_id" ref="model_hr_evaluation_municipale"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <record id="hr_evaluation_municipale_rule_user" model="ir.rule">
+        <field name="name">Évaluation Municipale: User accès complet</field>
+        <field name="model_id" ref="model_hr_evaluation_municipale"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_evaluation_municipale_rule_department_manager" model="ir.rule">
+        <field name="name">Évaluation Municipale: Chef service - son équipe</field>
+        <field name="model_id" ref="model_hr_evaluation_municipale"/>
+        <field name="domain_force">['|', ('employee_id.department_id.manager_id.user_id', '=', user.id), ('evaluateur_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager_department'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_evaluation_municipale_rule_employee" model="ir.rule">
+        <field name="name">Évaluation Municipale: Employé - ses évaluations</field>
+        <field name="model_id" ref="model_hr_evaluation_municipale"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Règles de sécurité pour l'historique des indices -->
+    <record id="hr_employee_indice_history_rule_manager" model="ir.rule">
+        <field name="name">Historique Indice: Manager accès complet</field>
+        <field name="model_id" ref="model_hr_employee_indice_history"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="True"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    
+    <record id="hr_employee_indice_history_rule_user" model="ir.rule">
+        <field name="name">Historique Indice: User lecture seule</field>
+        <field name="model_id" ref="model_hr_employee_indice_history"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_employee_indice_history_rule_employee" model="ir.rule">
+        <field name="name">Historique Indice: Employé - son historique</field>
+        <field name="model_id" ref="model_hr_employee_indice_history"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <!-- Règles pour les employés - restriction par département pour les chefs de service -->
+    <record id="hr_employee_rule_department_manager" model="ir.rule">
+        <field name="name">Employé: Chef service - son département</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="domain_force">[('department_id.manager_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_manager_department'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+    <record id="hr_employee_rule_employee_self" model="ir.rule">
+        <field name="name">Employé: Accès à sa propre fiche</field>
+        <field name="model_id" ref="hr.model_hr_employee"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_hr_municipal_employee'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    
+</odoo>

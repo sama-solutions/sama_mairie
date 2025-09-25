@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Départements municipaux types sénégalais -->
+        <record id="dept_administration_generale" model="hr.department">
+            <field name="name">Administration Générale</field>
+            <field name="color">1</field>
+        </record>
+        
+        <record id="dept_finances_budget" model="hr.department">
+            <field name="name">Finances et Budget</field>
+            <field name="color">2</field>
+        </record>
+        
+        <record id="dept_urbanisme_amenagement" model="hr.department">
+            <field name="name">Urbanisme et Aménagement</field>
+            <field name="color">3</field>
+        </record>
+        
+        <record id="dept_services_techniques" model="hr.department">
+            <field name="name">Services Techniques</field>
+            <field name="color">4</field>
+        </record>
+        
+        <record id="dept_etat_civil" model="hr.department">
+            <field name="name">État Civil</field>
+            <field name="color">5</field>
+        </record>
+        
+        <record id="dept_affaires_sociales" model="hr.department">
+            <field name="name">Affaires Sociales</field>
+            <field name="color">6</field>
+        </record>
+        
+        <record id="dept_environnement" model="hr.department">
+            <field name="name">Environnement et Assainissement</field>
+            <field name="color">7</field>
+        </record>
+        
+        <record id="dept_police_municipale" model="hr.department">
+            <field name="name">Police Municipale</field>
+            <field name="color">8</field>
+        </record>
+        
+        <record id="dept_communication" model="hr.department">
+            <field name="name">Communication et Relations Publiques</field>
+            <field name="color">9</field>
+        </record>
+        
+        <!-- Postes de travail types fonction publique sénégalaise -->
+        <record id="job_maire" model="hr.job">
+            <field name="name">Maire</field>
+            <field name="department_id" ref="dept_administration_generale"/>
+            <field name="description">
+                Autorité exécutive de la commune, élu pour 5 ans.
+                Responsable de l'administration municipale et de l'exécution des délibérations du conseil municipal.
+            </field>
+        </record>
+        
+        <record id="job_adjoint_maire" model="hr.job">
+            <field name="name">Adjoint au Maire</field>
+            <field name="department_id" ref="dept_administration_generale"/>
+            <field name="description">
+                Adjoint élu, assiste le maire dans ses fonctions et peut recevoir délégation.
+            </field>
+        </record>
+        
+        <record id="job_secretaire_general" model="hr.job">
+            <field name="name">Secrétaire Général</field>
+            <field name="department_id" ref="dept_administration_generale"/>
+            <field name="description">
+                Responsable administratif de la mairie, coordonne les services municipaux.
+                Catégorie A de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_chef_service_finances" model="hr.job">
+            <field name="name">Chef Service Finances</field>
+            <field name="department_id" ref="dept_finances_budget"/>
+            <field name="description">
+                Responsable de la gestion financière et budgétaire de la commune.
+                Catégorie A de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_chef_service_urbanisme" model="hr.job">
+            <field name="name">Chef Service Urbanisme</field>
+            <field name="department_id" ref="dept_urbanisme_amenagement"/>
+            <field name="description">
+                Responsable de l'urbanisme, de l'aménagement et des autorisations de construire.
+                Catégorie A de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_chef_service_technique" model="hr.job">
+            <field name="name">Chef Service Technique</field>
+            <field name="department_id" ref="dept_services_techniques"/>
+            <field name="description">
+                Responsable des infrastructures, de la voirie et des équipements municipaux.
+                Catégorie A ou B de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_officier_etat_civil" model="hr.job">
+            <field name="name">Officier d'État Civil</field>
+            <field name="department_id" ref="dept_etat_civil"/>
+            <field name="description">
+                Responsable des actes d'état civil (naissances, mariages, décès).
+                Catégorie B de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_agent_accueil" model="hr.job">
+            <field name="name">Agent d'Accueil</field>
+            <field name="department_id" ref="dept_administration_generale"/>
+            <field name="description">
+                Accueil et orientation des citoyens, gestion du standard téléphonique.
+                Catégorie C de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_agent_recouvrement" model="hr.job">
+            <field name="name">Agent de Recouvrement</field>
+            <field name="department_id" ref="dept_finances_budget"/>
+            <field name="description">
+                Recouvrement des taxes et impôts locaux.
+                Catégorie C de la fonction publique.
+            </field>
+        </record>
+        
+        <record id="job_agent_police_municipale" model="hr.job">
+            <field name="name">Agent de Police Municipale</field>
+            <field name="department_id" ref="dept_police_municipale"/>
+            <field name="description">
+                Maintien de l'ordre public, contrôle de la circulation, police administrative.
+                Catégorie C de la fonction publique.
+            </field>
+        </record>
+        
+        <!-- Catégories d'employés fonction publique -->
+        <record id="category_cadre_superieur" model="hr.employee.category">
+            <field name="name">Cadre Supérieur (Cat. A)</field>
+            <field name="color">1</field>
+        </record>
+        
+        <record id="category_cadre_moyen" model="hr.employee.category">
+            <field name="name">Cadre Moyen (Cat. B)</field>
+            <field name="color">2</field>
+        </record>
+        
+        <record id="category_agent_execution" model="hr.employee.category">
+            <field name="name">Agent d'Exécution (Cat. C)</field>
+            <field name="color">3</field>
+        </record>
+        
+        <record id="category_personnel_politique" model="hr.employee.category">
+            <field name="name">Personnel Politique</field>
+            <field name="color">4</field>
+        </record>
+        
+        <record id="category_contractuel" model="hr.employee.category">
+            <field name="name">Personnel Contractuel</field>
+            <field name="color">5</field>
+        </record>
+        
+    </data>
+</odoo>

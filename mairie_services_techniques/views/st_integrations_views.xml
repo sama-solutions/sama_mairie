@@ -1,0 +1,620 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ===== VUES INTÉGRATIONS JOUR 6 ===== -->
+    
+    <!-- ===== MOBILE DEVICES ===== -->
+    
+    <!-- Vue Liste Appareils Mobiles -->
+    <record id="st_mobile_device_tree_view" model="ir.ui.view">
+        <field name="name">st.mobile.device.tree</field>
+        <field name="model">st.mobile.device</field>
+        <field name="arch" type="xml">
+            <tree string="Appareils Mobiles" decoration-success="is_online" decoration-muted="not active">
+                <field name="device_name"/>
+                <field name="user_id"/>
+                <field name="platform"/>
+                <field name="is_online" widget="boolean"/>
+                <field name="last_activity"/>
+                <field name="last_sync"/>
+                <field name="total_interventions"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Appareil Mobile -->
+    <record id="st_mobile_device_form_view" model="ir.ui.view">
+        <field name="name">st.mobile.device.form</field>
+        <field name="model">st.mobile.device</field>
+        <field name="arch" type="xml">
+            <form string="Appareil Mobile">
+                <header>
+                    <button name="action_reset_sync" type="object" string="Reset Sync" class="btn-warning"/>
+                    <button name="action_send_test_notification" type="object" string="Test Notification" class="btn-primary"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(st_mobile_activity_action)d" type="action" class="oe_stat_button" icon="fa-history">
+                            <div class="o_stat_info">
+                                <field name="total_sync_sessions" class="o_stat_value"/>
+                                <span class="o_stat_text">Sessions Sync</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group name="device_info">
+                            <field name="device_id"/>
+                            <field name="device_name"/>
+                            <field name="user_id"/>
+                            <field name="platform"/>
+                            <field name="app_version"/>
+                            <field name="os_version"/>
+                        </group>
+                        <group name="status">
+                            <field name="active"/>
+                            <field name="is_online" widget="boolean"/>
+                            <field name="first_connection"/>
+                            <field name="last_activity"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Synchronisation" name="sync">
+                            <group>
+                                <group name="sync_config">
+                                    <field name="sync_enabled"/>
+                                    <field name="auto_sync_interval"/>
+                                    <field name="offline_mode_enabled"/>
+                                </group>
+                                <group name="sync_status">
+                                    <field name="last_sync"/>
+                                    <field name="last_offline_sync"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Localisation" name="location">
+                            <group>
+                                <group name="location_config">
+                                    <field name="location_enabled"/>
+                                    <field name="last_known_location"/>
+                                    <field name="location_accuracy"/>
+                                </group>
+                                <group name="location_status">
+                                    <field name="location_timestamp"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Notifications" name="notifications">
+                            <group>
+                                <group name="notif_config">
+                                    <field name="push_notifications_enabled"/>
+                                    <field name="push_token"/>
+                                </group>
+                                <group name="notif_prefs">
+                                    <field name="notification_preferences" widget="text"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Statistiques" name="stats">
+                            <group>
+                                <group name="intervention_stats">
+                                    <field name="total_interventions"/>
+                                    <field name="interventions_completed"/>
+                                </group>
+                                <group name="usage_stats">
+                                    <field name="total_offline_time"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action Appareils Mobiles -->
+    <record id="st_mobile_device_action" model="ir.actions.act_window">
+        <field name="name">Appareils Mobiles</field>
+        <field name="res_model">st.mobile.device</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- ===== ACTIVITÉS MOBILES ===== -->
+    
+    <!-- Vue Liste Activités Mobiles -->
+    <record id="st_mobile_activity_tree_view" model="ir.ui.view">
+        <field name="name">st.mobile.activity.tree</field>
+        <field name="model">st.mobile.activity</field>
+        <field name="arch" type="xml">
+            <tree string="Activités Mobiles" default_order="timestamp desc">
+                <field name="timestamp"/>
+                <field name="user_id"/>
+                <field name="device_id"/>
+                <field name="activity_type"/>
+                <field name="intervention_id"/>
+                <field name="status" widget="badge"/>
+                <field name="duration_seconds"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action Activités Mobiles -->
+    <record id="st_mobile_activity_action" model="ir.actions.act_window">
+        <field name="name">Activités Mobiles</field>
+        <field name="res_model">st.mobile.activity</field>
+        <field name="view_mode">tree</field>
+    </record>
+    
+    <!-- ===== CONNECTEURS SIG ===== -->
+    
+    <!-- Vue Liste Connecteurs SIG -->
+    <record id="st_sig_connector_tree_view" model="ir.ui.view">
+        <field name="name">st.sig.connector.tree</field>
+        <field name="model">st.sig.connector</field>
+        <field name="arch" type="xml">
+            <tree string="Connecteurs SIG" decoration-success="connection_status == 'connected'" 
+                  decoration-danger="connection_status == 'error'">
+                <field name="name"/>
+                <field name="sig_type"/>
+                <field name="server_url"/>
+                <field name="connection_status" widget="badge"/>
+                <field name="last_connection_test"/>
+                <field name="success_rate" widget="progressbar"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Connecteur SIG -->
+    <record id="st_sig_connector_form_view" model="ir.ui.view">
+        <field name="name">st.sig.connector.form</field>
+        <field name="model">st.sig.connector</field>
+        <field name="arch" type="xml">
+            <form string="Connecteur SIG">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connexion" class="btn-primary"/>
+                    <button name="action_sync_interventions" type="object" string="Sync Interventions" class="btn-secondary"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(st_sig_layer_action)d" type="action" class="oe_stat_button" icon="fa-layers">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Couches</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group name="identification">
+                            <field name="name"/>
+                            <field name="sig_type"/>
+                            <field name="description"/>
+                        </group>
+                        <group name="status">
+                            <field name="active"/>
+                            <field name="connection_status" widget="badge"/>
+                            <field name="last_connection_test"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Connexion" name="connection">
+                            <group>
+                                <group name="urls">
+                                    <field name="server_url"/>
+                                    <field name="timeout_seconds"/>
+                                    <field name="max_retries"/>
+                                </group>
+                                <group name="auth">
+                                    <field name="username"/>
+                                    <field name="password" password="True"/>
+                                    <field name="api_key"/>
+                                    <field name="token"/>
+                                </group>
+                            </group>
+                            <group>
+                                <field name="connection_params" widget="text"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Couches" name="layers">
+                            <field name="configured_layers">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="technical_name"/>
+                                    <field name="layer_type"/>
+                                    <field name="data_source"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Statistiques" name="stats">
+                            <group>
+                                <group name="requests">
+                                    <field name="total_requests"/>
+                                    <field name="successful_requests"/>
+                                    <field name="failed_requests"/>
+                                    <field name="success_rate" widget="progressbar"/>
+                                </group>
+                                <group name="errors">
+                                    <field name="last_error" widget="text"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action Connecteurs SIG -->
+    <record id="st_sig_connector_action" model="ir.actions.act_window">
+        <field name="name">Connecteurs SIG</field>
+        <field name="res_model">st.sig.connector</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- ===== COUCHES SIG ===== -->
+    
+    <!-- Vue Liste Couches SIG -->
+    <record id="st_sig_layer_tree_view" model="ir.ui.view">
+        <field name="name">st.sig.layer.tree</field>
+        <field name="model">st.sig.layer</field>
+        <field name="arch" type="xml">
+            <tree string="Couches SIG" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="connector_id"/>
+                <field name="layer_type"/>
+                <field name="data_source"/>
+                <field name="default_visible"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Couche SIG -->
+    <record id="st_sig_layer_form_view" model="ir.ui.view">
+        <field name="name">st.sig.layer.form</field>
+        <field name="model">st.sig.layer</field>
+        <field name="arch" type="xml">
+            <form string="Couche SIG">
+                <sheet>
+                    <group>
+                        <group name="identification">
+                            <field name="name"/>
+                            <field name="technical_name"/>
+                            <field name="connector_id"/>
+                            <field name="layer_type"/>
+                        </group>
+                        <group name="config">
+                            <field name="data_source"/>
+                            <field name="active"/>
+                            <field name="sequence"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Géométrie" name="geometry">
+                            <group>
+                                <group name="geom_config">
+                                    <field name="geometry_type"/>
+                                    <field name="crs"/>
+                                </group>
+                                <group name="display">
+                                    <field name="default_visible"/>
+                                    <field name="min_zoom"/>
+                                    <field name="max_zoom"/>
+                                    <field name="opacity"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Style" name="style">
+                            <group>
+                                <field name="style_config" widget="text"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Données" name="data">
+                            <group>
+                                <field name="filter_domain" widget="text"/>
+                                <field name="attributes_config" widget="text"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Popup" name="popup">
+                            <group>
+                                <field name="popup_template" widget="text"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action Couches SIG -->
+    <record id="st_sig_layer_action" model="ir.actions.act_window">
+        <field name="name">Couches SIG</field>
+        <field name="res_model">st.sig.layer</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- ===== SYSTÈMES EXTERNES ===== -->
+    
+    <!-- Vue Liste Systèmes Externes -->
+    <record id="st_external_system_tree_view" model="ir.ui.view">
+        <field name="name">st.external.system.tree</field>
+        <field name="model">st.external.system</field>
+        <field name="arch" type="xml">
+            <tree string="Systèmes Externes" decoration-success="connection_status == 'connected'" 
+                  decoration-danger="connection_status == 'error'">
+                <field name="name"/>
+                <field name="system_type"/>
+                <field name="base_url"/>
+                <field name="connection_status" widget="badge"/>
+                <field name="sync_enabled"/>
+                <field name="last_sync"/>
+                <field name="success_rate" widget="progressbar"/>
+                <field name="active" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Système Externe -->
+    <record id="st_external_system_form_view" model="ir.ui.view">
+        <field name="name">st.external.system.form</field>
+        <field name="model">st.external.system</field>
+        <field name="arch" type="xml">
+            <form string="Système Externe">
+                <header>
+                    <button name="action_test_connection" type="object" string="Test Connexion" class="btn-primary"/>
+                    <button name="action_synchronize" type="object" string="Synchroniser" class="btn-secondary"/>
+                    <button name="action_generate_webhook_secret" type="object" string="Générer Secret" class="btn-warning"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="%(st_external_data_mapping_action)d" type="action" class="oe_stat_button" icon="fa-exchange">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Mappings</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <group>
+                        <group name="identification">
+                            <field name="name"/>
+                            <field name="system_id"/>
+                            <field name="system_type"/>
+                            <field name="description"/>
+                        </group>
+                        <group name="status">
+                            <field name="active"/>
+                            <field name="connection_status" widget="badge"/>
+                            <field name="last_connection_test"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Connexion" name="connection">
+                            <group>
+                                <group name="urls">
+                                    <field name="base_url"/>
+                                    <field name="api_endpoint"/>
+                                    <field name="timeout_seconds"/>
+                                </group>
+                                <group name="auth">
+                                    <field name="authentication_type"/>
+                                    <field name="username" attrs="{'invisible': [('authentication_type', 'not in', ['basic'])]}"/>
+                                    <field name="password" password="True" attrs="{'invisible': [('authentication_type', 'not in', ['basic'])]}"/>
+                                    <field name="api_key" attrs="{'invisible': [('authentication_type', '!=', 'api_key')]}"/>
+                                    <field name="bearer_token" attrs="{'invisible': [('authentication_type', '!=', 'bearer')]}"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Synchronisation" name="sync">
+                            <group>
+                                <group name="sync_config">
+                                    <field name="sync_enabled"/>
+                                    <field name="sync_direction"/>
+                                    <field name="sync_frequency"/>
+                                </group>
+                                <group name="sync_status">
+                                    <field name="last_sync"/>
+                                    <field name="next_sync"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Webhooks" name="webhooks">
+                            <group>
+                                <group name="webhook_config">
+                                    <field name="webhook_enabled"/>
+                                    <field name="webhook_secret"/>
+                                </group>
+                                <group name="webhook_events">
+                                    <field name="webhook_events" widget="text"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Mappings" name="mappings">
+                            <field name="data_mappings">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="source_field"/>
+                                    <field name="target_model"/>
+                                    <field name="target_field"/>
+                                    <field name="transformation_rule"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                        
+                        <page string="Statistiques" name="stats">
+                            <group>
+                                <group name="requests">
+                                    <field name="total_requests"/>
+                                    <field name="successful_requests"/>
+                                    <field name="failed_requests"/>
+                                    <field name="success_rate" widget="progressbar"/>
+                                </group>
+                                <group name="errors">
+                                    <field name="last_error" widget="text"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Action Systèmes Externes -->
+    <record id="st_external_system_action" model="ir.actions.act_window">
+        <field name="name">Systèmes Externes</field>
+        <field name="res_model">st.external.system</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+    <!-- ===== MAPPINGS DONNÉES ===== -->
+    
+    <!-- Vue Liste Mappings -->
+    <record id="st_external_data_mapping_tree_view" model="ir.ui.view">
+        <field name="name">st.external.data.mapping.tree</field>
+        <field name="model">st.external.data.mapping</field>
+        <field name="arch" type="xml">
+            <tree string="Mappings Données" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="system_id"/>
+                <field name="source_field"/>
+                <field name="target_model"/>
+                <field name="target_field"/>
+                <field name="transformation_rule"/>
+                <field name="required"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action Mappings -->
+    <record id="st_external_data_mapping_action" model="ir.actions.act_window">
+        <field name="name">Mappings Données</field>
+        <field name="res_model">st.external.data.mapping</field>
+        <field name="view_mode">tree</field>
+    </record>
+    
+    <!-- ===== LOGS WEBHOOKS ===== -->
+    
+    <!-- Vue Liste Logs Webhooks -->
+    <record id="st_webhook_log_tree_view" model="ir.ui.view">
+        <field name="name">st.webhook.log.tree</field>
+        <field name="model">st.webhook.log</field>
+        <field name="arch" type="xml">
+            <tree string="Logs Webhooks" default_order="timestamp desc" 
+                  decoration-success="status == 'success'" decoration-danger="status == 'error'">
+                <field name="timestamp"/>
+                <field name="webhook_type"/>
+                <field name="system_id"/>
+                <field name="source_ip"/>
+                <field name="status" widget="badge"/>
+                <field name="processing_time"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action Logs Webhooks -->
+    <record id="st_webhook_log_action" model="ir.actions.act_window">
+        <field name="name">Logs Webhooks</field>
+        <field name="res_model">st.webhook.log</field>
+        <field name="view_mode">tree</field>
+    </record>
+    
+    <!-- ===== MENUS INTÉGRATIONS ===== -->
+    
+    <!-- Menu Principal Intégrations -->
+    <menuitem id="menu_st_integrations"
+              name="Intégrations"
+              parent="st_main_menu"
+              sequence="60"/>
+    
+    <!-- Sous-menu Mobile -->
+    <menuitem id="menu_st_mobile"
+              name="Mobile"
+              parent="menu_st_integrations"
+              sequence="10"/>
+    
+    <menuitem id="menu_st_mobile_devices"
+              name="Appareils"
+              parent="menu_st_mobile"
+              action="st_mobile_device_action"
+              sequence="10"/>
+    
+    <menuitem id="menu_st_mobile_activities"
+              name="Activités"
+              parent="menu_st_mobile"
+              action="st_mobile_activity_action"
+              sequence="20"/>
+    
+    <!-- Sous-menu SIG -->
+    <menuitem id="menu_st_sig"
+              name="SIG"
+              parent="menu_st_integrations"
+              sequence="20"/>
+    
+    <menuitem id="menu_st_sig_connectors"
+              name="Connecteurs"
+              parent="menu_st_sig"
+              action="st_sig_connector_action"
+              sequence="10"/>
+    
+    <menuitem id="menu_st_sig_layers"
+              name="Couches"
+              parent="menu_st_sig"
+              action="st_sig_layer_action"
+              sequence="20"/>
+    
+    <!-- Sous-menu Systèmes Externes -->
+    <menuitem id="menu_st_external"
+              name="Systèmes Externes"
+              parent="menu_st_integrations"
+              sequence="30"/>
+    
+    <menuitem id="menu_st_external_systems"
+              name="Systèmes"
+              parent="menu_st_external"
+              action="st_external_system_action"
+              sequence="10"/>
+    
+    <menuitem id="menu_st_external_mappings"
+              name="Mappings"
+              parent="menu_st_external"
+              action="st_external_data_mapping_action"
+              sequence="20"/>
+    
+    <!-- Sous-menu Webhooks -->
+    <menuitem id="menu_st_webhooks"
+              name="Webhooks"
+              parent="menu_st_integrations"
+              sequence="40"/>
+    
+    <menuitem id="menu_st_webhook_logs"
+              name="Logs"
+              parent="menu_st_webhooks"
+              action="st_webhook_log_action"
+              sequence="10"/>
+    
+</odoo>

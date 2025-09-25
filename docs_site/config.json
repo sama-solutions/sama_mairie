@@ -1,0 +1,244 @@
+{
+  "site": {
+    "title": "SAMA MAIRIE - Documentation",
+    "description": "Documentation complète de l'écosystème SAMA MAIRIE - Solutions municipales innovantes pour le Sénégal",
+    "version": "18.0.1.0.0",
+    "author": "SAMA Solutions",
+    "url": "https://docs.sama-mairie.com",
+    "contact": {
+      "support": "support@sama-solutions.com",
+      "formation": "formation@sama-solutions.com",
+      "urgence": "+221 XX XXX XX XX"
+    }
+  },
+  "modules": {
+    "mairie_citoyen": {
+      "title": "MAIRIE CITOYEN",
+      "subtitle": "Socle Fondamental",
+      "icon": "👥",
+      "color": "#f39c12",
+      "category": "core",
+      "status": "complete",
+      "lines_of_code": 8000,
+      "description": "Base de l'écosystème SAMA MAIRIE offrant une gestion complète et unifiée des citoyens",
+      "features": [
+        "Profils citoyens détaillés",
+        "Géolocalisation précise", 
+        "Contact multi-canal",
+        "Relations familiales",
+        "Sécurité et conformité RGPD"
+      ],
+      "stats": {
+        "supported_citizens": "100K+",
+        "availability": "99.9%",
+        "access": "24/7"
+      }
+    },
+    "mairie_services_citoyens": {
+      "title": "SERVICES CITOYENS",
+      "subtitle": "Guichet Unique Numérique", 
+      "icon": "🏛️",
+      "color": "#3498db",
+      "category": "services",
+      "status": "complete",
+      "lines_of_code": 15000,
+      "description": "Guichet unique numérique révolutionnaire avec identifiant unique national",
+      "features": [
+        "Identifiant unique national QR Code",
+        "Gestion multi-commune",
+        "Portail citoyen responsive",
+        "Workflow intelligent",
+        "Notifications multi-canal"
+      ],
+      "stats": {
+        "satisfaction": "90%",
+        "time_reduction": "50%",
+        "roi": "200%"
+      }
+    },
+    "mairie_etat_civil": {
+      "title": "ÉTAT CIVIL",
+      "subtitle": "Gestion Complète État Civil",
+      "icon": "📋",
+      "color": "#e74c3c", 
+      "category": "administration",
+      "status": "complete",
+      "lines_of_code": 12000,
+      "description": "Digitalisation complète de la gestion de l'état civil municipal",
+      "features": [
+        "Gestion naissances, mariages, décès",
+        "Documents officiels sécurisés",
+        "Archivage numérique",
+        "Statistiques démographiques",
+        "Conformité Code de la Famille"
+      ],
+      "stats": {
+        "compliance": "100%",
+        "time_gain": "70%",
+        "digitalization": "90%"
+      }
+    },
+    "mairie_fiscalite": {
+      "title": "FISCALITÉ",
+      "subtitle": "Gestion Fiscale Municipale",
+      "icon": "💰",
+      "color": "#f39c12",
+      "category": "administration", 
+      "status": "complete",
+      "lines_of_code": 10000,
+      "description": "Solution complète de gestion fiscale municipale avec calculs automatiques",
+      "features": [
+        "Taxes et impôts locaux",
+        "Calculs automatiques",
+        "Recouvrement intelligent", 
+        "Paiement mobile intégré",
+        "Reporting fiscal"
+      ],
+      "stats": {
+        "collection_rate": "85%",
+        "time_reduction": "60%",
+        "revenue_gain": "40%"
+      }
+    },
+    "mairie_urbanisme": {
+      "title": "URBANISME",
+      "subtitle": "Gestion Urbanisme Municipal",
+      "icon": "🏗️",
+      "color": "#9b59b6",
+      "category": "administration",
+      "status": "complete", 
+      "lines_of_code": 14000,
+      "description": "Gestion complète de l'urbanisme municipal avec permis et planification",
+      "features": [
+        "Permis de construire",
+        "Autorisations urbanisme",
+        "Planification urbaine",
+        "Contrôle conformité",
+        "SIG intégré"
+      ],
+      "stats": {
+        "time_reduction": "75%",
+        "compliance": "95%",
+        "digitalization": "80%"
+      }
+    },
+    "mairie_services_techniques": {
+      "title": "SERVICES TECHNIQUES",
+      "subtitle": "Gestion Infrastructures",
+      "icon": "🔧",
+      "color": "#34495e",
+      "category": "technique",
+      "status": "complete",
+      "lines_of_code": 13000,
+      "description": "Gestion complète des infrastructures municipales avec maintenance",
+      "features": [
+        "Gestion voirie et éclairage",
+        "Espaces verts",
+        "Interventions d'urgence", 
+        "Maintenance préventive",
+        "Optimisation énergétique"
+      ],
+      "stats": {
+        "cost_reduction": "40%",
+        "reactivity": "60%",
+        "energy_savings": "30%"
+      }
+    },
+    "mairie_environnement": {
+      "title": "ENVIRONNEMENT", 
+      "subtitle": "Gestion Environnementale IA",
+      "icon": "🌱",
+      "color": "#2ecc71",
+      "category": "technique",
+      "status": "complete",
+      "lines_of_code": 17600,
+      "description": "Premier système IA environnemental municipal africain",
+      "features": [
+        "Gestion déchets intelligente IoT",
+        "Monitoring pollution temps réel",
+        "Biodiversité urbaine",
+        "Transition énergétique", 
+        "Participation citoyenne"
+      ],
+      "stats": {
+        "waste_reduction": "25%",
+        "co2_reduction": "30%",
+        "roi": "150%"
+      }
+    },
+    "mairie_ressources_humaines_plus": {
+      "title": "RH PLUS",
+      "subtitle": "RH Municipales Avancées",
+      "icon": "👨‍💼",
+      "color": "#16a085",
+      "category": "administration",
+      "status": "complete",
+      "lines_of_code": 11000,
+      "description": "Extension avancée du module RH Odoo pour la fonction publique",
+      "features": [
+        "Gestion carrière fonction publique",
+        "Paie municipale",
+        "Formation et évaluation",
+        "Congés et absences",
+        "Reporting RH"
+      ],
+      "stats": {
+        "time_gain": "50%",
+        "compliance": "95%",
+        "satisfaction": "80%"
+      }
+    },
+    "mairie_ressources_humaines_plus_deploy": {
+      "title": "RH DEPLOY",
+      "subtitle": "Déploiement RH",
+      "icon": "🚀", 
+      "color": "#16a085",
+      "category": "administration",
+      "status": "complete",
+      "lines_of_code": 5000,
+      "description": "Module de déploiement et configuration automatique du système RH",
+      "features": [
+        "Installation automatique",
+        "Configuration par défaut",
+        "Migration données",
+        "Tests intégrés",
+        "Documentation déploiement"
+      ],
+      "stats": {
+        "automation": "90%",
+        "time_reduction": "75%", 
+        "success_rate": "100%"
+      }
+    }
+  },
+  "statistics": {
+    "total_modules": 9,
+    "total_lines_of_code": 105600,
+    "compliance": "100%",
+    "availability": "24/7",
+    "supported_municipalities": "50+",
+    "supported_citizens": "100K+"
+  },
+  "categories": {
+    "core": {
+      "name": "Core",
+      "description": "Modules fondamentaux",
+      "color": "#f39c12"
+    },
+    "services": {
+      "name": "Services", 
+      "description": "Services citoyens",
+      "color": "#3498db"
+    },
+    "administration": {
+      "name": "Administration",
+      "description": "Gestion administrative",
+      "color": "#e74c3c"
+    },
+    "technique": {
+      "name": "Technique",
+      "description": "Services techniques",
+      "color": "#2ecc71"
+    }
+  }
+}

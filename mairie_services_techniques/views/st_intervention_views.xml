@@ -1,0 +1,415 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- ===== VUES INTERVENTION PRINCIPALE ===== -->
+    
+    <!-- Vue Liste Interventions -->
+    <record id="st_intervention_tree_view" model="ir.ui.view">
+        <field name="name">st.intervention.tree</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <tree string="Interventions" decoration-danger="priorite_municipale in ('urgente', 'critique')" 
+                  decoration-warning="state == 'en_cours'" decoration-success="state == 'terminee'"
+                  decoration-muted="state == 'annulee'">
+                <field name="numero_intervention"/>
+                <field name="name"/>
+                <field name="domaine_technique"/>
+                <field name="type_intervention"/>
+                <field name="priorite_municipale" widget="badge"/>
+                <field name="commune_id"/>
+                <field name="quartier_id"/>
+                <field name="equipe_chef_id"/>
+                <field name="date_planifiee"/>
+                <field name="duree_prevue_heures" widget="float_time"/>
+                <field name="cout_total" widget="monetary"/>
+                <field name="state" widget="badge" 
+                       decoration-danger="state == 'annulee'"
+                       decoration-warning="state in ('draft', 'planifie')"
+                       decoration-info="state == 'en_cours'"
+                       decoration-success="state in ('terminee', 'validee')"/>
+                <field name="note_globale" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Intervention -->
+    <record id="st_intervention_form_view" model="ir.ui.view">
+        <field name="name">st.intervention.form</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <form string="Intervention">
+                <header>
+                    <button name="action_planifier" type="object" string="Planifier" 
+                            class="btn-primary" states="draft"/>
+                    <button name="action_commencer" type="object" string="Commencer" 
+                            class="btn-primary" states="planifie"/>
+                    <button name="action_terminer" type="object" string="Terminer" 
+                            class="btn-primary" states="en_cours"/>
+                    <button name="action_valider" type="object" string="Valider" 
+                            class="btn-success" states="terminee"/>
+                    <button name="action_suspendre" type="object" string="Suspendre" 
+                            class="btn-warning" states="planifie,en_cours"/>
+                    <button name="action_annuler" type="object" string="Annuler" 
+                            class="btn-danger" states="draft,planifie,en_cours"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,planifie,en_cours,terminee,validee"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_photos" type="object" class="oe_stat_button" icon="fa-camera">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Photos</span>
+                            </div>
+                        </button>
+                        <button name="action_view_documents" type="object" class="oe_stat_button" icon="fa-file">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Documents</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="numero_intervention" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="name" placeholder="Titre de l'intervention"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group name="classification">
+                            <field name="type_intervention"/>
+                            <field name="domaine_technique"/>
+                            <field name="sous_domaine"/>
+                            <field name="priorite_municipale" widget="radio"/>
+                            <field name="niveau_complexite"/>
+                        </group>
+                        <group name="localisation">
+                            <field name="commune_id"/>
+                            <field name="quartier_id" domain="[('commune_id', '=', commune_id)]"/>
+                            <field name="adresse_intervention"/>
+                            <field name="coordonnees_gps" widget="gps_coordinates"/>
+                            <field name="distance_base_km" widget="float" digits="[16,2]"/>
+                            <field name="acces_site"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Description" name="description">
+                            <group>
+                                <field name="description" nolabel="1" placeholder="Description détaillée du problème ou de l'intervention à réaliser"/>
+                            </group>
+                            <group string="Relations Infrastructure" name="relations_infrastructure">
+                                <field name="voie_concernee_id" attrs="{'invisible': [('domaine_technique', '!=', 'voirie')]}"/>
+                                <field name="point_lumineux_id" attrs="{'invisible': [('domaine_technique', '!=', 'voirie')]}"/>
+                                <field name="zone_collecte_id" attrs="{'invisible': [('domaine_technique', '!=', 'dechets')]}"/>
+                                <field name="espace_vert_id" attrs="{'invisible': [('domaine_technique', '!=', 'espaces_verts')]}"/>
+                                <field name="panneau_signalisation_id" attrs="{'invisible': [('domaine_technique', '!=', 'signalisation')]}"/>
+                                <field name="equipement_concerne_id"/>
+                                <field name="projet_id"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Planification" name="planification">
+                            <group>
+                                <group name="dates">
+                                    <field name="date_creation" readonly="1"/>
+                                    <field name="date_planifiee"/>
+                                    <field name="date_debut_reelle" readonly="1"/>
+                                    <field name="date_fin_reelle" readonly="1"/>
+                                </group>
+                                <group name="durees">
+                                    <field name="duree_prevue_heures" widget="float_time"/>
+                                    <field name="duree_reelle_heures" widget="float_time" readonly="1"/>
+                                    <field name="ecart_duree_heures" widget="float_time" readonly="1"/>
+                                    <field name="delai_planification_heures" widget="float_time" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Contraintes Climatiques" name="climat">
+                                <field name="periode_optimale"/>
+                                <field name="impact_meteo"/>
+                                <field name="contraintes_climatiques" placeholder="Contraintes liées au climat sénégalais"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Équipe &amp; Ressources" name="equipe">
+                            <group>
+                                <group name="equipe">
+                                    <field name="equipe_chef_id" domain="[('department_id.name', 'ilike', 'technique')]"/>
+                                    <field name="nb_agents_requis"/>
+                                    <field name="nb_agents_assignes" readonly="1"/>
+                                    <field name="competences_requises" placeholder="Compétences techniques nécessaires"/>
+                                </group>
+                                <group name="materiel">
+                                    <field name="vehicule_id" domain="[('fleet_is_municipal', '=', True)]"/>
+                                    <field name="materiel_requis" placeholder="Liste du matériel nécessaire"/>
+                                    <field name="outils_speciaux" placeholder="Outils spécialisés requis"/>
+                                </group>
+                            </group>
+                            <field name="agents_ids" widget="many2many_tags" 
+                                   domain="[('department_id.name', 'ilike', 'technique')]"/>
+                            <field name="equipements_ids" widget="many2many_tags" 
+                                   domain="[('maint_is_municipal', '=', True)]"/>
+                        </page>
+                        
+                        <page string="Coûts &amp; Budget" name="couts">
+                            <group>
+                                <group name="couts_detail">
+                                    <field name="cout_main_oeuvre" widget="monetary"/>
+                                    <field name="cout_materiel" widget="monetary"/>
+                                    <field name="cout_transport" widget="monetary"/>
+                                    <field name="cout_equipement" widget="monetary"/>
+                                    <field name="cout_sous_traitance" widget="monetary"/>
+                                </group>
+                                <group name="budget">
+                                    <field name="cout_total" widget="monetary" readonly="1"/>
+                                    <field name="budget_alloue" widget="monetary"/>
+                                    <field name="ecart_budgetaire" widget="monetary" readonly="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Résultats &amp; Qualité" name="resultats">
+                            <group>
+                                <group name="execution">
+                                    <field name="intervention_reussie"/>
+                                    <field name="qualite_execution"/>
+                                    <field name="taux_completion" widget="progressbar"/>
+                                    <field name="satisfaction_citoyen" widget="radio"/>
+                                    <field name="note_globale" widget="progressbar" readonly="1"/>
+                                </group>
+                                <group name="controle">
+                                    <field name="controle_qualite"/>
+                                    <field name="date_controle_qualite"/>
+                                    <field name="controleur_qualite_id"/>
+                                    <field name="date_validation" readonly="1"/>
+                                    <field name="validateur_id" readonly="1"/>
+                                </group>
+                            </group>
+                            <group string="Documentation" name="documentation">
+                                <field name="compte_rendu" placeholder="Compte-rendu détaillé de l'intervention"/>
+                                <field name="problemes_rencontres" placeholder="Difficultés rencontrées"/>
+                                <field name="recommandations" placeholder="Recommandations pour éviter la récurrence"/>
+                                <field name="actions_correctives" placeholder="Actions correctives à mettre en place"/>
+                            </group>
+                        </page>
+                        
+                        <page string="SAMA Mairie" name="sama_mairie">
+                            <group>
+                                <field name="signalement_id"/>
+                                <field name="citoyen_demandeur_id" readonly="1"/>
+                                <field name="reference_externe"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban Interventions -->
+    <record id="st_intervention_kanban_view" model="ir.ui.view">
+        <field name="name">st.intervention.kanban</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="numero_intervention"/>
+                <field name="name"/>
+                <field name="domaine_technique"/>
+                <field name="priorite_municipale"/>
+                <field name="equipe_chef_id"/>
+                <field name="date_planifiee"/>
+                <field name="cout_total"/>
+                <field name="state"/>
+                <field name="note_globale"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="numero_intervention"/>
+                                    </strong>
+                                    <br/>
+                                    <span class="o_kanban_record_subtitle">
+                                        <field name="name"/>
+                                    </span>
+                                </div>
+                                <div class="o_kanban_manage_button_section">
+                                    <a class="o_kanban_manage_toggle_button" href="#">
+                                        <i class="fa fa-ellipsis-v" role="img" aria-label="Manage" title="Manage"/>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div class="o_kanban_tags_section">
+                                    <span class="badge badge-pill" t-attf-class="badge-#{record.priorite_municipale.raw_value == 'critique' and 'danger' or record.priorite_municipale.raw_value == 'urgente' and 'warning' or 'info'}">
+                                        <field name="priorite_municipale"/>
+                                    </span>
+                                    <span class="badge badge-secondary">
+                                        <field name="domaine_technique"/>
+                                    </span>
+                                </div>
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <field name="equipe_chef_id" widget="many2one_avatar_user"/>
+                                        <span class="o_kanban_record_subtitle">
+                                            <field name="date_planifiee" widget="date"/>
+                                        </span>
+                                    </div>
+                                    <div class="oe_kanban_bottom_right">
+                                        <field name="cout_total" widget="monetary"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue Calendrier Interventions -->
+    <record id="st_intervention_calendar_view" model="ir.ui.view">
+        <field name="name">st.intervention.calendar</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <calendar string="Planning Interventions" 
+                      date_start="date_planifiee" 
+                      date_stop="date_fin_reelle"
+                      color="priorite_municipale"
+                      quick_add="False"
+                      event_open_popup="True">
+                <field name="name"/>
+                <field name="domaine_technique"/>
+                <field name="equipe_chef_id"/>
+                <field name="commune_id"/>
+                <field name="priorite_municipale"/>
+            </calendar>
+        </field>
+    </record>
+    
+    <!-- Vue Graphique Interventions -->
+    <record id="st_intervention_graph_view" model="ir.ui.view">
+        <field name="name">st.intervention.graph</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <graph string="Analyse Interventions" type="bar">
+                <field name="domaine_technique" type="row"/>
+                <field name="priorite_municipale" type="col"/>
+                <field name="cout_total" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Vue Pivot Interventions -->
+    <record id="st_intervention_pivot_view" model="ir.ui.view">
+        <field name="name">st.intervention.pivot</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse Croisée Interventions">
+                <field name="domaine_technique" type="row"/>
+                <field name="commune_id" type="row"/>
+                <field name="date_creation" interval="month" type="col"/>
+                <field name="cout_total" type="measure"/>
+                <field name="duree_reelle_heures" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- Vue Recherche Interventions -->
+    <record id="st_intervention_search_view" model="ir.ui.view">
+        <field name="name">st.intervention.search</field>
+        <field name="model">st.intervention</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Interventions">
+                <field name="numero_intervention"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="equipe_chef_id"/>
+                <field name="commune_id"/>
+                <field name="quartier_id"/>
+                <field name="adresse_intervention"/>
+                
+                <filter name="mes_interventions" string="Mes Interventions" 
+                        domain="['|', ('equipe_chef_id.user_id', '=', uid), ('agents_ids.user_id', '=', uid)]"/>
+                <filter name="en_cours" string="En Cours" 
+                        domain="[('state', '=', 'en_cours')]"/>
+                <filter name="urgentes" string="Urgentes" 
+                        domain="[('priorite_municipale', 'in', ['urgente', 'critique'])]"/>
+                <filter name="retard" string="En Retard" 
+                        domain="[('date_planifiee', '&lt;', context_today()), ('state', 'in', ['planifie', 'en_cours'])]"/>
+                <filter name="cette_semaine" string="Cette Semaine" 
+                        domain="[('date_planifiee', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')), ('date_planifiee', '&lt;', (context_today() + datetime.timedelta(days=7-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                
+                <separator/>
+                <filter name="voirie" string="Voirie" 
+                        domain="[('domaine_technique', '=', 'voirie')]"/>
+                <filter name="dechets" string="Déchets" 
+                        domain="[('domaine_technique', '=', 'dechets')]"/>
+                <filter name="espaces_verts" string="Espaces Verts" 
+                        domain="[('domaine_technique', '=', 'espaces_verts')]"/>
+                <filter name="signalisation" string="Signalisation" 
+                        domain="[('domaine_technique', '=', 'signalisation')]"/>
+                
+                <group expand="0" string="Grouper par">
+                    <filter name="group_domaine" string="Domaine" context="{'group_by': 'domaine_technique'}"/>
+                    <filter name="group_priorite" string="Priorité" context="{'group_by': 'priorite_municipale'}"/>
+                    <filter name="group_state" string="État" context="{'group_by': 'state'}"/>
+                    <filter name="group_commune" string="Commune" context="{'group_by': 'commune_id'}"/>
+                    <filter name="group_chef" string="Chef Équipe" context="{'group_by': 'equipe_chef_id'}"/>
+                    <filter name="group_date" string="Date Planifiée" context="{'group_by': 'date_planifiee:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action Interventions -->
+    <record id="st_intervention_action" model="ir.actions.act_window">
+        <field name="name">Interventions</field>
+        <field name="res_model">st.intervention</field>
+        <field name="view_mode">kanban,tree,form,calendar,graph,pivot</field>
+        <field name="search_view_id" ref="st_intervention_search_view"/>
+        <field name="context">{
+            'search_default_en_cours': 1,
+            'search_default_group_state': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle intervention
+            </p>
+            <p>
+                Gérez toutes vos interventions techniques municipales depuis cette interface.
+                Planifiez, suivez et validez les interventions de vos équipes terrain.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Action Interventions Urgentes -->
+    <record id="st_intervention_urgente_action" model="ir.actions.act_window">
+        <field name="name">Interventions Urgentes</field>
+        <field name="res_model">st.intervention</field>
+        <field name="view_mode">tree,kanban,form</field>
+        <field name="domain">[('priorite_municipale', 'in', ['urgente', 'critique']), ('state', 'in', ['draft', 'planifie', 'en_cours'])]</field>
+        <field name="context">{'search_default_urgentes': 1}</field>
+    </record>
+    
+    <!-- Action Planning Interventions -->
+    <record id="st_intervention_planning_action" model="ir.actions.act_window">
+        <field name="name">Planning Interventions</field>
+        <field name="res_model">st.intervention</field>
+        <field name="view_mode">calendar,kanban,tree,form</field>
+        <field name="domain">[('state', 'in', ['planifie', 'en_cours'])]</field>
+        <field name="context">{'search_default_cette_semaine': 1}</field>
+    </record>
+    
+</odoo>

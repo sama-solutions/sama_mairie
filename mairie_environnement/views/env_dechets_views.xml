@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vues Gestion Déchets -->
+    
+    <!-- Vue Liste Gestion Déchets -->
+    <record id="view_env_gestion_dechets_tree" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.tree</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <tree string="Gestion Déchets" decoration-danger="alerte_collecte" 
+                  decoration-warning="state=='retard'" decoration-success="state=='terminee'">
+                <field name="name"/>
+                <field name="type_dechet"/>
+                <field name="zone_collecte_id"/>
+                <field name="date_collecte"/>
+                <field name="tonnage_collecte"/>
+                <field name="taux_recyclage" widget="percentage"/>
+                <field name="niveau_remplissage" widget="percentage"/>
+                <field name="alerte_collecte" widget="boolean_toggle"/>
+                <field name="state" widget="badge" 
+                       decoration-success="state=='terminee'"
+                       decoration-warning="state=='en_cours'"
+                       decoration-danger="state=='retard'"/>
+                <field name="priority" widget="priority"/>
+                <field name="cout_unitaire" widget="monetary"/>
+                <field name="score_efficacite" widget="progressbar"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Formulaire Gestion Déchets -->
+    <record id="view_env_gestion_dechets_form" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.form</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <form string="Gestion Déchets">
+                <header>
+                    <button name="action_demarrer_collecte" type="object" 
+                            string="Démarrer Collecte" class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'planifie')]}"/>
+                    <button name="action_terminer_collecte" type="object" 
+                            string="Terminer Collecte" class="btn-success"
+                            attrs="{'invisible': [('state', 'not in', ['en_cours', 'collecte'])]}"/>
+                    <button name="optimiser_tournee_ia" type="object" 
+                            string="Optimiser IA" class="btn-info"/>
+                    <button name="generer_alerte_collecte" type="object" 
+                            string="Générer Alerte" class="btn-warning"
+                            attrs="{'invisible': [('alerte_collecte', '=', False)]}"/>
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="planifie,en_cours,collecte,terminee"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_interventions" type="object" 
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="nb_interventions" widget="statinfo" 
+                                   string="Interventions"/>
+                        </button>
+                        <button name="action_view_conteneurs" type="object" 
+                                class="oe_stat_button" icon="fa-trash">
+                            <field name="nb_conteneurs" widget="statinfo" 
+                                   string="Conteneurs"/>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h3>
+                            <field name="type_dechet" widget="selection"/>
+                        </h3>
+                    </div>
+                    
+                    <!-- Alertes -->
+                    <div class="alert alert-danger" role="alert" 
+                         attrs="{'invisible': [('alerte_collecte', '=', False)]}">
+                        <strong>⚠️ ALERTE COLLECTE!</strong> 
+                        Niveau remplissage: <field name="niveau_remplissage"/>% 
+                        (Seuil: <field name="seuil_alerte"/>%)
+                    </div>
+                    
+                    <notebook>
+                        <!-- Onglet Principal -->
+                        <page string="Informations Générales" name="general">
+                            <group>
+                                <group string="Identification">
+                                    <field name="commune_id"/>
+                                    <field name="zone_collecte_id"/>
+                                    <field name="sous_type"/>
+                                    <field name="priority" widget="priority"/>
+                                </group>
+                                <group string="Planification">
+                                    <field name="frequence_collecte"/>
+                                    <field name="date_collecte"/>
+                                    <field name="date_prochaine_collecte" readonly="1"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group string="Localisation">
+                                    <field name="coordonnees_gps"/>
+                                    <field name="latitude" readonly="1"/>
+                                    <field name="longitude" readonly="1"/>
+                                    <field name="adresse"/>
+                                    <field name="quartier"/>
+                                </group>
+                                <group string="Monitoring IoT">
+                                    <field name="capteur_niveau_id"/>
+                                    <field name="niveau_remplissage" widget="percentage"/>
+                                    <field name="seuil_alerte"/>
+                                    <field name="alerte_collecte" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Quantités -->
+                        <page string="Quantités et Valorisation" name="quantities">
+                            <group>
+                                <group string="Tonnages">
+                                    <field name="tonnage_collecte"/>
+                                    <field name="tonnage_recycle"/>
+                                    <field name="tonnage_composte"/>
+                                    <field name="tonnage_valorise" readonly="1"/>
+                                </group>
+                                <group string="Taux et Performance">
+                                    <field name="taux_recyclage" widget="percentage" readonly="1"/>
+                                    <field name="taux_valorisation" widget="percentage" readonly="1"/>
+                                    <field name="score_efficacite" widget="progressbar"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group string="Valorisation Économique">
+                                    <field name="prix_unitaire_recyclage"/>
+                                    <field name="revenus_valorisation"/>
+                                </group>
+                                <group string="Coûts">
+                                    <field name="cout_collecte"/>
+                                    <field name="cout_transport"/>
+                                    <field name="cout_traitement"/>
+                                    <field name="cout_unitaire" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Environnement -->
+                        <page string="Impact Environnemental" name="environment">
+                            <group>
+                                <group string="Empreinte Carbone">
+                                    <field name="empreinte_carbone"/>
+                                    <field name="distance_parcourue"/>
+                                    <field name="consommation_carburant"/>
+                                </group>
+                                <group string="Conditions">
+                                    <field name="conditions_meteo"/>
+                                    <field name="temperature"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Optimisation IA">
+                                <field name="optimisation_ia" widget="text"/>
+                                <field name="prediction_remplissage"/>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Opérations -->
+                        <page string="Opérations" name="operations">
+                            <group>
+                                <group string="Équipe et Véhicule">
+                                    <field name="vehicule_id"/>
+                                    <field name="equipe_ids" widget="many2many_tags"/>
+                                </group>
+                                <group string="Intervention ST">
+                                    <field name="intervention_st_id"/>
+                                </group>
+                            </group>
+                            
+                            <group string="Conteneurs">
+                                <field name="conteneur_ids" nolabel="1">
+                                    <tree editable="bottom">
+                                        <field name="name"/>
+                                        <field name="type_conteneur"/>
+                                        <field name="capacite"/>
+                                        <field name="niveau_actuel" widget="percentage"/>
+                                        <field name="state" widget="badge"/>
+                                        <field name="coordonnees_gps"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+                        
+                        <!-- Onglet Qualité -->
+                        <page string="Qualité et Conformité" name="quality">
+                            <group>
+                                <group string="Conformité">
+                                    <field name="conforme_reglementation" widget="boolean_toggle"/>
+                                    <field name="certificat_traitement" filename="certificat_filename"/>
+                                    <field name="certificat_filename" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban Gestion Déchets -->
+    <record id="view_env_gestion_dechets_kanban" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.kanban</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="type_dechet"/>
+                <field name="niveau_remplissage"/>
+                <field name="alerte_collecte"/>
+                <field name="priority"/>
+                <field name="state"/>
+                <field name="score_efficacite"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <small class="o_kanban_record_subtitle text-muted">
+                                        <field name="type_dechet"/>
+                                    </small>
+                                </div>
+                                <div class="o_kanban_record_top_right">
+                                    <field name="priority" widget="priority"/>
+                                </div>
+                            </div>
+                            
+                            <div class="o_kanban_record_body">
+                                <div class="row">
+                                    <div class="col-6">
+                                        <span class="fa fa-map-marker"/> 
+                                        <field name="zone_collecte_id"/>
+                                    </div>
+                                    <div class="col-6">
+                                        <span class="fa fa-calendar"/> 
+                                        <field name="date_collecte"/>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-2">
+                                    <div class="col-12">
+                                        <div class="progress" style="height: 10px;">
+                                            <div class="progress-bar" 
+                                                 t-att-style="'width: ' + record.niveau_remplissage.raw_value + '%'"
+                                                 t-att-class="record.alerte_collecte.raw_value ? 'bg-danger' : 'bg-success'">
+                                            </div>
+                                        </div>
+                                        <small>Remplissage: <field name="niveau_remplissage"/>%</small>
+                                    </div>
+                                </div>
+                                
+                                <div class="row mt-2" t-if="record.alerte_collecte.raw_value">
+                                    <div class="col-12">
+                                        <span class="badge badge-danger">
+                                            <i class="fa fa-exclamation-triangle"/> ALERTE COLLECTE
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <span class="fa fa-star"/> Score: 
+                                    <field name="score_efficacite"/>/10
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="state" widget="label_selection" 
+                                           options="{'classes': {'planifie': 'default', 'en_cours': 'warning', 'terminee': 'success', 'retard': 'danger'}}"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue Calendrier Gestion Déchets -->
+    <record id="view_env_gestion_dechets_calendar" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.calendar</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <calendar string="Planification Collecte Déchets" 
+                      date_start="date_collecte" 
+                      color="type_dechet"
+                      quick_add="False"
+                      event_open_popup="True">
+                <field name="name"/>
+                <field name="type_dechet"/>
+                <field name="zone_collecte_id"/>
+                <field name="tonnage_collecte"/>
+                <field name="state"/>
+                <field name="alerte_collecte"/>
+            </calendar>
+        </field>
+    </record>
+    
+    <!-- Vue Graphique Gestion Déchets -->
+    <record id="view_env_gestion_dechets_graph" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.graph</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <graph string="Statistiques Déchets" type="bar">
+                <field name="type_dechet" type="row"/>
+                <field name="tonnage_collecte" type="measure"/>
+                <field name="tonnage_recycle" type="measure"/>
+                <field name="cout_collecte" type="measure"/>
+            </graph>
+        </field>
+    </record>
+    
+    <!-- Vue Pivot Gestion Déchets -->
+    <record id="view_env_gestion_dechets_pivot" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.pivot</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <pivot string="Analyse Déchets">
+                <field name="type_dechet" type="row"/>
+                <field name="date_collecte" interval="month" type="col"/>
+                <field name="tonnage_collecte" type="measure"/>
+                <field name="taux_recyclage" type="measure"/>
+                <field name="cout_unitaire" type="measure"/>
+                <field name="empreinte_carbone" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+    
+    <!-- Vue Recherche Gestion Déchets -->
+    <record id="view_env_gestion_dechets_search" model="ir.ui.view">
+        <field name="name">env.gestion.dechets.search</field>
+        <field name="model">env.gestion.dechets</field>
+        <field name="arch" type="xml">
+            <search string="Recherche Gestion Déchets">
+                <field name="name" string="Référence"/>
+                <field name="type_dechet"/>
+                <field name="zone_collecte_id"/>
+                <field name="adresse"/>
+                <field name="quartier"/>
+                
+                <filter name="alerte_collecte" string="Alertes Collecte" 
+                        domain="[('alerte_collecte', '=', True)]"/>
+                <filter name="planifie" string="Planifiées" 
+                        domain="[('state', '=', 'planifie')]"/>
+                <filter name="en_cours" string="En Cours" 
+                        domain="[('state', '=', 'en_cours')]"/>
+                <filter name="retard" string="En Retard" 
+                        domain="[('state', '=', 'retard')]"/>
+                <filter name="terminee" string="Terminées" 
+                        domain="[('state', '=', 'terminee')]"/>
+                
+                <separator/>
+                <filter name="menagers" string="Ménagers" 
+                        domain="[('type_dechet', '=', 'menagers')]"/>
+                <filter name="recyclables" string="Recyclables" 
+                        domain="[('type_dechet', '=', 'recyclables')]"/>
+                <filter name="organiques" string="Organiques" 
+                        domain="[('type_dechet', '=', 'organiques')]"/>
+                
+                <separator/>
+                <filter name="aujourd_hui" string="Aujourd'hui" 
+                        domain="[('date_collecte', '=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="cette_semaine" string="Cette Semaine" 
+                        domain="[('date_collecte', '&gt;=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')),
+                                ('date_collecte', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))]"/>
+                
+                <group expand="0" string="Grouper par">
+                    <filter name="group_type_dechet" string="Type Déchet" 
+                            context="{'group_by': 'type_dechet'}"/>
+                    <filter name="group_zone" string="Zone Collecte" 
+                            context="{'group_by': 'zone_collecte_id'}"/>
+                    <filter name="group_state" string="État" 
+                            context="{'group_by': 'state'}"/>
+                    <filter name="group_date" string="Date Collecte" 
+                            context="{'group_by': 'date_collecte:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action Gestion Déchets -->
+    <record id="action_env_gestion_dechets" model="ir.actions.act_window">
+        <field name="name">Gestion Déchets</field>
+        <field name="res_model">env.gestion.dechets</field>
+        <field name="view_mode">kanban,tree,form,calendar,graph,pivot</field>
+        <field name="search_view_id" ref="view_env_gestion_dechets_search"/>
+        <field name="context">{
+            'search_default_alerte_collecte': 1,
+            'search_default_planifie': 1
+        }</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle gestion de déchets
+            </p>
+            <p>
+                Gérez la collecte intelligente des déchets avec monitoring IoT,
+                optimisation IA des tournées et suivi de la valorisation.
+            </p>
+        </field>
+    </record>
+    
+    <!-- Vues Conteneurs -->
+    <record id="view_env_conteneur_tree" model="ir.ui.view">
+        <field name="name">env.conteneur.tree</field>
+        <field name="model">env.conteneur</field>
+        <field name="arch" type="xml">
+            <tree string="Conteneurs Déchets" decoration-danger="niveau_actuel &gt;= 80">
+                <field name="name"/>
+                <field name="type_conteneur"/>
+                <field name="zone_id"/>
+                <field name="capacite"/>
+                <field name="niveau_actuel" widget="percentage"/>
+                <field name="derniere_mesure"/>
+                <field name="state" widget="badge"/>
+                <field name="capteur_id"/>
+                <button name="action_vider_conteneur" type="object" 
+                        string="Vider" class="btn-sm btn-success"
+                        attrs="{'invisible': [('niveau_actuel', '&lt;', 10)]}"/>
+            </tree>
+        </field>
+    </record>
+    
+    <record id="view_env_conteneur_form" model="ir.ui.view">
+        <field name="name">env.conteneur.form</field>
+        <field name="model">env.conteneur</field>
+        <field name="arch" type="xml">
+            <form string="Conteneur Déchets">
+                <header>
+                    <button name="action_vider_conteneur" type="object" 
+                            string="Vider Conteneur" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                
+                <sheet>
+                    <group>
+                        <group string="Identification">
+                            <field name="name"/>
+                            <field name="gestion_dechet_id"/>
+                            <field name="zone_id"/>
+                        </group>
+                        <group string="Caractéristiques">
+                            <field name="type_conteneur"/>
+                            <field name="capacite"/>
+                            <field name="materiau"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Localisation">
+                            <field name="coordonnees_gps"/>
+                            <field name="adresse"/>
+                        </group>
+                        <group string="Monitoring IoT">
+                            <field name="capteur_id"/>
+                            <field name="niveau_actuel" widget="percentage"/>
+                            <field name="derniere_mesure"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Maintenance">
+                            <field name="date_installation"/>
+                            <field name="date_derniere_maintenance"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    
+    <record id="action_env_conteneur" model="ir.actions.act_window">
+        <field name="name">Conteneurs Déchets</field>
+        <field name="res_model">env.conteneur</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+    
+</odoo>

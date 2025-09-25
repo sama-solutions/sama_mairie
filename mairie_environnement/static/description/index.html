@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMA Mairie - Module Environnement</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        .feature {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            border-left: 5px solid #2ecc71;
+            transition: transform 0.3s ease;
+        }
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        .feature h3 {
+            color: #2ecc71;
+            margin-top: 0;
+            font-size: 1.3em;
+        }
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+        .stats {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+        .benefits {
+            background: #f8f9fa;
+            padding: 40px;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+        .benefits h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .benefit {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #e74c3c;
+        }
+        .cta {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            border-radius: 10px;
+            margin: 40px 0;
+        }
+        .cta h2 {
+            margin-top: 0;
+        }
+        .btn {
+            display: inline-block;
+            background: white;
+            color: #e74c3c;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            margin: 10px;
+            transition: transform 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            .features {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌱 SAMA MAIRIE - ENVIRONNEMENT</h1>
+            <p>Premier Système IA Environnemental Municipal en Afrique</p>
+        </div>
+
+        <div class="content">
+            <h2>🌍 Révolutionnez la Gestion Environnementale de votre Municipalité</h2>
+            <p>Le module <strong>MAIRIE_ENVIRONNEMENT</strong> intègre les technologies IoT, l'intelligence artificielle et les principes du développement durable pour transformer la gestion environnementale municipale au Sénégal.</p>
+
+            <div class="features">
+                <div class="feature">
+                    <div class="feature-icon">🗑️</div>
+                    <h3>Gestion Déchets Intelligente</h3>
+                    <ul>
+                        <li>Capteurs IoT niveau conteneurs temps réel</li>
+                        <li>Optimisation IA tournées (-25% distances)</li>
+                        <li>Alertes automatiques collecte urgente</li>
+                        <li>Calculs valorisation et recyclage</li>
+                        <li>Objectif : 40% taux recyclage</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🌍</div>
+                    <h3>Monitoring Pollution Temps Réel</h3>
+                    <ul>
+                        <li>Surveillance qualité air (PM2.5, PM10, NO2, O3)</li>
+                        <li>Pollution sonore et cartographie bruit</li>
+                        <li>Qualité eau et surveillance sols</li>
+                        <li>Conformité normes OMS/UE/Sénégal</li>
+                        <li>Alertes citoyens multi-canal</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">🌳</div>
+                    <h3>Biodiversité Urbaine</h3>
+                    <ul>
+                        <li>Inventaire espèces locales sénégalaises</li>
+                        <li>Calcul services écosystémiques</li>
+                        <li>Plans gestion écologique</li>
+                        <li>Monitoring santé végétale</li>
+                        <li>Objectif : +15% espaces verts</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Transition Énergétique</h3>
+                    <ul>
+                        <li>Énergies renouvelables (solaire, éolien)</li>
+                        <li>Éclairage LED intelligent</li>
+                        <li>Calculs ROI et impact CO2</li>
+                        <li>Monitoring production temps réel</li>
+                        <li>Objectif : 30% réduction émissions</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">👥</div>
+                    <h3>Participation Citoyenne</h3>
+                    <ul>
+                        <li>Portail signalements géolocalisés</li>
+                        <li>Carte pollution publique</li>
+                        <li>Conseils éco-citoyens</li>
+                        <li>Projets collaboratifs</li>
+                        <li>Transparence temps réel</li>
+                    </ul>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-icon">📊</div>
+                    <h3>Analytics et IA</h3>
+                    <ul>
+                        <li>Prédictions pollution et tendances</li>
+                        <li>Optimisation opérationnelle</li>
+                        <li>Indicateurs ODD développement durable</li>
+                        <li>Dashboard temps réel</li>
+                        <li>Rapports automatiques</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="stats">
+                <h2>📈 Impact Mesurable et Durable</h2>
+                <div class="stats-grid">
+                    <div class="stat">
+                        <span class="stat-number">25%</span>
+                        <span class="stat-label">Réduction distances collecte</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">40%</span>
+                        <span class="stat-label">Taux recyclage objectif</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">30%</span>
+                        <span class="stat-label">Réduction émissions CO2</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">150%</span>
+                        <span class="stat-label">ROI en 18 mois</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">350K</span>
+                        <span class="stat-label">FCFA économies/mois</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">25</span>
+                        <span class="stat-label">Emplois verts créés</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="benefits">
+                <h2>🎯 Bénéfices pour votre Municipalité</h2>
+                <div class="benefits-grid">
+                    <div class="benefit">
+                        <h4>🏛️ Pour la Municipalité</h4>
+                        <ul>
+                            <li>Gestion technique optimisée</li>
+                            <li>Réduction coûts opérationnels</li>
+                            <li>Conformité réglementaire</li>
+                            <li>Image municipalité moderne</li>
+                        </ul>
+                    </div>
+                    <div class="benefit">
+                        <h4>👥 Pour les Citoyens</h4>
+                        <ul>
+                            <li>Qualité environnementale améliorée</li>
+                            <li>Participation active projets</li>
+                            <li>Transparence et information</li>
+                            <li>Cadre de vie durable</li>
+                        </ul>
+                    </div>
+                    <div class="benefit">
+                        <h4>🌍 Pour l'Environnement</h4>
+                        <ul>
+                            <li>Réduction pollution atmosphérique</li>
+                            <li>Préservation biodiversité</li>
+                            <li>Transition énergétique</li>
+                            <li>Développement durable</li>
+                        </ul>
+                    </div>
+                    <div class="benefit">
+                        <h4>💰 Pour l'Économie</h4>
+                        <ul>
+                            <li>Économies budgétaires</li>
+                            <li>Revenus valorisation</li>
+                            <li>Subventions vertes</li>
+                            <li>Emplois locaux créés</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta">
+                <h2>🚀 Prêt à Transformer votre Gestion Environnementale ?</h2>
+                <p>Rejoignez les municipalités pionnières du développement durable au Sénégal</p>
+                <a href="mailto:contact@sama-solutions.com" class="btn">Demander une Démo</a>
+                <a href="tel:+221XXXXXXXXX" class="btn">Nous Contacter</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>SAMA Solutions</strong> - Innovation Technologique pour l'Afrique</p>
+            <p>📧 support@sama-solutions.com | 🌐 www.sama-solutions.com</p>
+            <p>© 2024 SAMA Solutions. Tous droits réservés.</p>
+        </div>
+    </div>
+</body>
+</html>

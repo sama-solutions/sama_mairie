@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire missions municipales -->
+    <record id="hr_mission_municipale_view_form" model="ir.ui.view">
+        <field name="name">hr.mission.municipale.form</field>
+        <field name="model">hr.mission.municipale</field>
+        <field name="arch" type="xml">
+            <form string="Mission Municipale">
+                <header>
+                    <button name="action_demander" 
+                            string="Demander" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_approuver" 
+                            string="Approuver" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'demande')]}"/>
+                    <button name="action_commencer" 
+                            string="Commencer" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'approuve')]}"/>
+                    <button name="action_terminer" 
+                            string="Terminer" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'en_cours')]}"/>
+                    
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,demande,approuve,en_cours,termine"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                        </h2>
+                    </div>
+                    
+                    <group>
+                        <group string="Mission">
+                            <field name="type_mission"/>
+                            <field name="demandeur_id" options="{'no_create': True}"/>
+                            <field name="autorite_approbation"/>
+                        </group>
+                        
+                        <group string="Dates">
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                            <field name="duree_jours" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Objet de la Mission">
+                        <field name="objet_mission" nolabel="1"/>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Lieu et Transport" name="lieu">
+                            <group>
+                                <group string="Destination">
+                                    <field name="lieu_mission"/>
+                                    <field name="region_mission"/>
+                                    <field name="distance_km"/>
+                                </group>
+                                
+                                <group string="Transport">
+                                    <field name="moyen_transport"/>
+                                    <field name="vehicule_id" options="{'no_create': True}"/>
+                                    <field name="chauffeur_id" options="{'no_create': True}"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Budget" name="budget">
+                            <group>
+                                <group string="Frais Prévisionnels">
+                                    <field name="frais_transport" widget="monetary"/>
+                                    <field name="frais_hebergement" widget="monetary"/>
+                                    <field name="frais_repas" widget="monetary"/>
+                                    <field name="autres_frais" widget="monetary"/>
+                                    <field name="budget_total" readonly="1" widget="monetary"/>
+                                </group>
+                                
+                                <group string="Frais Réels">
+                                    <field name="frais_reels_transport" widget="monetary"/>
+                                    <field name="frais_reels_hebergement" widget="monetary"/>
+                                    <field name="frais_reels_repas" widget="monetary"/>
+                                    <field name="autres_frais_reels" widget="monetary"/>
+                                    <field name="cout_total_reel" readonly="1" widget="monetary"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Rapport" name="rapport">
+                            <group>
+                                <field name="objectifs_atteints" widget="boolean_toggle"/>
+                            </group>
+                            <group string="Rapport de Mission">
+                                <field name="rapport_mission" nolabel="1"/>
+                            </group>
+                            <group string="Recommandations">
+                                <field name="recommandations" nolabel="1"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste missions -->
+    <record id="hr_mission_municipale_view_tree" model="ir.ui.view">
+        <field name="name">hr.mission.municipale.tree</field>
+        <field name="model">hr.mission.municipale</field>
+        <field name="arch" type="xml">
+            <tree string="Missions Municipales">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="type_mission"/>
+                <field name="date_debut"/>
+                <field name="date_fin"/>
+                <field name="lieu_mission"/>
+                <field name="budget_total" widget="monetary"/>
+                <field name="state" widget="badge"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Action missions municipales -->
+    <record id="action_hr_mission_municipale" model="ir.actions.act_window">
+        <field name="name">Missions Municipales</field>
+        <field name="res_model">hr.mission.municipale</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+    </record>
+    
+</odoo>

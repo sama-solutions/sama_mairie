@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Types de congés fonction publique sénégalaise -->
+        
+        <!-- Congés annuels -->
+        <record id="leave_type_conge_annuel" model="hr.leave.type">
+            <field name="name">Congé Annuel</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">fixed</field>
+            <field name="requires_allocation">yes</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">30</field>
+            <field name="frequence_attribution">annuelle</field>
+            <field name="conditions_attribution">Tous les fonctionnaires ont droit à 30 jours de congé annuel</field>
+            <field name="pieces_justificatives">Demande de congé signée</field>
+            <field name="color">10</field>
+        </record>
+        
+        <!-- Congé de maternité -->
+        <record id="leave_type_maternite" model="hr.leave.type">
+            <field name="name">Congé de Maternité</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">98</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Femmes enceintes fonctionnaires</field>
+            <field name="pieces_justificatives">Certificat médical de grossesse, certificat d'accouchement</field>
+            <field name="color">7</field>
+        </record>
+        
+        <!-- Congé de paternité -->
+        <record id="leave_type_paternite" model="hr.leave.type">
+            <field name="name">Congé de Paternité</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">10</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Pères fonctionnaires lors de naissance</field>
+            <field name="pieces_justificatives">Acte de naissance, certificat médical</field>
+            <field name="color">8</field>
+        </record>
+        
+        <!-- Congé de maladie -->
+        <record id="leave_type_maladie" model="hr.leave.type">
+            <field name="name">Congé de Maladie</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">180</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Sur présentation certificat médical</field>
+            <field name="pieces_justificatives">Certificat médical, éventuellement contre-visite</field>
+            <field name="color">1</field>
+        </record>
+        
+        <!-- Congé de formation -->
+        <record id="leave_type_formation" model="hr.leave.type">
+            <field name="name">Congé de Formation</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">365</field>
+            <field name="frequence_attribution">selon_anciennete</field>
+            <field name="anciennete_requise_annees">5</field>
+            <field name="conditions_attribution">Minimum 5 ans d'ancienneté, formation en rapport avec les fonctions</field>
+            <field name="pieces_justificatives">Attestation d'inscription, programme de formation</field>
+            <field name="color">3</field>
+        </record>
+        
+        <!-- Congé pour pèlerinage -->
+        <record id="leave_type_pelerinage" model="hr.leave.type">
+            <field name="name">Congé pour Pèlerinage</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">45</field>
+            <field name="frequence_attribution">unique</field>
+            <field name="conditions_attribution">Une seule fois dans la carrière</field>
+            <field name="pieces_justificatives">Attestation d'inscription au pèlerinage</field>
+            <field name="color">5</field>
+        </record>
+        
+        <!-- Congé pour événements familiaux -->
+        <record id="leave_type_evenement_familial" model="hr.leave.type">
+            <field name="name">Congé pour Événement Familial</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">7</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Mariage, décès proche parent, etc.</field>
+            <field name="pieces_justificatives">Acte de mariage, acte de décès, certificat médical</field>
+            <field name="color">6</field>
+        </record>
+        
+        <!-- Congé sans solde -->
+        <record id="leave_type_sans_solde" model="hr.leave.type">
+            <field name="name">Congé sans Solde</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">365</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Motifs personnels graves, autorisation hiérarchique</field>
+            <field name="pieces_justificatives">Demande motivée, pièces justificatives du motif</field>
+            <field name="color">2</field>
+        </record>
+        
+        <!-- Congé d'adoption -->
+        <record id="leave_type_adoption" model="hr.leave.type">
+            <field name="name">Congé d'Adoption</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">70</field>
+            <field name="frequence_attribution">selon_situation</field>
+            <field name="conditions_attribution">Adoption d'un enfant de moins de 16 ans</field>
+            <field name="pieces_justificatives">Jugement d'adoption, acte de naissance de l'enfant</field>
+            <field name="color">9</field>
+        </record>
+        
+        <!-- Congé pour examen -->
+        <record id="leave_type_examen" model="hr.leave.type">
+            <field name="name">Congé pour Examen</field>
+            <field name="time_type">leave</field>
+            <field name="allocation_type">no</field>
+            <field name="requires_allocation">no</field>
+            <field name="employee_requests">yes</field>
+            <field name="validation_type">both</field>
+            <field name="is_fonction_publique" eval="True"/>
+            <field name="duree_legale_jours">10</field>
+            <field name="frequence_attribution">annuelle</field>
+            <field name="conditions_attribution">Préparation d'examens ou concours professionnels</field>
+            <field name="pieces_justificatives">Convocation à l'examen, attestation d'inscription</field>
+            <field name="color">4</field>
+        </record>
+        
+    </data>
+</odoo>

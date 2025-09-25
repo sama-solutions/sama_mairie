@@ -1,0 +1,243 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        
+        <!-- Template Email Intervention Urgente -->
+        <record id="email_template_intervention_urgente" model="mail.template">
+            <field name="name">Intervention Urgente - Services Techniques</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="subject">🚨 INTERVENTION URGENTE - ${object.name}</field>
+            <field name="email_from">${(object.commune_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.equipe_chef_id.work_email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <strong>🚨 INTERVENTION URGENTE</strong><br/>
+                        <br/>
+                        Bonjour ${object.equipe_chef_id.name},<br/>
+                        <br/>
+                        Une intervention <strong>${object.priorite_municipale}</strong> vient d'être créée et nécessite votre attention immédiate :<br/>
+                        <br/>
+                        <strong>Détails de l'intervention :</strong><br/>
+                        • <strong>Numéro :</strong> ${object.numero_intervention}<br/>
+                        • <strong>Titre :</strong> ${object.name}<br/>
+                        • <strong>Type :</strong> ${object.type_intervention}<br/>
+                        • <strong>Domaine :</strong> ${object.domaine_technique}<br/>
+                        • <strong>Priorité :</strong> <span style="color: red; font-weight: bold;">${object.priorite_municipale}</span><br/>
+                        • <strong>Localisation :</strong> ${object.adresse_intervention}<br/>
+                        • <strong>Date planifiée :</strong> ${object.date_planifiee}<br/>
+                        <br/>
+                        <strong>Description :</strong><br/>
+                        ${object.description}<br/>
+                        <br/>
+                        % if object.citoyen_demandeur_id:
+                        <strong>Citoyen demandeur :</strong> ${object.citoyen_demandeur_id.name}<br/>
+                        <strong>Contact :</strong> ${object.citoyen_demandeur_id.phone or 'Non renseigné'}<br/>
+                        <br/>
+                        % endif
+                        <strong>Équipe assignée :</strong><br/>
+                        • <strong>Chef d'équipe :</strong> ${object.equipe_chef_id.name}<br/>
+                        % if object.agents_ids:
+                        • <strong>Agents :</strong> ${', '.join([agent.name for agent in object.agents_ids])}<br/>
+                        % endif
+                        % if object.vehicule_id:
+                        • <strong>Véhicule :</strong> ${object.vehicule_id.name}<br/>
+                        % endif
+                        <br/>
+                        <div style="text-align: center; margin: 20px 0;">
+                            <a href="/web#id=${object.id}&amp;view_type=form&amp;model=st.intervention" 
+                               style="background-color: #dc3545; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+                                Voir l'intervention
+                            </a>
+                        </div>
+                        <br/>
+                        Merci de traiter cette intervention dans les plus brefs délais.<br/>
+                        <br/>
+                        Cordialement,<br/>
+                        Services Techniques - Mairie de ${object.commune_id.name}<br/>
+                        <br/>
+                        <small style="color: #666;">
+                            Ce message a été envoyé automatiquement par le système SAMA MAIRIE - Services Techniques.
+                        </small>
+                    </p>
+                </div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        
+        <!-- Template Email Intervention Planifiée -->
+        <record id="email_template_intervention_planifiee" model="mail.template">
+            <field name="name">Intervention Planifiée - Services Techniques</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="subject">📋 Intervention Planifiée - ${object.name}</field>
+            <field name="email_from">${(object.commune_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.equipe_chef_id.work_email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <strong>📋 NOUVELLE INTERVENTION PLANIFIÉE</strong><br/>
+                        <br/>
+                        Bonjour ${object.equipe_chef_id.name},<br/>
+                        <br/>
+                        Une nouvelle intervention a été planifiée et vous a été assignée :<br/>
+                        <br/>
+                        <strong>Détails de l'intervention :</strong><br/>
+                        • <strong>Numéro :</strong> ${object.numero_intervention}<br/>
+                        • <strong>Titre :</strong> ${object.name}<br/>
+                        • <strong>Type :</strong> ${object.type_intervention}<br/>
+                        • <strong>Domaine :</strong> ${object.domaine_technique}<br/>
+                        • <strong>Priorité :</strong> ${object.priorite_municipale}<br/>
+                        • <strong>Localisation :</strong> ${object.adresse_intervention}<br/>
+                        • <strong>Date planifiée :</strong> ${object.date_planifiee}<br/>
+                        • <strong>Durée estimée :</strong> ${object.duree_prevue_heures} heures<br/>
+                        <br/>
+                        <strong>Description :</strong><br/>
+                        ${object.description}<br/>
+                        <br/>
+                        % if object.materiel_requis:
+                        <strong>Matériel requis :</strong><br/>
+                        ${object.materiel_requis}<br/>
+                        <br/>
+                        % endif
+                        <div style="text-align: center; margin: 20px 0;">
+                            <a href="/web#id=${object.id}&amp;view_type=form&amp;model=st.intervention" 
+                               style="background-color: #007bff; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;">
+                                Voir l'intervention
+                            </a>
+                        </div>
+                        <br/>
+                        Cordialement,<br/>
+                        Services Techniques - Mairie de ${object.commune_id.name}<br/>
+                    </p>
+                </div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        
+        <!-- Template Email Intervention Terminée (Citoyen) -->
+        <record id="email_template_intervention_terminee_citoyen" model="mail.template">
+            <field name="name">Intervention Terminée - Notification Citoyen</field>
+            <field name="model_id" ref="model_st_intervention"/>
+            <field name="subject">✅ Votre signalement a été traité - ${object.name}</field>
+            <field name="email_from">${(object.commune_id.email or user.email)|safe}</field>
+            <field name="email_to">${object.citoyen_demandeur_id.email}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <strong>✅ VOTRE SIGNALEMENT A ÉTÉ TRAITÉ</strong><br/>
+                        <br/>
+                        Bonjour ${object.citoyen_demandeur_id.name},<br/>
+                        <br/>
+                        Nous avons le plaisir de vous informer que votre signalement a été traité par nos équipes :<br/>
+                        <br/>
+                        <strong>Détails de l'intervention :</strong><br/>
+                        • <strong>Objet :</strong> ${object.name}<br/>
+                        • <strong>Localisation :</strong> ${object.adresse_intervention}<br/>
+                        • <strong>Date de traitement :</strong> ${object.date_fin_reelle}<br/>
+                        • <strong>Durée d'intervention :</strong> ${object.duree_reelle_heures} heures<br/>
+                        <br/>
+                        % if object.compte_rendu:
+                        <strong>Compte-rendu de l'intervention :</strong><br/>
+                        ${object.compte_rendu}<br/>
+                        <br/>
+                        % endif
+                        <strong>Équipe intervenante :</strong><br/>
+                        • <strong>Chef d'équipe :</strong> ${object.equipe_chef_id.name}<br/>
+                        % if object.agents_ids:
+                        • <strong>Agents :</strong> ${', '.join([agent.name for agent in object.agents_ids])}<br/>
+                        % endif
+                        <br/>
+                        Nous espérons que cette intervention répond à vos attentes. Votre signalement contribue à améliorer la qualité de nos services publics.<br/>
+                        <br/>
+                        % if object.satisfaction_citoyen:
+                        <strong>Votre évaluation :</strong> ${object.satisfaction_citoyen}/5<br/>
+                        <br/>
+                        % endif
+                        Pour tout complément d'information, n'hésitez pas à nous contacter.<br/>
+                        <br/>
+                        Cordialement,<br/>
+                        Services Techniques - Mairie de ${object.commune_id.name}<br/>
+                        Téléphone : ${object.commune_id.phone or 'Non renseigné'}<br/>
+                        Email : ${object.commune_id.email or 'Non renseigné'}<br/>
+                        <br/>
+                        <small style="color: #666;">
+                            Merci de votre confiance et de votre contribution à l'amélioration de notre ville.
+                        </small>
+                    </p>
+                </div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        
+        <!-- Template Email Rapport Hebdomadaire -->
+        <record id="email_template_rapport_hebdomadaire" model="mail.template">
+            <field name="name">Rapport Hebdomadaire - Services Techniques</field>
+            <field name="model_id" ref="model_st_reports"/>
+            <field name="subject">📊 Rapport Hebdomadaire Services Techniques - Semaine ${object.semaine}</field>
+            <field name="email_from">${(user.company_id.email or user.email)|safe}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <strong>📊 RAPPORT HEBDOMADAIRE SERVICES TECHNIQUES</strong><br/>
+                        <br/>
+                        <strong>Période :</strong> Semaine ${object.semaine} - ${object.annee}<br/>
+                        <strong>Commune :</strong> ${object.commune_id.name}<br/>
+                        <br/>
+                        <strong>RÉSUMÉ DES ACTIVITÉS :</strong><br/>
+                        • <strong>Interventions réalisées :</strong> ${object.nb_interventions_realisees}<br/>
+                        • <strong>Interventions en cours :</strong> ${object.nb_interventions_en_cours}<br/>
+                        • <strong>Interventions planifiées :</strong> ${object.nb_interventions_planifiees}<br/>
+                        • <strong>Interventions urgentes :</strong> ${object.nb_interventions_urgentes}<br/>
+                        <br/>
+                        <strong>RÉPARTITION PAR DOMAINE :</strong><br/>
+                        • <strong>Voirie :</strong> ${object.nb_voirie}<br/>
+                        • <strong>Déchets :</strong> ${object.nb_dechets}<br/>
+                        • <strong>Espaces verts :</strong> ${object.nb_espaces_verts}<br/>
+                        • <strong>Signalisation :</strong> ${object.nb_signalisation}<br/>
+                        • <strong>Maintenance :</strong> ${object.nb_maintenance}<br/>
+                        <br/>
+                        <strong>INDICATEURS DE PERFORMANCE :</strong><br/>
+                        • <strong>Temps de réponse moyen :</strong> ${object.temps_reponse_moyen} heures<br/>
+                        • <strong>Taux de résolution :</strong> ${object.taux_resolution}%<br/>
+                        • <strong>Satisfaction citoyenne :</strong> ${object.satisfaction_moyenne}/5<br/>
+                        • <strong>Coût total :</strong> ${object.cout_total} FCFA<br/>
+                        <br/>
+                        Le rapport détaillé est disponible dans le système SAMA MAIRIE.<br/>
+                        <br/>
+                        Cordialement,<br/>
+                        Système SAMA MAIRIE - Services Techniques<br/>
+                    </p>
+                </div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        
+        <!-- Template Email Maintenance Préventive -->
+        <record id="email_template_maintenance_preventive" model="mail.template">
+            <field name="name">Rappel Maintenance Préventive</field>
+            <field name="model_id" ref="maintenance.model_maintenance_equipment"/>
+            <field name="subject">🔧 Rappel Maintenance Préventive - ${object.name}</field>
+            <field name="email_from">${(user.company_id.email or user.email)|safe}</field>
+            <field name="body_html"><![CDATA[
+                <div style="margin: 0px; padding: 0px;">
+                    <p style="margin: 0px; padding: 0px; font-size: 13px;">
+                        <strong>🔧 RAPPEL MAINTENANCE PRÉVENTIVE</strong><br/>
+                        <br/>
+                        <strong>Équipement :</strong> ${object.name}<br/>
+                        <strong>Localisation :</strong> ${object.maint_zone_municipale}<br/>
+                        <strong>Dernière maintenance :</strong> ${object.maintenance_request_ids and object.maintenance_request_ids[0].request_date or 'Jamais'}<br/>
+                        <strong>Prochaine maintenance prévue :</strong> ${object.next_action_date}<br/>
+                        <br/>
+                        Cet équipement nécessite une maintenance préventive selon le planning établi.<br/>
+                        <br/>
+                        Merci de programmer l'intervention dans les plus brefs délais.<br/>
+                        <br/>
+                        Services Techniques<br/>
+                    </p>
+                </div>
+            ]]></field>
+            <field name="auto_delete" eval="True"/>
+        </record>
+        
+    </data>
+</odoo>

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3498db;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2c3e50;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="50" cy="50" r="45" fill="url(#grad1)" stroke="#2c3e50" stroke-width="2"/>
+  
+  <!-- Building icon -->
+  <rect x="25" y="35" width="50" height="40" fill="white" opacity="0.9"/>
+  <rect x="30" y="40" width="8" height="8" fill="#3498db"/>
+  <rect x="42" y="40" width="8" height="8" fill="#3498db"/>
+  <rect x="54" y="40" width="8" height="8" fill="#3498db"/>
+  <rect x="66" y="40" width="8" height="8" fill="#3498db"/>
+  
+  <rect x="30" y="52" width="8" height="8" fill="#3498db"/>
+  <rect x="42" y="52" width="8" height="8" fill="#3498db"/>
+  <rect x="54" y="52" width="8" height="8" fill="#3498db"/>
+  <rect x="66" y="52" width="8" height="8" fill="#3498db"/>
+  
+  <rect x="42" y="64" width="16" height="11" fill="#2c3e50"/>
+  
+  <!-- SAMA text -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="8" font-weight="bold" text-anchor="middle" fill="white">SAMA</text>
+</svg>

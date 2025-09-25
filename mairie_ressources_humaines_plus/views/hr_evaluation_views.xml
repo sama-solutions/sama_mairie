@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Vue formulaire évaluations municipales -->
+    <record id="hr_evaluation_municipale_view_form" model="ir.ui.view">
+        <field name="name">hr.evaluation.municipale.form</field>
+        <field name="model">hr.evaluation.municipale</field>
+        <field name="arch" type="xml">
+            <form string="Évaluation Municipale">
+                <header>
+                    <button name="action_commencer_evaluation" 
+                            string="Commencer" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': [('state', '!=', 'draft')]}"/>
+                    <button name="action_soumettre_pour_validation" 
+                            string="Soumettre pour Validation" 
+                            type="object" 
+                            class="btn-primary"
+                            attrs="{'invisible': ['|', ('state', '!=', 'en_cours'), ('peut_etre_validee', '=', False)]}"/>
+                    <button name="action_valider_par_employe" 
+                            string="Valider (Employé)" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'attente_validation_evalue')]}"/>
+                    <button name="action_valider_par_hierarchie" 
+                            string="Valider (Hiérarchie)" 
+                            type="object" 
+                            class="btn-success"
+                            attrs="{'invisible': [('state', '!=', 'attente_validation_hierarchie')]}"/>
+                    <button name="action_contester_evaluation" 
+                            string="Contester" 
+                            type="object" 
+                            class="btn-warning"
+                            attrs="{'invisible': [('state', 'not in', ['attente_validation_evalue', 'valide'])]}"/>
+                    <button name="action_archiver" 
+                            string="Archiver" 
+                            type="object" 
+                            class="btn-secondary"
+                            attrs="{'invisible': [('state', '!=', 'valide')]}"/>
+                    
+                    <field name="state" widget="statusbar" 
+                           statusbar_visible="draft,en_cours,attente_validation_evalue,attente_validation_hierarchie,valide"/>
+                </header>
+                
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_generer_rapport_evaluation" 
+                                type="object" 
+                                class="oe_stat_button" 
+                                icon="fa-file-pdf-o"
+                                attrs="{'invisible': [('state', 'not in', ['valide', 'archive'])]}">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_text">Rapport PDF</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-star">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="note_globale"/></span>
+                                <span class="o_stat_text">Note /20</span>
+                            </div>
+                        </button>
+                        
+                        <button class="oe_stat_button" icon="fa-calendar">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value"><field name="duree_periode_jours"/></span>
+                                <span class="o_stat_text">Jours Évalués</span>
+                            </div>
+                        </button>
+                    </div>
+                    
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="employee_id" options="{'no_create': True}"/>
+                        </h2>
+                    </div>
+                    
+                    <!-- Alertes -->
+                    <div class="alert alert-warning" role="alert" 
+                         attrs="{'invisible': [('en_retard', '=', False)]}">
+                        <strong>⚠️ Évaluation en Retard !</strong> 
+                        Cette évaluation aurait dû être réalisée plus tôt.
+                    </div>
+                    
+                    <div class="alert alert-info" role="alert" 
+                         attrs="{'invisible': [('contestee', '=', False)]}">
+                        <strong>ℹ️ Évaluation Contestée</strong> 
+                        Cette évaluation fait l'objet d'une contestation.
+                    </div>
+                    
+                    <div class="alert alert-success" role="alert" 
+                         attrs="{'invisible': [('state', '!=', 'valide')]}">
+                        <strong>✅ Évaluation Validée</strong> 
+                        Note finale: <field name="note_globale" readonly="1"/> / 20 
+                        (<field name="appreciation_globale" readonly="1"/>)
+                    </div>
+                    
+                    <group>
+                        <group string="Informations Générales">
+                            <field name="evaluateur_id" options="{'no_create': True}"/>
+                            <field name="evaluateur_backup_id" options="{'no_create': True}"/>
+                            <field name="date_evaluation"/>
+                            <field name="type_evaluation"/>
+                        </group>
+                        
+                        <group string="Période Évaluée">
+                            <field name="periode_debut"/>
+                            <field name="periode_fin"/>
+                            <field name="duree_periode_jours" readonly="1"/>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Critères d'Évaluation" name="criteres">
+                            <group>
+                                <group string="Critères Obligatoires">
+                                    <field name="competence_technique" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="qualite_travail" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="ponctualite" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="initiative" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                                
+                                <group string="Critères Optionnels">
+                                    <field name="relations_interpersonnelles" widget="radio" options="{'horizontal': true}"/>
+                                    <field name="capacite_adaptation" widget="radio" options="{'horizontal': true}"/>
+                                </group>
+                            </group>
+                            
+                            <group>
+                                <group string="Évaluation Globale">
+                                    <field name="note_globale" readonly="1" class="oe_inline"/>
+                                    <field name="appreciation_globale" readonly="1"/>
+                                    <field name="peut_etre_validee" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Commentaires" name="commentaires">
+                            <group>
+                                <field name="points_forts" placeholder="Points forts identifiés chez l'employé"/>
+                                <field name="points_amelioration" placeholder="Axes d'amélioration identifiés"/>
+                                <field name="observations_evaluateur" placeholder="Observations de l'évaluateur"/>
+                                <field name="observations_evalue" placeholder="Commentaires de l'employé évalué"
+                                       attrs="{'readonly': [('state', 'not in', ['attente_validation_evalue'])]}"/>
+                                <field name="recommandations" placeholder="Recommandations pour l'évolution professionnelle"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Objectifs" name="objectifs">
+                            <group>
+                                <field name="objectifs_precedents" placeholder="Objectifs fixés lors de la dernière évaluation"/>
+                                <field name="atteinte_objectifs"/>
+                                <field name="nouveaux_objectifs" placeholder="Objectifs fixés pour la prochaine période"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Formation et Développement" name="formation">
+                            <group>
+                                <field name="besoins_formation" placeholder="Besoins de formation identifiés"/>
+                                <field name="formations_proposees" placeholder="Formations proposées"/>
+                                <field name="plan_developpement" placeholder="Plan de développement professionnel"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Validation" name="validation" 
+                              attrs="{'invisible': [('state', 'in', ['draft', 'en_cours'])]}">
+                            <group>
+                                <group string="Validation Employé">
+                                    <field name="date_validation_evalue" readonly="1"/>
+                                </group>
+                                
+                                <group string="Validation Hiérarchie">
+                                    <field name="validateur_hierarchie_id" readonly="1"/>
+                                    <field name="date_validation_hierarchie" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        
+                        <page string="Contestation" name="contestation" 
+                              attrs="{'invisible': [('contestee', '=', False)]}">
+                            <group>
+                                <field name="motif_contestation" readonly="1"/>
+                                <field name="date_contestation" readonly="1"/>
+                                <field name="resolution_contestation" placeholder="Résolution de la contestation"/>
+                            </group>
+                        </page>
+                        
+                        <page string="Informations Calculées" name="computed_info">
+                            <group>
+                                <group string="Statut">
+                                    <field name="en_retard" readonly="1" widget="boolean_toggle"/>
+                                    <field name="contestee" readonly="1" widget="boolean_toggle"/>
+                                    <field name="peut_etre_validee" readonly="1" widget="boolean_toggle"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+    
+    <!-- Vue liste évaluations -->
+    <record id="hr_evaluation_municipale_view_tree" model="ir.ui.view">
+        <field name="name">hr.evaluation.municipale.tree</field>
+        <field name="model">hr.evaluation.municipale</field>
+        <field name="arch" type="xml">
+            <tree string="Évaluations Municipales" 
+                  decoration-danger="en_retard == True"
+                  decoration-warning="contestee == True"
+                  decoration-success="state == 'valide' and note_globale >= 16"
+                  decoration-info="state in ['attente_validation_evalue', 'attente_validation_hierarchie']">
+                
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="evaluateur_id"/>
+                <field name="date_evaluation"/>
+                <field name="periode_debut"/>
+                <field name="periode_fin"/>
+                <field name="type_evaluation"/>
+                <field name="note_globale" avg="Moyenne"/>
+                <field name="appreciation_globale"/>
+                <field name="state" widget="badge" 
+                       decoration-success="state == 'valide'"
+                       decoration-info="state in ['attente_validation_evalue', 'attente_validation_hierarchie']"
+                       decoration-warning="state == 'contestee'"
+                       decoration-muted="state == 'archive'"/>
+                <field name="en_retard" invisible="1"/>
+                <field name="contestee" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+    
+    <!-- Vue Kanban évaluations par période -->
+    <record id="hr_evaluation_municipale_view_kanban" model="ir.ui.view">
+        <field name="name">hr.evaluation.municipale.kanban</field>
+        <field name="model">hr.evaluation.municipale</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="evaluateur_id"/>
+                <field name="date_evaluation"/>
+                <field name="note_globale"/>
+                <field name="appreciation_globale"/>
+                <field name="state"/>
+                <field name="en_retard"/>
+                <field name="contestee"/>
+                <field name="type_evaluation"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="employee_id"/>
+                                        </strong>
+                                        <br/>
+                                        <span class="o_kanban_record_subtitle text-muted">
+                                            <field name="name"/>
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-if="record.en_retard.raw_value" 
+                                              class="badge badge-danger" title="En Retard">
+                                            RETARD
+                                        </span>
+                                        
+                                        <span t-if="record.contestee.raw_value" 
+                                              class="badge badge-warning" title="Contestée">
+                                            CONTESTÉE
+                                        </span>
+                                        
+                                        <span t-if="record.type_evaluation.raw_value == 'probatoire'" 
+                                              class="badge badge-info" title="Évaluation Probatoire">
+                                            PROBATOIRE
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Évaluateur:</strong><br/>
+                                            <span t-esc="record.evaluateur_id.value"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <strong>Date:</strong><br/>
+                                            <span t-esc="record.date_evaluation.value"/>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mt-2" t-if="record.note_globale.raw_value > 0">
+                                        <div class="col-12 text-center">
+                                            <div class="o_kanban_record_title">
+                                                <span t-esc="record.note_globale.value"/>/20
+                                            </div>
+                                            <div class="o_kanban_record_subtitle">
+                                                <span t-esc="record.appreciation_globale.value"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue recherche évaluations -->
+    <record id="hr_evaluation_municipale_view_search" model="ir.ui.view">
+        <field name="name">hr.evaluation.municipale.search</field>
+        <field name="model">hr.evaluation.municipale</field>
+        <field name="arch" type="xml">
+            <search string="Rechercher Évaluations">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="evaluateur_id"/>
+                
+                <filter string="En Retard" name="en_retard" domain="[('en_retard', '=', True)]"/>
+                <filter string="Contestées" name="contestees" domain="[('contestee', '=', True)]"/>
+                <filter string="À Valider" name="a_valider" 
+                        domain="[('state', 'in', ['attente_validation_evalue', 'attente_validation_hierarchie'])]"/>
+                
+                <separator/>
+                <filter string="Brouillon" name="draft" domain="[('state', '=', 'draft')]"/>
+                <filter string="En Cours" name="en_cours" domain="[('state', '=', 'en_cours')]"/>
+                <filter string="Validées" name="validees" domain="[('state', '=', 'valide')]"/>
+                <filter string="Archivées" name="archivees" domain="[('state', '=', 'archive')]"/>
+                
+                <separator/>
+                <filter string="Annuelle" name="annuelle" domain="[('type_evaluation', '=', 'annuelle')]"/>
+                <filter string="Probatoire" name="probatoire" domain="[('type_evaluation', '=', 'probatoire')]"/>
+                <filter string="Exceptionnelle" name="exceptionnelle" domain="[('type_evaluation', '=', 'exceptionnelle')]"/>
+                
+                <separator/>
+                <filter string="Excellent (16+)" name="excellent" domain="[('note_globale', '&gt;=', 16)]"/>
+                <filter string="Très Bien (14-16)" name="tres_bien" domain="[('note_globale', '&gt;=', 14), ('note_globale', '&lt;', 16)]"/>
+                <filter string="Bien (12-14)" name="bien" domain="[('note_globale', '&gt;=', 12), ('note_globale', '&lt;', 14)]"/>
+                <filter string="Passable (10-12)" name="passable" domain="[('note_globale', '&gt;=', 10), ('note_globale', '&lt;', 12)]"/>
+                <filter string="Insuffisant (moins de 10)" name="insuffisant" domain="[('note_globale', '&lt;', 10)]"/>
+                
+                <separator/>
+                <filter string="Cette Année" name="cette_annee" 
+                        domain="[('date_evaluation', '&gt;=', (context_today() - relativedelta(month=1, day=1)).strftime('%Y-%m-%d')),
+                                 ('date_evaluation', '&lt;=', (context_today() + relativedelta(month=12, day=31)).strftime('%Y-%m-%d'))]"/>
+                
+                <group expand="0" string="Grouper par">
+                    <filter string="État" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Employé" name="group_employee" context="{'group_by': 'employee_id'}"/>
+                    <filter string="Évaluateur" name="group_evaluateur" context="{'group_by': 'evaluateur_id'}"/>
+                    <filter string="Type" name="group_type" context="{'group_by': 'type_evaluation'}"/>
+                    <filter string="Appréciation" name="group_appreciation" context="{'group_by': 'appreciation_globale'}"/>
+                    <filter string="Mois" name="group_month" context="{'group_by': 'date_evaluation:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    
+    <!-- Action évaluations municipales -->
+    <record id="action_hr_evaluation_municipale" model="ir.actions.act_window">
+        <field name="name">Évaluations Municipales</field>
+        <field name="res_model">hr.evaluation.municipale</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créer une nouvelle évaluation municipale
+            </p>
+            <p>
+                Gérez les évaluations annuelles des employés municipaux selon les critères
+                de la fonction publique sénégalaise. Suivez le processus de validation
+                hiérarchique et les contestations.
+            </p>
+        </field>
+    </record>
+    
+</odoo>

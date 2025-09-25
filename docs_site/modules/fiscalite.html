@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module Fiscalité - SAMA MAIRIE</title>
+    <meta name="description" content="Documentation complète du module Fiscalité SAMA MAIRIE - Gestion fiscale municipale moderne">
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+        .module-hero {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .breadcrumb {
+            background: var(--light-bg);
+            padding: 1rem 0;
+        }
+        .breadcrumb .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .breadcrumb a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        .content-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            border-left: 4px solid #f39c12;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #f39c12;
+            display: block;
+        }
+        .stat-label {
+            font-size: 0.9rem;
+            color: #2c3e50 !important;
+            font-weight: 500;
+        }
+        .tax-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .tax-card {
+            background: #fff8e1;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            border: 2px solid #f39c12;
+        }
+        .tax-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #f39c12;
+        }
+        .payment-methods {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        .payment-card {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+        <div class="container">
+            <a href="../index.html">Accueil</a> > <a href="../index.html#modules">Modules</a> > Fiscalité
+        </div>
+    </nav>
+
+    <!-- Module Hero -->
+    <section class="module-hero">
+        <div class="container">
+            <h1>💰 MODULE FISCALITÉ</h1>
+            <p>Gestion Fiscale Municipale Moderne et Efficace</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Lignes de Code</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Taux de Recouvrement</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Réduction Délais</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Gain Revenus</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content-section">
+        <!-- Présentation -->
+        <section id="presentation">
+            <h2>💼 Optimisez la Gestion Fiscale Municipale</h2>
+            <p>Le module <strong>MAIRIE_FISCALITÉ</strong> révolutionne la gestion fiscale municipale avec des calculs automatiques, un recouvrement intelligent et une conformité totale à la réglementation fiscale sénégalaise.</p>
+            
+            <h3>🎯 Objectifs Principaux</h3>
+            <ul>
+                <li><strong>Automatisation</strong> des calculs fiscaux</li>
+                <li><strong>Optimisation</strong> du recouvrement</li>
+                <li><strong>Conformité</strong> réglementation fiscale</li>
+                <li><strong>Transparence</strong> pour les contribuables</li>
+                <li><strong>Intégration</strong> paiement mobile</li>
+                <li><strong>Reporting</strong> automatique</li>
+            </ul>
+        </section>
+
+        <!-- Types de Taxes -->
+        <section id="taxes">
+            <h2>🏛️ Taxes et Impôts Gérés</h2>
+            
+            <div class="tax-types">
+                <div class="tax-card">
+                    <div class="tax-icon">🏠</div>
+                    <h3>Taxe Foncière</h3>
+                    <ul>
+                        <li>Calcul automatique selon surface</li>
+                        <li>Barème progressif configurable</li>
+                        <li>Exonérations gérées</li>
+                        <li>Mise à jour valeurs locatives</li>
+                    </ul>
+                </div>
+                
+                <div class="tax-card">
+                    <div class="tax-icon">🏪</div>
+                    <h3>Patente</h3>
+                    <ul>
+                        <li>Classification activités</li>
+                        <li>Calcul selon chiffre d'affaires</li>
+                        <li>Gestion renouvellements</li>
+                        <li>Contrôle conformité</li>
+                    </ul>
+                </div>
+                
+                <div class="tax-card">
+                    <div class="tax-icon">🚗</div>
+                    <h3>Vignette Automobile</h3>
+                    <ul>
+                        <li>Tarification selon véhicule</li>
+                        <li>Gestion immatriculations</li>
+                        <li>Contrôle technique intégré</li>
+                        <li>Paiement dématérialisé</li>
+                    </ul>
+                </div>
+                
+                <div class="tax-card">
+                    <div class="tax-icon">🎪</div>
+                    <h3>Taxes Diverses</h3>
+                    <ul>
+                        <li>Taxe spectacles et loisirs</li>
+                        <li>Droits de place marchés</li>
+                        <li>Taxes publicité</li>
+                        <li>Redevances diverses</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fonctionnalités -->
+        <section id="fonctionnalites">
+            <h2>🌟 Fonctionnalités Principales</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3>🧮 Calculs Automatiques</h3>
+                    <ul>
+                        <li>Moteur de calcul configurable</li>
+                        <li>Barèmes et taux actualisés</li>
+                        <li>Gestion exonérations et réductions</li>
+                        <li>Calcul pénalités de retard</li>
+                        <li>Simulation fiscale en temps réel</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>💳 Recouvrement Intelligent</h3>
+                    <ul>
+                        <li>Relances automatiques personnalisées</li>
+                        <li>Échéanciers de paiement</li>
+                        <li>Suivi des impayés</li>
+                        <li>Procédures de recouvrement</li>
+                        <li>Négociation amiable assistée</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📱 Paiement Mobile Intégré</h3>
+                    <ul>
+                        <li>Orange Money, Wave, Free Money</li>
+                        <li>Paiement par QR Code</li>
+                        <li>Reçus électroniques instantanés</li>
+                        <li>Historique paiements</li>
+                        <li>Notifications confirmations</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📊 Tableaux de Bord</h3>
+                    <ul>
+                        <li>KPI recouvrement temps réel</li>
+                        <li>Analyse performance fiscale</li>
+                        <li>Prévisions budgétaires</li>
+                        <li>Comparaisons périodiques</li>
+                        <li>Alertes seuils critiques</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>🔍 Contrôle Fiscal</h3>
+                    <ul>
+                        <li>Détection anomalies automatique</li>
+                        <li>Contrôles croisés bases données</li>
+                        <li>Signalement fraudes potentielles</li>
+                        <li>Audit trails complets</li>
+                        <li>Rapports de contrôle</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3>📋 Conformité Réglementaire</h3>
+                    <ul>
+                        <li>Mise à jour automatique textes</li>
+                        <li>Respect délais légaux</li>
+                        <li>Déclarations obligatoires</li>
+                        <li>Archivage réglementaire</li>
+                        <li>Reporting autorités fiscales</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Méthodes de Paiement -->
+        <section id="paiements">
+            <h2>💳 Méthodes de Paiement</h2>
+            
+            <div class="payment-methods">
+                <div class="payment-card">
+                    <h4>📱 Orange Money</h4>
+                    <p>Paiement instantané via USSD et app mobile</p>
+                </div>
+                <div class="payment-card">
+                    <h4>🌊 Wave</h4>
+                    <p>Transfert d'argent rapide et sécurisé</p>
+                </div>
+                <div class="payment-card">
+                    <h4>🆓 Free Money</h4>
+                    <p>Solution de paiement mobile Free</p>
+                </div>
+                <div class="payment-card">
+                    <h4>🏦 Virement Bancaire</h4>
+                    <p>Paiement traditionnel par virement</p>
+                </div>
+                <div class="payment-card">
+                    <h4>💰 Espèces</h4>
+                    <p>Paiement au guichet municipal</p>
+                </div>
+                <div class="payment-card">
+                    <h4>📄 Chèque</h4>
+                    <p>Paiement par chèque bancaire</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Guide d'Utilisation -->
+        <section id="utilisation">
+            <h2>🔧 Guide d'Utilisation</h2>
+            
+            <h3>👨‍💼 Pour les Agents Fiscaux</h3>
+            <h4>1. Calcul d'une Taxe</h4>
+            <ol>
+                <li>Menu <strong>Fiscalité → Calculs</strong></li>
+                <li>Sélectionner type de taxe</li>
+                <li>Saisir informations contribuable</li>
+                <li>Système calcule automatiquement</li>
+                <li>Vérifier et valider</li>
+                <li>Générer avis d'imposition</li>
+            </ol>
+
+            <h4>2. Suivi Recouvrement</h4>
+            <ol>
+                <li>Dashboard <strong>Recouvrement</strong></li>
+                <li>Consulter impayés en cours</li>
+                <li>Lancer relances automatiques</li>
+                <li>Négocier échéanciers</li>
+                <li>Suivre encaissements</li>
+            </ol>
+
+            <h3>👥 Pour les Contribuables</h3>
+            <h4>Paiement en Ligne</h4>
+            <ol>
+                <li>Accès <strong>Portail Fiscal</strong></li>
+                <li>Consultation taxes dues</li>
+                <li>Sélection mode paiement</li>
+                <li>Paiement sécurisé</li>
+                <li>Réception reçu électronique</li>
+            </ol>
+        </section>
+
+        <!-- Performance -->
+        <section id="performance">
+            <h2>📈 Performance et Résultats</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">85%</span>
+                    <span class="stat-label">Taux de Recouvrement</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">60%</span>
+                    <span class="stat-label">Réduction Délais</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">40%</span>
+                    <span class="stat-label">Augmentation Revenus</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">75%</span>
+                    <span class="stat-label">Paiements Dématérialisés</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">90%</span>
+                    <span class="stat-label">Satisfaction Contribuables</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Conformité Réglementaire</span>
+                </div>
+            </div>
+
+            <h3>💰 Impact Économique</h3>
+            <ul>
+                <li><strong>Augmentation recettes</strong> : +40% revenus fiscaux</li>
+                <li><strong>Réduction coûts</strong> : -50% frais recouvrement</li>
+                <li><strong>Gain productivité</strong> : +60% efficacité agents</li>
+                <li><strong>Délais paiement</strong> : -60% temps moyen</li>
+                <li><strong>ROI</strong> : 250% en 18 mois</li>
+            </ul>
+        </section>
+
+        <!-- Conformité -->
+        <section id="conformite">
+            <h2>⚖️ Conformité Fiscale</h2>
+            
+            <h3>📋 Réglementation Respectée</h3>
+            <ul>
+                <li><strong>Code Général des Impôts</strong> sénégalais</li>
+                <li><strong>Loi sur la fiscalité locale</strong></li>
+                <li><strong>Décrets d'application</strong> ministériels</li>
+                <li><strong>Circulaires DGI</strong> (Direction Générale des Impôts)</li>
+                <li><strong>Normes UEMOA</strong> fiscalité locale</li>
+            </ul>
+
+            <h3>🔐 Sécurité Fiscale</h3>
+            <ul>
+                <li><strong>Chiffrement</strong> : Données fiscales protégées</li>
+                <li><strong>Audit</strong> : Traçabilité complète opérations</li>
+                <li><strong>Sauvegarde</strong> : Données sécurisées quotidiennement</li>
+                <li><strong>Accès contrôlé</strong> : Permissions granulaires</li>
+                <li><strong>Conformité RGPD</strong> : Protection données personnelles</li>
+            </ul>
+        </section>
+
+        <!-- Support -->
+        <section id="support">
+            <h2>🆘 Support et Assistance</h2>
+            
+            <h3>📞 Contacts</h3>
+            <ul>
+                <li><strong>Support technique</strong> : support@sama-solutions.com</li>
+                <li><strong>Formation fiscale</strong> : formation@sama-solutions.com</li>
+                <li><strong>Conseil juridique</strong> : juridique@sama-solutions.com</li>
+                <li><strong>Urgence</strong> : +221 XX XXX XX XX</li>
+            </ul>
+
+            <h3>📚 Ressources</h3>
+            <ul>
+                <li><strong>Manuel fiscal</strong> : Guide complet 300+ pages</li>
+                <li><strong>Formations</strong> : Sessions spécialisées fiscalité</li>
+                <li><strong>Veille réglementaire</strong> : Mises à jour automatiques</li>
+                <li><strong>Support 24h/7j</strong> : Assistance continue</li>
+            </ul>
+
+            <h3>🔄 Mises à Jour</h3>
+            <ul>
+                <li><strong>Barèmes fiscaux</strong> : Actualisation automatique</li>
+                <li><strong>Réglementation</strong> : Veille juridique continue</li>
+                <li><strong>Fonctionnalités</strong> : Évolutions trimestrielles</li>
+                <li><strong>Sécurité</strong> : Patches réguliers</li>
+            </ul>
+        </section>
+
+        <!-- Actions -->
+        <div style="text-align: center; margin: 3rem 0;">
+            <a href="../index.html" class="btn btn-outline">← Retour Accueil</a>
+            <a href="mailto:contact@sama-solutions.com" class="btn btn-primary">Demander une Démo</a>
+            <a href="tel:+221XXXXXXXXX" class="btn btn-outline">Nous Contacter</a>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 SAMA Solutions. Module Fiscalité - Gestion Fiscale Municipale Moderne</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

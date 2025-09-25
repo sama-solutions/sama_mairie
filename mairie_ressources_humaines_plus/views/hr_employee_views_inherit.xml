@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Extension de la vue formulaire employé -->
+    <record id="hr_employee_view_form_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.form.inherit.municipal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter onglet Fonction Publique après l'onglet HR Settings -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Fonction Publique" name="fonction_publique">
+                    <group>
+                        <group string="Identité Civile Sénégalaise">
+                            <field name="numero_cni" placeholder="Ex: 1234567890123"/>
+                            <field name="lieu_delivrance_cni" placeholder="Ex: Préfecture de Dakar"/>
+                            <field name="date_delivrance_cni"/>
+                            <field name="date_expiration_cni"/>
+                            <field name="cni_expire" invisible="1"/>
+                            <field name="cni_expire_bientot" invisible="1"/>
+                            <div class="alert alert-danger" role="alert" 
+                                 attrs="{'invisible': [('cni_expire', '=', False)]}">
+                                <strong>⚠️ CNI Expirée !</strong> La CNI a expiré le <field name="date_expiration_cni" readonly="1"/>.
+                            </div>
+                            <div class="alert alert-warning" role="alert" 
+                                 attrs="{'invisible': [('cni_expire_bientot', '=', False)]}">
+                                <strong>⚠️ CNI Expire Bientôt !</strong> La CNI expire le <field name="date_expiration_cni" readonly="1"/>.
+                            </div>
+                        </group>
+                        
+                        <group string="Fonction Publique">
+                            <field name="matricule_fonction_publique" readonly="1"/>
+                            <field name="categorie_fp" widget="radio" options="{'horizontal': true}"/>
+                            <field name="grade_fp" placeholder="Ex: Administrateur Civil"/>
+                            <field name="echelon_fp"/>
+                            <field name="indice_fp" readonly="1" class="oe_inline"/>
+                            <button name="action_avancement_echelon" 
+                                    string="Avancement Échelon" 
+                                    type="object" 
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('echelon_fp', '>=', 10)]}"/>
+                            <field name="corps_fp"/>
+                            <field name="position_speciale"/>
+                            <field name="date_titularisation"/>
+                            <field name="numero_decision" placeholder="Ex: N°123/2024"/>
+                        </group>
+                    </group>
+                    
+                    <group>
+                        <group string="Intégration SAMA MAIRIE">
+                            <field name="citoyen_id" 
+                                   context="{'default_nom': lastname, 'default_prenom': firstname, 'default_numero_cni': numero_cni}"
+                                   options="{'no_create': False, 'no_open': False}"/>
+                            <field name="identifiant_unique_sama" readonly="1"/>
+                            <button name="%(mairie_citoyen.action_mairie_citoyen)d" 
+                                    string="Voir Fiche Citoyen" 
+                                    type="action" 
+                                    class="btn-link"
+                                    attrs="{'invisible': [('citoyen_id', '=', False)]}"/>
+                        </group>
+                        
+                        <group string="Statistiques">
+                            <field name="anciennete_fp" readonly="1"/>
+                            <field name="anciennete_fp_mois" readonly="1"/>
+                            <field name="nb_formations" readonly="1"/>
+                            <field name="nb_formations_obligatoires" readonly="1"/>
+                            <field name="formations_conformes" readonly="1"/>
+                            <field name="derniere_evaluation" readonly="1"/>
+                            <field name="note_derniere_evaluation" readonly="1"/>
+                            <field name="evaluation_en_retard" invisible="1"/>
+                            <div class="alert alert-warning" role="alert" 
+                                 attrs="{'invisible': [('evaluation_en_retard', '=', False)]}">
+                                <strong>⚠️ Évaluation en Retard !</strong> 
+                                Prochaine évaluation due le <field name="prochaine_evaluation_due" readonly="1"/>.
+                            </div>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+            
+            <!-- Ajouter boutons d'action dans l'en-tête -->
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_view_formations" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-graduation-cap">
+                    <field name="nb_formations" widget="statinfo" string="Formations"/>
+                </button>
+                
+                <button name="action_view_evaluations" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-star">
+                    <field name="note_derniere_evaluation" widget="statinfo" string="Dernière Note"/>
+                </button>
+                
+                <button name="action_view_indice_history" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-line-chart">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value"><field name="indice_fp"/></span>
+                        <span class="o_stat_text">Indice FP</span>
+                    </div>
+                </button>
+                
+                <button name="action_check_formations_obligatoires" 
+                        type="object" 
+                        class="oe_stat_button" 
+                        icon="fa-check-circle"
+                        attrs="{'invisible': [('formations_conformes', '=', True)]}">
+                    <div class="o_field_widget o_stat_info">
+                        <span class="o_stat_value text-danger"><field name="formations_manquantes"/></span>
+                        <span class="o_stat_text">Formations Manquantes</span>
+                    </div>
+                </button>
+            </xpath>
+            
+            <!-- Modifier l'affichage du nom pour inclure le matricule -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="matricule_fonction_publique" readonly="1" 
+                       attrs="{'invisible': [('matricule_fonction_publique', '=', False)]}"
+                       placeholder="Matricule généré automatiquement"/>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- Extension de la vue liste employé -->
+    <record id="hr_employee_view_tree_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.tree.inherit.municipal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_tree"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter colonnes fonction publique -->
+            <xpath expr="//field[@name='department_id']" position="after">
+                <field name="matricule_fonction_publique" optional="show"/>
+                <field name="categorie_fp" optional="show"/>
+                <field name="grade_fp" optional="hide"/>
+                <field name="echelon_fp" optional="show"/>
+                <field name="indice_fp" optional="show"/>
+                <field name="anciennete_fp" optional="hide" string="Ancienneté (ans)"/>
+                <field name="formations_conformes" optional="hide" widget="boolean_toggle"/>
+                <field name="cni_expire" invisible="1"/>
+                <field name="cni_expire_bientot" invisible="1"/>
+                <field name="evaluation_en_retard" invisible="1"/>
+            </xpath>
+            
+            <!-- Ajouter indicateurs visuels -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="decoration-danger">cni_expire == True</attribute>
+                <attribute name="decoration-warning">cni_expire_bientot == True or evaluation_en_retard == True</attribute>
+                <attribute name="decoration-success">formations_conformes == True</attribute>
+            </xpath>
+            
+        </field>
+    </record>
+    
+    <!-- Vue Kanban employés par catégorie FP -->
+    <record id="hr_employee_view_kanban_municipal" model="ir.ui.view">
+        <field name="name">hr.employee.kanban.municipal</field>
+        <field name="model">hr.employee</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="categorie_fp" class="o_kanban_mobile">
+                <field name="id"/>
+                <field name="name"/>
+                <field name="matricule_fonction_publique"/>
+                <field name="categorie_fp"/>
+                <field name="grade_fp"/>
+                <field name="echelon_fp"/>
+                <field name="indice_fp"/>
+                <field name="department_id"/>
+                <field name="job_id"/>
+                <field name="formations_conformes"/>
+                <field name="cni_expire"/>
+                <field name="cni_expire_bientot"/>
+                <field name="evaluation_en_retard"/>
+                <field name="nb_formations"/>
+                <field name="note_derniere_evaluation"/>
+                <field name="image_1920"/>
+                
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="o_kanban_image">
+                                <img t-att-src="kanban_image('hr.employee', 'image_1920', record.id.raw_value)" 
+                                     alt="Employee" class="o_kanban_image_inner"/>
+                            </div>
+                            
+                            <div class="oe_kanban_details">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                        <br/>
+                                        <span class="o_kanban_record_subtitle text-muted">
+                                            <field name="matricule_fonction_publique"/>
+                                        </span>
+                                    </div>
+                                    
+                                    <!-- Badges de statut -->
+                                    <div class="o_kanban_record_top_right">
+                                        <span t-if="record.cni_expire.raw_value" 
+                                              class="badge badge-danger" title="CNI Expirée">
+                                            CNI ⚠️
+                                        </span>
+                                        <span t-elif="record.cni_expire_bientot.raw_value" 
+                                              class="badge badge-warning" title="CNI Expire Bientôt">
+                                            CNI ⏰
+                                        </span>
+                                        
+                                        <span t-if="record.evaluation_en_retard.raw_value" 
+                                              class="badge badge-warning" title="Évaluation en Retard">
+                                            EVAL ⚠️
+                                        </span>
+                                        
+                                        <span t-if="record.formations_conformes.raw_value" 
+                                              class="badge badge-success" title="Formations Conformes">
+                                            ✓ FORM
+                                        </span>
+                                        <span t-else="" 
+                                              class="badge badge-danger" title="Formations Non Conformes">
+                                            ✗ FORM
+                                        </span>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_body">
+                                    <div class="row">
+                                        <div class="col-6">
+                                            <strong>Grade:</strong><br/>
+                                            <span t-esc="record.grade_fp.value or 'Non défini'"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <strong>Échelon:</strong><br/>
+                                            <span t-esc="record.echelon_fp.value"/> 
+                                            (Indice: <span t-esc="record.indice_fp.value"/>)
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row mt-2">
+                                        <div class="col-6">
+                                            <strong>Service:</strong><br/>
+                                            <span t-esc="record.department_id.value"/>
+                                        </div>
+                                        <div class="col-6">
+                                            <strong>Poste:</strong><br/>
+                                            <span t-esc="record.job_id.value"/>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="o_kanban_record_bottom">
+                                    <div class="oe_kanban_bottom_left">
+                                        <span class="badge badge-info">
+                                            <i class="fa fa-graduation-cap"/> <t t-esc="record.nb_formations.value"/> formations
+                                        </span>
+                                        <span t-if="record.note_derniere_evaluation.value > 0" 
+                                              class="badge badge-primary ml-1">
+                                            <i class="fa fa-star"/> <t t-esc="record.note_derniere_evaluation.value"/>/20
+                                        </span>
+                                    </div>
+                                    
+                                    <div class="oe_kanban_bottom_right">
+                                        <button name="action_view_formations" 
+                                                type="object" 
+                                                class="btn btn-sm btn-outline-primary"
+                                                title="Voir Formations">
+                                            <i class="fa fa-graduation-cap"/>
+                                        </button>
+                                        <button name="action_create_evaluation" 
+                                                type="object" 
+                                                class="btn btn-sm btn-outline-success ml-1"
+                                                title="Nouvelle Évaluation">
+                                            <i class="fa fa-star"/>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    
+    <!-- Vue recherche étendue -->
+    <record id="hr_employee_view_search_inherit" model="ir.ui.view">
+        <field name="name">hr.employee.search.inherit.municipal</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_filter"/>
+        <field name="arch" type="xml">
+            
+            <!-- Ajouter filtres fonction publique -->
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter string="CNI Expirée" name="cni_expire" domain="[('cni_expire', '=', True)]"/>
+                <filter string="CNI Expire Bientôt" name="cni_expire_bientot" domain="[('cni_expire_bientot', '=', True)]"/>
+                <filter string="Évaluation en Retard" name="evaluation_retard" domain="[('evaluation_en_retard', '=', True)]"/>
+                <filter string="Formations Non Conformes" name="formations_non_conformes" domain="[('formations_conformes', '=', False)]"/>
+                <separator/>
+                <filter string="Catégorie A" name="categorie_a" domain="[('categorie_fp', '=', 'a')]"/>
+                <filter string="Catégorie B" name="categorie_b" domain="[('categorie_fp', '=', 'b')]"/>
+                <filter string="Catégorie C" name="categorie_c" domain="[('categorie_fp', '=', 'c')]"/>
+            </xpath>
+            
+            <!-- Ajouter groupements -->
+            <xpath expr="//group" position="inside">
+                <filter string="Catégorie FP" name="group_categorie_fp" context="{'group_by': 'categorie_fp'}"/>
+                <filter string="Grade" name="group_grade_fp" context="{'group_by': 'grade_fp'}"/>
+                <filter string="Corps" name="group_corps_fp" context="{'group_by': 'corps_fp'}"/>
+                <filter string="Position" name="group_position" context="{'group_by': 'position_speciale'}"/>
+            </xpath>
+            
+            <!-- Ajouter champs de recherche -->
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="matricule_fonction_publique"/>
+                <field name="numero_cni"/>
+                <field name="grade_fp"/>
+            </xpath>
+            
+        </field>
+    </record>
+    
+</odoo>
